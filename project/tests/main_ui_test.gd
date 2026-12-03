@@ -107,6 +107,7 @@ func _run_tests() -> void:
 
 	main.call("_show_inventory")
 	_expect(paused, "inventory overlay pauses gameplay simulation")
+	_expect(main.get("player").process_mode == Node.PROCESS_MODE_PAUSABLE, "player simulation remains pausable under the always-processing input controller")
 	var blocked_touch := InputEventScreenTouch.new()
 	blocked_touch.index = 5
 	blocked_touch.pressed = true
@@ -227,7 +228,7 @@ func _run_tests() -> void:
 	player.call("_process", 0.016)
 	_expect(is_equal_approx(player.position.x, 28.0), "player controller clamps an out-of-bounds X coordinate")
 	_expect(is_equal_approx(player.position.y, viewport_size.y - 28.0), "player controller clamps an out-of-bounds Y coordinate")
-	player.position = Vector2(29.0, viewport_size.y - 29.0)
+	player.position = Vector2(viewport_size.x - 29.0, viewport_size.y - 29.0)
 	player.virtual_direction = Vector2(1.0, 1.0)
 	player.call("_process", 0.1)
 	_expect(is_equal_approx(player.position.x, viewport_size.x - 28.0), "player movement cannot cross the right world boundary")
