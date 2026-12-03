@@ -344,6 +344,8 @@ func _layout_interface() -> void:
 	var size := get_viewport_rect().size
 	title_label.position = Vector2(48, 54)
 	subtitle_label.position = Vector2(54, 116)
+	for title_button in [new_game_button, continue_button, language_button, joystick_side_button]:
+		title_button.size.x = maxf(title_button.custom_minimum_size.x, title_button.get_combined_minimum_size().x)
 	var title_menu_start_y := clampf(size.y * 0.43, 176.0, 220.0)
 	var title_menu_spacing := 66.0 if size.y >= 560.0 else 58.0
 	new_game_button.position = Vector2(54, title_menu_start_y)
@@ -357,35 +359,45 @@ func _layout_interface() -> void:
 	# Keep Pause beside the language control; the right edge is reserved for
 	# progress and objective information on both phone and tablet layouts.
 	pause_button.position = Vector2(220, 34)
-	interact_button.position = Vector2(size.x - 390, size.y - 82)
-	attack_button.position = Vector2(size.x - 210, size.y - 82)
-	ration_button.position = Vector2(size.x - 390, size.y - 142)
+	# Measure localized action labels on both joystick sides. The controls
+	# share a measured column when the joystick is right; with a left joystick,
+	# the action row is anchored to the right edge with explicit separation.
+	var ration_width := maxf(ration_button.custom_minimum_size.x, ration_button.get_combined_minimum_size().x)
+	var attack_width := maxf(attack_button.custom_minimum_size.x, attack_button.get_combined_minimum_size().x)
+	var interact_width := maxf(interact_button.custom_minimum_size.x, interact_button.get_combined_minimum_size().x)
+	ration_button.size.x = ration_width
+	attack_button.size.x = attack_width
+	interact_button.size.x = interact_width
 	if joystick_side == "right":
-		ration_button.position = Vector2(size.x - 390, size.y - 202)
-		attack_button.position = Vector2(size.x - 390, size.y - 142)
-		interact_button.position = Vector2(size.x - 390, size.y - 82)
-		# Localized labels can increase a button's minimum width. Calculate the
-		# control column from the rendered sizes so it never intrudes into the
-		# right-side joystick hit area.
-		var ration_width := maxf(ration_button.custom_minimum_size.x, ration_button.get_combined_minimum_size().x)
-		var attack_width := maxf(attack_button.custom_minimum_size.x, attack_button.get_combined_minimum_size().x)
-		var interact_width := maxf(interact_button.custom_minimum_size.x, interact_button.get_combined_minimum_size().x)
-		ration_button.size.x = ration_width
-		attack_button.size.x = attack_width
-		interact_button.size.x = interact_width
+		ration_button.position = Vector2(0.0, size.y - 202.0)
+		attack_button.position = Vector2(0.0, size.y - 142.0)
+		interact_button.position = Vector2(0.0, size.y - 82.0)
 		var right_control_width := maxf(attack_width, maxf(interact_width, ration_width))
 		var right_control_x := size.x - 210.0 - right_control_width - 18.0
 		ration_button.position.x = right_control_x
 		attack_button.position.x = right_control_x
 		interact_button.position.x = right_control_x
+	else:
+		attack_button.position = Vector2(size.x - 34.0 - attack_width, size.y - 82.0)
+		interact_button.position = Vector2(attack_button.position.x - 18.0 - interact_width, size.y - 82.0)
+		ration_button.position = Vector2(interact_button.position.x, size.y - 142.0)
 	# Keep the top utility controls clear of the joystick on short landscape
 	# screens. When the joystick is on the left, move this two-column group
 	# right; when it is on the right, retain the left-side utility cluster.
 	var utility_controls_x := 34.0 if joystick_side == "right" else 220.0
+	var weapon_width := maxf(weapon_upgrade_button.custom_minimum_size.x, weapon_upgrade_button.get_combined_minimum_size().x)
+	var armor_width := maxf(armor_upgrade_button.custom_minimum_size.x, armor_upgrade_button.get_combined_minimum_size().x)
+	var inventory_width := maxf(inventory_button.custom_minimum_size.x, inventory_button.get_combined_minimum_size().x)
+	var journal_width := maxf(journal_button.custom_minimum_size.x, journal_button.get_combined_minimum_size().x)
+	weapon_upgrade_button.size.x = weapon_width
+	armor_upgrade_button.size.x = armor_width
+	inventory_button.size.x = inventory_width
+	journal_button.size.x = journal_width
+	var utility_second_column_x := utility_controls_x + maxf(weapon_width, inventory_width) + 10.0
 	weapon_upgrade_button.position = Vector2(utility_controls_x, 166)
-	armor_upgrade_button.position = Vector2(utility_controls_x + 206.0, 166)
+	armor_upgrade_button.position = Vector2(utility_second_column_x, 166)
 	inventory_button.position = Vector2(utility_controls_x, 220)
-	journal_button.position = Vector2(utility_controls_x + 206.0, 220)
+	journal_button.position = Vector2(utility_second_column_x, 220)
 	systems_label.position = Vector2(34, 88)
 	if is_instance_valid(overlay_card):
 		var card_width := clampf(size.x - 48.0, 360.0, 820.0)
