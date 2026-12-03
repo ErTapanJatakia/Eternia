@@ -7,10 +7,11 @@ Prove the end-to-end path from source to an installable, offline Android APK, th
 - Godot 4.7.2 stable, GDScript, 2D Compatibility renderer.
 - Landscape Android application; responsive landscape viewport.
 - Title screen, new/continue journey, and session language switching.
-- Placeholder player with four touch movement controls.
+- Placeholder player with an analog virtual joystick, supporting 360-degree movement and configurable bottom-left/bottom-right placement.
 - Five collectible Continuum Shards and a simple exploration objective.
 - Versioned local save/load for player position and collected shard IDs.
-- Runtime locale selection for English (India) and Russian (Russia).
+- Runtime locale selection for English (India) and Russian (Russia), with the selected language persisted locally.
+- Locally persisted virtual-joystick placement preference (bottom-left or bottom-right).
 - No account, server, multiplayer, analytics, ads, or network requirement.
 
 ## Excluded

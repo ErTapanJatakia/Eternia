@@ -18,8 +18,10 @@ Please complete this checklist once against the same APK and send one consolidat
 - [ ] New Journey opens the exploration area.
 
 ### Controls and exploration
-- [ ] All four touch controls move the character in the expected direction.
+- [ ] The circular virtual joystick moves the character in all 360-degree directions.
 - [ ] Diagonal movement is not faster than straight movement.
+- [ ] The joystick can be switched between bottom-left and bottom-right from the title screen.
+- [ ] The selected joystick side remains selected after closing and reopening the app.
 - [ ] Character stays within the visible play area.
 - [ ] Five glowing Continuum Shards are visible in the world.
 - [ ] Walking close to a shard collects it and updates the counter.
@@ -35,9 +37,10 @@ Please complete this checklist once against the same APK and send one consolidat
 
 ### Localization
 - [ ] English (India) text is readable and correctly placed.
-- [ ] Use the language control to switch to Russian.
+- [ ] Use the language control during gameplay to switch to Russian.
 - [ ] Russian text is readable and correctly placed.
-- [ ] Switching language does not reset the current journey.
+- [ ] Switch language back and forth while moving and collecting shards; position and progress remain unchanged.
+- [ ] The selected language remains selected after closing and reopening the app.
 
 ### Offline and lifecycle
 - [ ] Enable airplane mode and launch the app.
