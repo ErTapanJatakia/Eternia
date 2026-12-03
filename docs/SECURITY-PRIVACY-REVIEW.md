@@ -268,3 +268,8 @@ Compact landscape UI review identified a potential overlap between the left joys
 ## Compact landscape layout regression — test harness correction — 3 December 2026
 
 Run #174 (`47153735964`) failed during GDScript parsing in the new responsive UI test because the root viewport size type was ambiguous. The failure occurred before compact-layout assertions ran and does not establish a runtime layout failure. The test now explicitly declares `Vector2i` for the saved viewport dimensions (commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`). Run #175 (`47154033879`) is the fresh validation; compact-layout changes remain unvalidated until it passes.
+
+
+## Run #175 — compact landscape UI regression passed — 3 December 2026
+
+Run #175 (`47154033879`) passed all 17 substantive Android workflow stages on test commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`. The responsive UI test exercised the 915×412 compact landscape fixture, verified title-menu control viewport containment, and checked that top utility controls do not intersect either joystick placement. Artifact `15751331161`, 28,364,407 bytes; archive SHA-256 `a588c8b1816983d2a2cd35b2bf5d5d050ed361e3be8a103d624d74c3f7af695f`. Debug validation APK only; not production-signed.
