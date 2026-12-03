@@ -304,6 +304,7 @@ func _show_game() -> void:
 	player.visible = true
 	player.set_process(true)
 	notice_label.text = ""
+	_refresh_systems_text()
 	_update_progress()
 	_layout_interface()
 
