@@ -162,11 +162,15 @@ jobs:
           "$aapt" dump badging "$apk" | tee "$badging"
           grep -Fq "package: name='com.eternia.game'" "$badging"
           grep -Fq "application-label:'ETERNIA'" "$badging"
+          if ! grep -Eq "^launchable-activity:" "$badging"; then
+            echo "::error::Exported APK does not expose a launchable Android activity."
+            exit 1
+          fi
           if ! grep -Eq "^application-icon(-[0-9]+)?:'res/" "$badging"; then
             echo "::error::Exported APK does not expose a packaged launcher icon resource."
             exit 1
           fi
-          echo "Exported APK manifest audit passed: package identity, launcher icon resource and INTERNET permission policy verified."
+          echo "Exported APK manifest audit passed: package identity, launchable activity, launcher icon resource and INTERNET permission policy verified."
 
       - name: Upload APK and checksum
         uses: actions/upload-artifact@v4
