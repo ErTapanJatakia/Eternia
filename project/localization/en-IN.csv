@@ -14,3 +14,6 @@ save_return,Save and Return to Title
 control_label,MOVE
 saved,Journey saved locally
 no_save,No journey found. Begin a new one.
+control_side,Joystick position
+control_side_left,Bottom left
+control_side_right,Bottom right
