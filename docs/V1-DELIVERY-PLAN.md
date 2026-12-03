@@ -817,3 +817,27 @@ Artifact `15756205407`, size 28,371,985 bytes; archive SHA-256 `3a1acdad5d7b90bd
 | # | Milestone | Status |
 |---:|---|---|
 | 127 | Require canonical XP threshold for saved level and XP below the threshold; reject inconsistent progression and recover valid backup | Runtime `7e332f0d192a8464f73ef039ba9fb57e61f3fa01`; negative/recovery tests `16aa574034caf39fa02129da0e689cbcda59bb20`; Run #208 queued |
+
+
+## Run #208 — expanded semantic save recovery and progression invariants passed — 3 December 2026
+
+Run #208 (`47165434939`) completed successfully on source/test commit `16aa574034caf39fa02129da0e689cbcda59bb20`. GitHub reports all 17 substantive workflow stages and post-job cleanup successful.
+
+The added regression coverage verifies backup fallback when the primary contains:
+- An inventory value with an invalid non-dictionary shape.
+- A non-boolean enemy alive flag.
+- Enemy health above the region-specific maximum.
+- An enemy coordinate outside the supported world bounds.
+- An internally inconsistent level/XP threshold.
+- XP equal to or exceeding the next-level threshold.
+
+The write-path tests also verify rejection of inconsistent progression payloads without replacing existing primary bytes. Existing gameplay, save recovery/legacy compatibility, responsive/modal UI, English/Russian localization, offline/privacy, Android export and manifest checks passed.
+
+Artifact `15755422169`, size 28,373,147 bytes; archive SHA-256 `23612da27c09a178ff95609ed7c9379394ef1004ed93af86f598c92fb3dbf09e`; expires 10 December 2026. Debug validation APK only; not production-signed. APK-level checksum was not recoverable from the available run-log response, so it is intentionally not asserted here.
+
+
+## Integration tracker update — milestone 128 — expanded semantic save recovery and progression invariants — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 128 | Recover known-good backup for invalid inventory/enemy subfields and reject internally inconsistent level/XP progression values | Passed in Run #208 |
