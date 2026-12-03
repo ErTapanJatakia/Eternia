@@ -229,3 +229,8 @@ Run #109 (`47107624880`) completed successfully on code commit `8fd68a635dc0cb17
 Localization parity, offline/privacy policy, Android debug export and artifact upload also passed. Artifact ID `15720247176`, size 28,104,695 bytes, SHA-256 `d46e5e401e6d3324ade6d10af4db103a73c2336d887648c7f0516f3be8f60506`, expires 10 December 2026.
 
 This validates the mobile lifecycle follow-up code candidate. The subsequent documentation-only updates do not alter runtime code. PR #8 remains open and unmerged pending tonight's comprehensive physical acceptance.
+
+
+## Gameplay economy regression expansion — 3 December 2026
+
+The gameplay-state test harness has been expanded to cover XP threshold progression and level-up ration rewards, weapon/armour upgrade eligibility and material deductions, insufficient-material rejection, field-ration healing, full-health no-waste behaviour and empty-inventory rejection. These are regression-only additions in commit `638e2441552c02fb46aa43700de975375a61febe`; their first CI result is pending. Existing combat, enemy pursuit, regional quest loop and save-validation coverage remains in place.
