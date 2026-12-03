@@ -109,6 +109,7 @@ func _run_tests() -> void:
 	root_viewport.size = Vector2i(915, 412)
 	await process_frame
 	var phone_size: Vector2 = root_viewport.get_visible_rect().size
+	_expect(is_equal_approx(phone_size.x, 915.0) and is_equal_approx(phone_size.y, 412.0), "compact landscape fixture applies the exact 915x412 viewport dimensions")
 	main.call("_show_title")
 	main.call("_layout_interface")
 	var title_buttons: Array[Control] = [
@@ -120,6 +121,9 @@ func _run_tests() -> void:
 	for title_control in title_buttons:
 		_expect(title_control.position.y >= 0.0 and title_control.position.y + title_control.size.y <= phone_size.y, "compact landscape title menu controls remain vertically visible")
 		_expect(title_control.position.x >= 0.0 and title_control.position.x + title_control.size.x <= phone_size.x, "compact landscape title menu controls remain horizontally visible")
+	for i in range(title_buttons.size()):
+		for j in range(i + 1, title_buttons.size()):
+			_expect(not Rect2(title_buttons[i].position, title_buttons[i].size).intersects(Rect2(title_buttons[j].position, title_buttons[j].size)), "compact landscape title menu controls do not overlap one another")
 	main.call("_start_new_game")
 	var top_controls: Array[Control] = [
 		main.get("weapon_upgrade_button"),
@@ -142,6 +146,7 @@ func _run_tests() -> void:
 	joystick_rect = Rect2(joystick.position, joystick.size)
 	for top_control in top_controls:
 		_expect(not joystick_rect.intersects(Rect2(top_control.position, top_control.size)), "compact landscape right joystick does not overlap top utility controls")
+		_expect(top_control.position.x >= 0.0 and top_control.position.x + top_control.size.x <= phone_size.x, "compact landscape right-side utility control remains in viewport")
 	root_viewport.size = original_viewport_size
 	await process_frame
 	main.call("_layout_interface")
