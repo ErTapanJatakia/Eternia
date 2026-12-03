@@ -40,7 +40,7 @@ The current implementation:
 - Does not make in-app purchases or call paid APIs.
 - Does not share local save data with third parties.
 
-The Run #178 debug APK manifest audit verified that the package does not declare Android's `INTERNET` permission. This is evidence for that tested debug artifact only; the final production APK must be audited again before release.
+The Run #180 debug APK manifest audit verified that the package does not declare Android's `INTERNET` permission. This is evidence for that tested debug artifact only; the final production APK must be audited again before release.
 
 The app store, Android operating system and device manufacturer may process information under their own policies when a user downloads or runs the app. Those platform practices are separate from the app's own data handling.
 
