@@ -53,7 +53,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
-| E-032 | RuStore submission and compliance | Owner input | Owner account, declarations, metadata, age rating, content rights and submission |
+| E-032 | RuStore submission and compliance | Bilingual listing metadata draft prepared; account, declarations, age rating, content rights and submission remain owner-controlled | `docs/RUSTORE-METADATA-DRAFT.md` contains English/Russian draft descriptions and a field-by-field owner checklist; no age rating or legal identity invented |
 | E-033 | Final release build and publication | Owner input | Release signing, store review, owner publication action |
 | E-034 | GitVerse downstream mirror | Owner input | Owner supplies/authorizes destination and access; then configure one-way mirror |
 
@@ -609,3 +609,12 @@ Artifact `15750979019`, size 28,366,285 bytes; archive SHA-256 `a1ee1818423fad3b
 | 109 | Prevent Save & Return from silently leaving gameplay when persistence fails; display localized retry feedback | Implemented; Run #188 pending |
 
 Main-scene commit `5173e7256bb56b6a58883994746758e54f423c42` makes `_save_game()` return the save manager result. Pause entry displays a localized save failure if its automatic save fails; Save & Return now remains in the paused journey and shows a retry message rather than returning to title when persistence fails. English/Russian strings were added in `2d8f37c35d39376100a43eb5ce8756f1b1751ab3` and `ebcb7a4471cb7f43c6ea36760d5de3d8de98a825`. Test commit `63c81180214e501f07bba746aedc9ae537b17050` injects a blocked save destination, verifies the active journey remains paused and recoverable, restores the original save, and verifies a successful retry returns to title. Run #188 (`47157636000`) is pending; no pass is claimed yet.
+
+
+## Integration tracker update — milestone 110 — bilingual RuStore metadata draft — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 110 | Prepare factual English/Russian RuStore listing text and identify remaining owner-controlled fields | Draft prepared at `docs/RUSTORE-METADATA-DRAFT.md`; owner confirmation, store taxonomy/limits, screenshots, legal identity, age rating and submission remain pending |
+
+The draft describes only implemented features and explicitly leaves publisher identity, support contact, privacy-policy URL, package/version confirmation, age rating, content rights and store account actions to the owner.
