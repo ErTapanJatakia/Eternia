@@ -370,3 +370,28 @@ Run #151 (`47130637914`) completed successfully on source/test commit `eb6b273db
 The UI suite now verifies that right-side localized attack/interaction/ration controls are sized to their combined minimum width, do not intersect the joystick hit area, and remain inside viewport boundaries in both supported locales. It also verifies non-overlap between HUD language, Pause, progress and objective controls. Runtime changes: `d6830cb6eb08f532677e33400a38d4810333d8ca`, `6d04b0f64f14f804b86ee0262891b11fc30debef`; tests: `19aeec6301d885f38195e55fa8aa74abd13dc454`, `64de86b004b13f878d4e373c0c9c1edcfefb740c`, and SceneTree viewport helper correction `eb6b273dbd279489bd352d94c4920a41db409b4a`.
 
 Artifact `15733624167` (`eternia-gate0-debug-apk`), size 28,118,018 bytes, archive digest `sha256:e41356e172919d28bd2b70a69e18ad12c641b67c31685000b30a6b3b7a1a9d4c`; expires 10 December 2026. The packaged APK manifest audit passed: application ID `com.eternia.game` and label `ETERNIA` verified, `android.permission.INTERNET` absent. This is a debug validation APK, not a production-signed release. PR #8 remains open and unmerged pending the 24:00 IST comprehensive physical acceptance and final release gates.
+
+
+
+## Engineering update — 3 December 2026, 20:xx IST
+
+### Run #154 — passed
+- Run ID: `47134881010`; tested source/test commit: `fb5eabae955b4ae671fa5c6568b73c3a7f7ef9af`.
+- All 17 substantive Android workflow stages passed, including the new deterministic save backup-finalization failure regression.
+- The test verified safe rejection when the backup destination cannot be replaced, byte-for-byte preservation of the existing primary save, and cleanup of both staged temporary files.
+- Artifact: `15739956887`, 28,118,951 bytes; archive digest `sha256:db8765901d2f753c5ba86ac9303e0afb83a23ec0fd0dc6e37dc81f14c1df2dc5`; expires 10 December 2026.
+- Packaged manifest audit verified `com.eternia.game`, label `ETERNIA`, and absence of `android.permission.INTERNET`. Debug validation artifact only; not production-signed.
+
+### Interim project icon
+- Added original vector project icon `project/assets/eternia_icon.svg` and registered it through `config/icon` in `project/project.godot`.
+- Offline/privacy regression now asserts icon registration and bundled SVG presence.
+- This is an interim engineering icon to remove the missing-project-icon export warning. Final store branding, adaptive/launcher icon review and screenshots remain pending.
+
+### Run #156 — current validation
+- Run ID: `47135539516`; source/test commit: `ca9f9a96228f281f2f1baea1ec842f30e3fd8969`.
+- Fresh Android workflow triggered for icon import, project initialization, policy assertion and APK export validation.
+- Status at this update: in progress during Android export-component installation. No pass or artifact is claimed for Run #156 until it completes.
+
+### Merge and physical acceptance guard
+- PR #8 remains open and unmerged.
+- The one comprehensive phone/tablet physical acceptance remains scheduled for 24:00 IST. Do not request interim device acceptance.
