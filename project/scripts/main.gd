@@ -13,7 +13,6 @@ const SHARD_POSITIONS := [
 	Vector2(1030, 485),
 	Vector2(690, 365)
 ]
-const WORLD_MARGIN := 28.0
 const AUTOSAVE_INTERVAL_SECONDS := 10.0
 
 var localization
@@ -461,9 +460,6 @@ func _continue_game() -> void:
 		var shard_id := "shard_%02d" % index
 		if saved_shards.has(shard_id):
 			collected_shards.append(shard_id)
-	var bounds := get_viewport_rect().size
-	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
-	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
 	queue_redraw()
 	_show_game()
 

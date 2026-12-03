@@ -1,5 +1,8 @@
 extends Node2D
 
+const WORLD_MARGIN := 28.0
+const WORLD_TOP_BOUND := 155.0
+
 @export var move_speed: float = 250.0
 var virtual_direction := Vector2.ZERO
 
@@ -13,6 +16,9 @@ func _process(delta: float) -> void:
 	if direction.length_squared() > 1.0:
 		direction = direction.normalized()
 	position += direction * move_speed * delta
+	var viewport_bounds := get_viewport_rect().size
+	position.x = clampf(position.x, WORLD_MARGIN, viewport_bounds.x - WORLD_MARGIN)
+	position.y = clampf(position.y, WORLD_TOP_BOUND, viewport_bounds.y - WORLD_MARGIN)
 	if direction != Vector2.ZERO:
 		queue_redraw()
 

@@ -222,10 +222,22 @@ func _run_tests() -> void:
 	var lifecycle_position: Dictionary = lifecycle_save.get("player_position", {})
 	_expect(float(lifecycle_position.get("x", -1.0)) == 777.0, "application-pause notification saves the latest player position")
 
+	player.virtual_direction = Vector2.ZERO
 	player.position = Vector2(-1000.0, 10000.0)
-	main.call("_process", 0.016)
-	_expect(is_equal_approx(player.position.x, 28.0), "active gameplay clamps player movement to the left world boundary")
-	_expect(is_equal_approx(player.position.y, viewport_size.y - 28.0), "active gameplay clamps player movement to the bottom world boundary")
+	player.call("_process", 0.016)
+	_expect(is_equal_approx(player.position.x, 28.0), "player controller clamps an out-of-bounds X coordinate")
+	_expect(is_equal_approx(player.position.y, viewport_size.y - 28.0), "player controller clamps an out-of-bounds Y coordinate")
+	player.position = Vector2(29.0, viewport_size.y - 29.0)
+	player.virtual_direction = Vector2(1.0, 1.0)
+	player.call("_process", 0.1)
+	_expect(is_equal_approx(player.position.x, viewport_size.x - 28.0), "player movement cannot cross the right world boundary")
+	_expect(is_equal_approx(player.position.y, viewport_size.y - 28.0), "player movement cannot cross the bottom world boundary")
+	player.position = Vector2(29.0, 156.0)
+	player.virtual_direction = Vector2(-1.0, -1.0)
+	player.call("_process", 0.1)
+	_expect(is_equal_approx(player.position.x, 28.0), "player movement cannot cross the left world boundary")
+	_expect(is_equal_approx(player.position.y, 155.0), "player movement cannot cross the top playable boundary")
+	player.virtual_direction = Vector2.ZERO
 	player.position = Vector2(640.0, 390.0)
 
 	main.call("_show_title")
