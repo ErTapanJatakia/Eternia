@@ -76,3 +76,11 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - Environment geometry is decorative and non-blocking in this slice; movement bounds and touch controls are unchanged. No external art, network requests, new dependencies or paid services are introduced.
 - Gameplay save schema remains v4. Existing saved enemy coordinates remain authoritative when loading schema v3/v4 saves; new default encounter placements apply to fresh journeys and safe defaults.
 - This is a procedural visual differentiation milestone, not final original art/animation or collision-aware level design. Physical review is required for contrast, touch-area clearance and readable gameplay on phone/tablet.
+
+## Regional guide narrative (PR #7 candidate)
+
+- Each of the five regional guides now has a localized display name and a distinct three-stage dialogue sequence: first meeting, active hunt reminder and post-hunt acknowledgement.
+- Dialogue keys are selected from the current region identity, keeping the shared quest state machine while giving each region its own narrative voice.
+- The guide name is rendered above the guide marker using the active en-IN or ru-RU locale.
+- This is a linear narrative layer; it does not add branching choices, new quest state, inventory changes or save-schema migrations.
+- The feature remains offline and uses the existing region catalog and localization files.
