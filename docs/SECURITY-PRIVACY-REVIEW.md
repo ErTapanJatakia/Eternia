@@ -210,3 +210,8 @@ Runtime commit: `8a094ad61505889dcca8e822eb157a3d15a34355`. Test commits: `1a85c
 Run #156 (`47135539516`) passed all 17 substantive Android workflow stages on `ca9f9a96228f281f2f1baea1ec842f30e3fd8969`. The offline/privacy policy regression verified that the original bundled vector icon exists and is registered in the project configuration. Godot imported the asset and generated Android launcher icon resources during APK export. The post-export manifest audit passed with package `com.eternia.game`, label `ETERNIA`, and no `android.permission.INTERNET` declaration.
 
 Artifact `15738864080`, 28,358,936 bytes; archive digest `sha256:904f59287d7ab36982cf7ee9eb03aca431794895b73a532061687d9bdd4f73a8`; expires 10 December 2026. This is a debug validation APK and does not establish production signing or final store icon approval.
+
+
+## Run #157 — packaged launcher-icon resource verification — 3 December 2026
+
+The Android post-export manifest audit was strengthened to require an `application-icon` resource in `aapt dump badging` output, in addition to verifying package identity, application label and absence of `android.permission.INTERNET`. Run #157 (`47136612138`) passed all 17 substantive workflow stages on `7db1c9bb7ce3816170a7068fe7d337fbf7b661a6`, including the new packaged-icon assertion. Artifact `15738773526` has SHA-256 `ad45bd9ee10ca75d551472ad02dcb6f6cac5f823ef4743b8675319d9418d4ca0` and expires 10 December 2026. This verifies presence of an exported launcher-icon resource; it does not establish final visual/brand approval or production signing. Final merged-source, dependency and store-disclosure review remain open.
