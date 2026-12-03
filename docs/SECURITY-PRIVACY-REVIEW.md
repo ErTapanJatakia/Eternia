@@ -377,3 +377,8 @@ Current official RuStore publishing guidance has been checked and recorded in `d
 Run #192 (`47158899537`) passed all 17 substantive workflow stages and both post-job cleanup steps on test commit `3d7a303982e247195f67a00d14f49e5e2737e239`. The test restored the blocked save destination, resumed gameplay, confirmed a successful save clears the stale localized HUD failure notice, then re-paused and completed Save & Return. Save recovery, gameplay, responsive/localized UI, localization, offline/privacy, Android export and manifest audit passed.
 
 Artifact `15753166252`, 28,368,895 bytes; archive SHA-256 `a43afc4ee0432b8658adfc5ded270257a7b83a65d6e555a257259bd5af6c1faf`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Android SDK level manifest gate — 3 December 2026
+
+Run #190's exported debug APK manifest reported minimum SDK 24 and target SDK 36. The Android workflow now asserts `sdkVersion:'24'` and `targetSdkVersion:'36'` in the exported APK's badging output. This prevents accidental minimum-SDK drift and records the compatibility level required by the store listing. Workflow change commit `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`; fresh full Run #194 pending.
