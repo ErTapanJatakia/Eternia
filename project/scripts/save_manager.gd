@@ -5,6 +5,9 @@ const SAVE_VERSION := 2
 
 
 static func save_game(player_position: Vector2, collected_shards: Array[String], gameplay_state: Dictionary = {}) -> bool:
+	if not _is_number(player_position.x) or not _is_number(player_position.y):
+		push_warning("Refusing to save non-finite player coordinates.")
+		return false
 	var payload := {
 		"schema_version": SAVE_VERSION,
 		"player_position": {"x": player_position.x, "y": player_position.y},
@@ -103,4 +106,6 @@ static func _read_valid_payload(path: String) -> Dictionary:
 
 
 static func _is_number(value: Variant) -> bool:
-	return typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT
+	if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
+		return false
+	return is_finite(float(value))
