@@ -208,3 +208,10 @@ Run #104 (`47083310680`) completed successfully on code commit `ed2b7918b37c7507
 The main UI regression harness has now been extended to exercise the 10-second active-play autosave threshold and Android application-pause save notification, in addition to joystick/control separation, viewport bounds, inventory/journal modal pause/resume and joystick input suppression. These additional tests are committed in `6f2eec92276041835738c187dd6b77fc3899b32c`; a fresh workflow run is required before claiming these new assertions pass.
 
 PR #8 remains open and unmerged. The current code and UI harness remain subject to the single comprehensive phone/tablet acceptance scheduled for 24:00 IST.
+
+
+## Run #106 success and mobile lifecycle input hardening — 3 December 2026
+
+Run #106 (`47107311378`) completed successfully on commit `6f2eec92276041835738c187dd6b77fc3899b32c`. All 17 substantive workflow steps passed, including the expanded UI regression for active-play autosave and Android application-pause persistence, save recovery/write guards, gameplay validation, localization parity, offline/privacy policy and Android debug APK export. Artifact ID `15719692067`, size 28,103,755 bytes, SHA-256 `512f3af3cca116d8ff154c28e9c54885861ebe06e74bf8b2a4350458f7b03f28`, expires 10 December 2026.
+
+A further lifecycle edge case was addressed after Run #106: Android may suspend the app while a touch pointer remains active. The main scene now clears player movement on application pause and resume; the joystick clears its active touch/mouse pointer and recentres when the app pauses or the window loses focus. The UI regression now simulates stale pointer state and verifies that pause/resume cannot leave movement stuck. These follow-up changes are committed in `f52481709b9968513b932a23829f5058b4789c2c`, `6a847615578d4174e8d9b912b2d125503be40469` and `8fd68a635dc0cb171d3c8e4b71c7640f11ea737a`; a fresh workflow run is required to validate them.
