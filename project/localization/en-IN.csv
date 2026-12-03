@@ -52,3 +52,11 @@ quest_hunt,Defeat all three riftlings, then return to the eastern gate.
 quest_gate,The eastern gate is open. Travel onward to the next region.
 dust,Dust
 fragments,Fragments
+health,HP
+use_ration,Use Ration
+rations,Rations
+attack_wait,Recovering from your last strike.
+no_rations,You have no Field Rations.
+health_full,Your health is already full.
+ration_used,Field Ration used. You feel stronger.
+player_recovered,You were overwhelmed and recovered at the safe point.

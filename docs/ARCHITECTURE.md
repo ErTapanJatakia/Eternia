@@ -15,8 +15,8 @@
 
 ## Local persistence
 - Save path: `user://eternia_save.json`.
-- Schema version: 1.
-- Stored data: player position, collected shard identifiers, and save timestamp.
+- Base save manager envelope remains versioned; gameplay progression schema is version 3.
+- Stored data includes player position, collected shard identifiers, timestamp, RPG progression, health, inventory and encounter state.
 - Loading validates JSON shape and schema before applying data. Invalid or incompatible files are ignored rather than executed.
 - No personal data is collected; save data remains on-device.
 
@@ -40,3 +40,13 @@ All progress must remain local and versioned. No online services, tracking, adve
 - English (India) and Russian resources now include region names, quest objectives, interaction/combat feedback and guide dialogue.
 
 This remains a first integrated RPG slice: region content uses placeholder geometry and shared enemy archetypes. It is not yet a content-complete RPG. Original region art, character animation, distinct enemy behaviours, dialogue branching, full quest journal, equipment UI, balanced progression, audio and broad device performance work remain in the v1 register.
+
+
+## Survival and combat systems (PR #3)
+
+- Enemies pursue the player when within a bounded aggro radius and apply region-scaled contact damage on a local cooldown.
+- Player health is capped at 100. Defeat restores the player at the safe point with 40 health and respawns the current regional encounter.
+- Player attacks use a short local cadence to prevent button-spam exploits; attack range is explicit.
+- Field Rations restore up to 40 health and are consumed from the local inventory. Level-ups continue to grant a ration.
+- Gameplay save schema v3 persists player health and enemy positions/health/alive state. Loader accepts v2 data and initializes missing health/position fields safely; schema v1 remains supported by the outer save manager's compatibility path.
+- English (India) and Russian resources include health, ration, cooldown and recovery feedback.

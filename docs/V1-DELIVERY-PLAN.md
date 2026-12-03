@@ -1,7 +1,7 @@
 # ETERNIA v1 — Delivery Register
 
-**Baseline:** `main` at `65117454bf04217164c7f1175b4945521c6e8557` (Gate 0 merged)  
-**Delivery branch:** `v1/full-delivery`  
+**Baseline:** `main` at `f9520ecac1908f4dd8d61b0b7df47ddc5ce0f92d` (PR #2 RPG slice merged)  
+**Delivery branches:** `v1/full-delivery` (merged); `v1/survival-combat-loop` (active)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
@@ -23,15 +23,15 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | In progress | Run #17 passed; Run #18 post-merge retry and new integrated gameplay build are being validated |
+| E-002 | Godot Android export pipeline | In progress | Run #39 passed full import/startup/debug APK export on PR #2 head; post-merge main Run #40 is pending |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
-| E-006 | Device compatibility and tablet layouts | Pending + owner input | Implement responsive layouts; owner performs device/tablet acceptance on actual hardware |
-| E-007 | English (India) localization | Done (Gate 0 baseline) | Existing runtime strings physically tested; full v1 string coverage remains part of feature implementation |
-| E-008 | Russian localization | Done (Gate 0 baseline) | Existing runtime strings physically tested; full v1 string coverage remains part of feature implementation |
-| E-009 | Offline-only verification | Done (Gate 0 baseline) | Airplane-mode physical check passed; re-run against final build |
-| E-010 | Save/load and local persistence | Done (Gate 0 baseline) | Basic save/continue/force-stop recovery passed; full systems require save schema expansion and regression |
+| E-006 | Device compatibility and tablet layouts | Physical acceptance passed; further responsive polish in progress | Owner confirms all current physical acceptance checks completed; future feature changes require regression |
+| E-007 | English (India) localization | Current slice physically accepted | New RPG strings validated on device; new survival strings in PR #3 require regression |
+| E-008 | Russian localization | Current slice physically accepted | New RPG strings validated on device; new survival strings in PR #3 require regression |
+| E-009 | Offline-only verification | Done for accepted integrated slice | Airplane-mode and offline behaviour physically confirmed; recheck final release candidate |
+| E-010 | Save/load and local persistence | Schema v2 physically accepted; schema v3 pending | Current PR #2 save/load and force-stop recovery accepted; new health/AI state migration requires validation |
 | E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
 | E-012 | World map and exploration | In progress | Five-region route and eastern-gate transitions integrated; distinct layouts/biomes remain |
 | E-013 | Original world regions and environments | In progress | Five named regions and guide/enemy data integrated; original biome art and unique layouts remain |
@@ -47,9 +47,9 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Existing menus/settings; expand navigation, scaling, contrast, text, input and accessibility checks |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress | Save schema v2, temporary-file replacement, backup recovery and v1 migration integrated; regression pending |
+| E-026 | Crash handling and save integrity | In progress | Schema v2 and backup recovery physically accepted; schema v3 adds health and enemy positions with v1/v2 compatibility |
 | E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
-| E-028 | Full regression and device testing | Owner input | Automated regression plus owner-run physical acceptance on target devices |
+| E-028 | Full regression and device testing | Current integrated slice physically accepted | Owner confirms all physical acceptance checks completed; each future integrated release candidate still needs regression |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Pending + owner input | Create original assets/screenshots; owner confirms final branding and store requirements |
 | E-031 | Privacy policy and store documentation | Owner input | Draft technical disclosures; owner supplies publisher/legal contact and approves legal statements |
@@ -89,20 +89,24 @@ The following are intentionally held rather than fabricated:
 | Stage | Status |
 |---|---|
 | GitHub source of truth | Operational |
-| Godot 4.7.2 Android debug export | Regression under investigation; Run #17 passed, Run #18 failed during CSV reimport; failed job retry requested |
+| Godot 4.7.2 Android debug export | Run #39 passed import, startup, APK export and artifact upload; post-merge Run #40 pending |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
-| Gate 0 local persistence | Physically passed; RPG save schema v2 integrated, new schema needs physical regression |
+| Local persistence | Gate 0 and RPG schema v2 physically accepted; schema v3 compatibility/regression pending |
 | Gate 0 offline behaviour | Physically passed |
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
 | Full v1 systems implementation | In progress; first RPG vertical slice integrated |
 | Automated v1 regression | Pending |
-| Final physical acceptance | Owner input |
+| Integrated RPG slice physical acceptance | Completed and confirmed by owner |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
 
 ## Release decision rule
 
 The v1 release state remains **Not ready** until all implementation tasks are evidenced, automated checks pass, final physical regression is accepted, and owner-controlled store/signing/legal gates are complete.
+
+## Latest survival/combat integration batch (PR #3)
+
+The active branch `v1/survival-combat-loop` adds local enemy pursuit and contact attacks, player health, a recovery point after defeat, attack cadence, Field Ration healing, and persistence schema v3. Schema v3 accepts schema v2 saves and initializes health safely; schema v1 compatibility remains handled by the existing save manager. This batch is not validated until Android CI and physical regression pass.
