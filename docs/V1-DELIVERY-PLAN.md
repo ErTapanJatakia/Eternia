@@ -313,3 +313,8 @@ The tested commit precedes two documentation-only commits on the PR branch. Curr
 ## Android Back navigation regression follow-up — 3 December 2026
 
 After Run #134 passed the Escape/focus-owner assertions, the UI regression suite was extended to exercise the Android Back key explicitly: Back closes the inventory overlay and restores focus to its opener; Back during gameplay opens the pause menu and focuses Resume; Back from the pause menu resumes gameplay and restores focus to the pause HUD control. Test commit `cc7157224c3c74fcb967484e1b7f81741af589ea`. GitHub Actions Run #135 (`47118608936`) was observed queued for this exact commit. Its result is pending; no validation claim is made yet.
+
+
+## Run #137 success — Android Back title-screen guard — 3 December 2026
+
+Run #137 (`47121264419`) completed successfully on commit `a788b17ea889bc3205313962143b27c40aaff01c`. All 17 substantive workflow stages passed: Godot import/startup, save recovery and legacy compatibility, gameplay-state validation and world bounds, responsive controls and modal overlays, English/Russian localization parity, offline/privacy policy, Android debug APK export, packaged APK manifest audit and artifact upload. The added UI regression verifies that Android Back on the title screen does not enter gameplay, set pause state or open an overlay. Artifact `15731686465`, size 28,113,729 bytes, archive digest `sha256:3b896a1333ca673922902323e4f0c1151c5166c1fb682f5fbb2083618c2a39df`, expires 10 December 2026. This is a debug validation APK, not a production-signed release. PR #8 remains open and unmerged pending the single comprehensive physical acceptance at 24:00 IST.
