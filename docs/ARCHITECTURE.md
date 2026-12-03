@@ -36,7 +36,7 @@ All progress must remain local and versioned. No online services, tracking, adve
 - Five named regions are defined: Verdant Reach, Frostveil, Ashen Dominion, Drowned Expanse and Celestial Divide.
 - Combat and progression are offline and deterministic. Defeated enemies grant XP, Continuum Dust and Shard Fragments; level-ups grant a Field Ration.
 - Save schema v2 persists region, player position, shards, quest stage, level/XP, inventory and enemy state.
-- Save writes use a temporary file and verified backup staging before replacing the primary. Schema v1 outer-envelope saves remain readable and initialize the new RPG state at its safe default. Gameplay-state fields are type-checked and bounded before application; malformed inventory/enemy values use safe defaults or clamped limits.
+- Save writes use a temporary file and verified backup staging before replacing the primary. Schema v1 outer-envelope saves remain readable and initialize the new RPG state at its safe default. Gameplay-state fields are type-checked and bounded before application; malformed inventory/enemy values use safe defaults or clamped limits. The reader also validates gameplay schema before accepting a primary envelope, so a structurally valid envelope with an unsupported gameplay schema falls back to a valid backup. If final primary replacement fails, the staged temporary file is removed while the existing save remains preserved.
 - English (India) and Russian resources now include region names, quest objectives, interaction/combat feedback and guide dialogue.
 
 This remains a first integrated RPG slice: region content uses placeholder geometry and shared enemy archetypes. It is not yet a content-complete RPG. Original region art, character animation, distinct enemy behaviours, dialogue branching, full quest journal, equipment UI, balanced progression, audio and broad device performance work remain in the v1 register.
@@ -100,3 +100,19 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 ## Pause and application lifecycle isolation (PR #8 candidate)
 
 The main scene root processes while the SceneTree is paused so keyboard/controller cancellation and pause/overlay navigation remain responsive. The player node is explicitly assigned `Node.PROCESS_MODE_PAUSABLE`; this prevents its movement simulation from running while the tree is paused. The joystick and application pause/resume lifecycle handlers clear stale movement direction and recenter the control. Run #164 passed the automated pause-mode, UI and boundary regression coverage. Device lifecycle acceptance remains pending.
+
+
+## Save recovery and write-failure guarantees (PR #8 candidate)
+
+- Run #168 validated that an outer-envelope v2 primary save with unsupported gameplay schema version 99 is rejected before acceptance; a valid backup is recovered.
+- Run #172 injected failure at the final primary-file replacement step and verified that the staged `.tmp` file is removed, the blocked destination is untouched, and the original primary save can be restored byte-for-byte.
+- Save payload validation continues to reject malformed/non-finite values, unsupported or fractional schema versions, invalid shard identifiers, unsafe JSON values and oversized payloads before replacing existing data.
+- These changes do not migrate, rewrite or delete existing user saves.
+
+## Compact landscape and localized control layout (PR #8 candidate)
+
+- The title-menu stack adapts its vertical spacing to the available viewport height.
+- Top utility controls move away from the left joystick when that side is selected; measured localized minimum widths are used for title, utility and action controls.
+- The action row is laid out according to joystick placement, retaining explicit clearance from the joystick hit area.
+- Run #178 passed the isolated 915×412 SubViewport regression for title-menu visibility/non-overlap, utility-control containment and joystick separation on both sides.
+- Run #180 is validating the follow-up English/Russian label-fit assertions and dynamic control sizing on both joystick sides. Comprehensive physical phone/tablet acceptance remains scheduled for 24:00 IST.
