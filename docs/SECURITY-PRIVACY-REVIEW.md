@@ -89,3 +89,10 @@ The staged-save read-back gate now compares the complete parsed staged payload a
 ### Player world-boundary regression coverage
 
 The main UI headless regression now drives the active player beyond the left and bottom world edges and asserts that the main gameplay loop clamps the player back inside the supported play area. This guards against future controller or viewport-layout changes allowing the player to leave the playable region. Test-only addition; fresh CI validation required.
+
+
+## Run #120 success — staged save read-back validation
+
+Run #120 (`47112742255`) completed successfully on commit `cd78c1e646874935f58499a8a583ae29e0da04fc`. All 17 substantive workflow stages passed, including the save-manager regression that verifies successful writes are immediately readable and do not leave a temporary file, gameplay-state validation, responsive controls/mobile lifecycle tests, localization parity, offline/privacy checks, Android debug APK export, APK manifest audit and artifact upload. Artifact ID `15722412434`, size 28,109,438 bytes; archive digest `sha256:e82732e76f8f5e3669304a2c96c0022f80b06672427b82780bb48135aa599514`; expires 10 December 2026.
+
+Subsequent PR #8 changes extend staged-save verification to compare the entire parsed payload with the intended in-memory payload, and add active-player world-boundary regression assertions. Those newer changes are not covered by Run #120; fresh CI validation is pending in Runs #122 and #123.
