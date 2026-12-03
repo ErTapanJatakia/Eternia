@@ -283,3 +283,8 @@ The responsive UI regression has been strengthened to assert the test viewport r
 ## Compact viewport test fixture correction — 3 December 2026
 
 Run #176 (`47154491771`) failed the exact 915×412 viewport assertion because setting the root `Viewport.size` did not resize the headless root window. This means Run #175's compact-layout assertions ran at the default viewport and must not be represented as phone-size validation. The test now resizes the root `Window.size` directly and asserts the visible viewport dimensions. Test commit `5cd33c8b1f8651d2014e010c588147f6ab7953e4`; Run #177 (`47154938210`) is pending. The compact-phone layout remains unvalidated until that run passes.
+
+
+## Headless viewport fixture — isolated SubViewport correction — 3 December 2026
+
+Run #177 (`47154938210`) showed that root `Window.size` changes also do not alter the root viewport in the headless runner. The test now creates a separate `SubViewport` explicitly sized to 915×412 and attaches a separate main-scene instance for geometry assertions. This is a test-environment correction; no runtime failure has been observed. Test commit `51abafdd9addc3c16ae2347f9759d04e6244136a`; fresh workflow validation is pending.
