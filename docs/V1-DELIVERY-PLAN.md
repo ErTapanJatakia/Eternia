@@ -172,3 +172,12 @@ Gameplay-state integer fields (level, XP, XP threshold, health, quest stage, def
 ## Local save envelope resource and identifier bounds (PR #8 candidate)
 
 The save reader now rejects local JSON save files larger than 256 KiB before parsing. The collected-shard list is limited to the five shard IDs defined by the current game, rejects duplicate/unknown IDs and retains backup recovery for invalid primary payloads. Regression fixtures cover oversized payloads, unknown identifiers, duplicates and over-limit shard arrays. The final code candidate is commit `734bdda435e7f7cc7f6dffb33b89bc594969245a`; Run #95 is in progress.
+
+
+## Run #95 and follow-up save-write validation — 3 December 2026
+
+Run #95 (`47057987158`) completed successfully against candidate `734bdda435e7f7cc7f6dffb33b89bc594969245a`. All 17 workflow steps passed, including Godot import/startup, save-manager regression, gameplay-state regression, en-IN/ru-RU localization checks, offline/privacy policy, Android debug APK export and artifact upload.
+
+Artifact: `eternia-gate0-debug-apk`, ID `15696355626`, size 28,095,408 bytes, SHA-256 `00fce33bb92dbedc38abe642c4efc05af0f2d1eb7c854c060d24bdef79eaad3a`, expires 10 December 2026.
+
+After Run #95, save-write validation was tightened further: invalid shard identifiers and duplicate shard entries are rejected before touching the temporary or primary save; serialized payloads larger than 256 KiB are rejected before writing. Regression cases verify that invalid shard input and oversized gameplay payloads leave the existing primary save byte-for-byte unchanged. These follow-up commits are `ec6bfd3eda74f8183f3780857308a6c5d61cd1b8` and `1790c4d3858e632286351be7ec3a3d7bcfc4d88b`. A new workflow run for these latest writes has not yet been observed; these additions are implemented but not yet CI-validated.
