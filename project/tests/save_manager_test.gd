@@ -6,6 +6,8 @@ const BACKUP_PATH := SAVE_PATH + ".bak"
 const TEMP_PATH := SAVE_PATH + ".tmp"
 const BACKUP_TEMP_PATH := SAVE_PATH + ".bak.tmp"
 
+var failed := false
+
 
 func _initialize() -> void:
 	call_deferred("_run_tests")
@@ -29,17 +31,19 @@ func _run_tests() -> void:
 		"collected_shards": ["shard_02"]
 	})), "legacy envelope fixture written")
 	var legacy := SAVE_MANAGER.load_game()
-	_expect(legacy.get("gameplay_state", null) is Dictionary, "legacy envelope initializes gameplay state")
-	_expect((legacy.get("gameplay_state", {}) as Dictionary).is_empty(), "legacy gameplay state defaults empty")
+	var legacy_state: Variant = legacy.get("gameplay_state", null)
+	_expect(legacy_state is Dictionary, "legacy envelope initializes gameplay state")
+	if legacy_state is Dictionary:
+		_expect(legacy_state.is_empty(), "legacy gameplay state defaults empty")
 	_cleanup()
-	print("ETERNIA save-manager recovery tests passed.")
-	quit(0)
+	print("ETERNIA save-manager recovery tests completed.")
+	quit(1 if failed else 0)
 
 
 func _expect(condition: bool, description: String) -> void:
 	if not condition:
+		failed = true
 		push_error("Save-manager test failed: " + description)
-		quit(1)
 
 
 func _write_text(path: String, value: String) -> bool:
