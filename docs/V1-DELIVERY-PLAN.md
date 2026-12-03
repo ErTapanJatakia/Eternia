@@ -23,7 +23,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Run #180 passed all 17 substantive Android stages | Run #180 validated import/startup, all headless suites, APK export, packaged manifest audit and artifact upload |
+| E-002 | Godot Android export pipeline | Operational; Run #184 passed all 17 substantive Android stages | Run #184 validated import/startup, save/gameplay/UI/localization/offline suites, APK export, packaged manifest audit and artifact upload |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -32,7 +32,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-008 | Russian localization | Integrated; automated parity and compact control sizing passed through Run #180 | Russian/English key parity, non-empty values, placeholders, two-column CSV parsing and compact Russian control labels passed; final PR #8 device review remains pending |
 | E-009 | Offline-only verification | Automated and baseline physical checks passed; final production artifact recheck pending | Run #180 passed offline/privacy policy and packaged manifest audit; INTERNET permission absent from the validated debug APK |
 | E-010 | Save/load and local persistence | Gameplay schema v4; save recovery and failure-path hardening automated-pass through Run #180; physical PR #8 acceptance pending | Run #168 validated gameplay-schema-aware backup recovery; Run #172 validated failed primary-replacement cleanup and byte-for-byte save preservation; Run #180 reran save/legacy tests |
-| E-011 | Core game loop and player controller | Integrated; saved player coordinates now clamp immediately on continue; Run #184 pending | Five-region progression, player movement/bounds, combat, progression, local saves and mobile lifecycle integrated; final gameplay polish and physical acceptance remain |
+| E-011 | Core game loop and player controller | Integrated; immediate saved-position clamp passed Run #184; comprehensive physical acceptance pending | Five-region progression, player movement/bounds, combat, progression, local saves and mobile lifecycle integrated; final gameplay polish and physical acceptance remain |
 | E-012 | World map and exploration | Five-region exploration integrated; physical acceptance pending | Distinct regional environments and encounter placement in Verdant, Frostveil, Ashen, Drowned and Celestial; Run #180 full regression passed |
 | E-013 | Original world regions and environments | Procedural environment treatments integrated; original art/animation pending | Woodland, frozen river, volcanic fissures, drowned causeways and celestial sky-isles are procedural; final original art and animation remain |
 | E-014 | NPCs and interaction system | Five regional guides integrated; richer behaviour pending | Localized guide identities and proximity interaction are implemented; schedules, advanced behaviours and NPC animation remain |
@@ -47,9 +47,9 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | Core menus/settings, modal navigation, focus restoration and responsive controls integrated; physical PR #8 acceptance pending | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry and English/Russian localized label sizing passed Runs #178/#180 |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | Strong local-save validation/recovery integrated; immediate saved-position clamp added; Run #184 pending | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; continued journey now clamps finite out-of-world coordinates before gameplay resumes |
+| E-026 | Crash handling and save integrity | Strong local-save validation/recovery and immediate saved-position clamp passed through Run #184 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; Run #184 confirms out-of-world saved coordinates clamp before gameplay resumes |
 | E-027 | Security and privacy review | Baseline review documented; Run #180 offline/manifest gates passed; final production release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #180, including exact compact 915×412 SubViewport geometry and English/Russian localized controls; Run #184 validates immediate saved-position clamping | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178 and #180; one comprehensive 52-point PR #8 phone/tablet acceptance checklist prepared for 24:00 IST at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #184, including immediate saved-position clamping | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178 and #180; one comprehensive 52-point PR #8 phone/tablet acceptance checklist prepared for 24:00 IST at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -588,6 +588,15 @@ The checklist covers regional environments, guide dialogue, progression, combat/
 
 | # | Milestone | Status |
 |---:|---|---|
-| 108 | Immediately clamp a finite but out-of-world saved player position when continuing a journey | Implemented; Run #184 pending |
+| 108 | Immediately clamp a finite but out-of-world saved player position when continuing a journey | Passed — Run #184 all 17 substantive stages succeeded, including the immediate Continue-position clamp regression |
 
 Player script commit `a42f0eb7b5da5937b05e3cedb66f63e286afefc1` exposes a shared `clamp_to_world_bounds()` method used by the normal movement loop. Main-scene commit `6e5b0150debb06585b3d81dac0ae60426a5d3578` invokes it immediately after restoring player coordinates, before gameplay resumes. Regression commit `a7b5b925eb230eb70579d2f8a3367e2a2e444893` loads a controlled save with finite out-of-world coordinates and asserts the player is already clamped on return from Continue. Run #184 (`47157146617`) is pending; no validation pass is claimed yet.
+
+
+## Run #184 — immediate saved-position clamp and full Android gate passed — 3 December 2026
+
+Run #184 (`47157146617`) completed successfully on test commit `a7b5b925eb230eb70579d2f8a3367e2a2e444893`. All 17 substantive Android workflow stages passed. The new regression writes a controlled finite but out-of-world player position, calls Continue Journey, and verifies the player is clamped to the playable X/Y bounds immediately before gameplay resumes. The player controller and movement-boundary tests also passed.
+
+Save recovery/legacy compatibility, gameplay validation, responsive/modal controls, exact compact 915×412 SubViewport and English/Russian localized control sizing, localization parity, offline/privacy, Android debug APK export, packaged manifest audit and artifact upload all passed.
+
+Artifact `15750979019`, size 28,366,285 bytes; archive SHA-256 `a1ee1818423fad3b04f45128f11867dee9fef524c3c23b97162d3505a71773c1`; expires 10 December 2026. Manifest verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
