@@ -209,6 +209,25 @@ func _run_tests() -> void:
 	var malformed_field_recovery := SAVE_MANAGER.load_game()
 	_expect(float(malformed_field_recovery.get("player_position", {}).get("x", -1.0)) == 101.0, "semantically malformed gameplay fields are rejected and valid backup is recovered")
 
+	var malformed_recovery_cases: Array[Dictionary] = [
+		{"schema_version": 4, "inventory": ["not", "a", "dictionary"]},
+		{"schema_version": 4, "enemies": [{"health": 2, "alive": "true", "x": 500.0, "y": 400.0}]},
+		{"schema_version": 4, "enemies": [{"health": 3, "alive": true, "x": 500.0, "y": 400.0}]},
+		{"schema_version": 4, "enemies": [{"health": 2, "alive": true, "x": 1300.0, "y": 400.0}]}
+	]
+	var recovery_fixture_x := 102.0
+	for malformed_state in malformed_recovery_cases:
+		_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(recovery_fixture_x, ["shard_02"]))), "valid backup for malformed gameplay subfield fixture written")
+		_expect(_write_text(SAVE_PATH, JSON.stringify({
+			"schema_version": 2,
+			"player_position": {"x": 1.0, "y": 2.0},
+			"collected_shards": [],
+			"gameplay_state": malformed_state
+		})), "semantically malformed gameplay subfield primary fixture written")
+		var subfield_recovery := SAVE_MANAGER.load_game()
+		_expect(float(subfield_recovery.get("player_position", {}).get("x", -1.0)) == recovery_fixture_x, "invalid gameplay inventory/enemy field is rejected and valid backup is recovered: " + str(malformed_state))
+		recovery_fixture_x += 1.0
+
 	# A missing primary is a distinct recovery case from a corrupt primary:
 	# the backup must remain independently loadable after an interrupted deletion.
 	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(111.0, ["shard_02"]))), "valid backup for missing-primary recovery fixture written")
