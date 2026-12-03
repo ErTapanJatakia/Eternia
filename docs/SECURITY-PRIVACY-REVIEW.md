@@ -202,3 +202,11 @@ The save-manager follow-up closes a staged-file cleanup gap on backup-copy, stag
 Artifact: `15739956887` (`eternia-gate0-debug-apk`), 28,118,951 bytes; archive digest `sha256:db8765901d2f753c5ba86ac9303e0afb83a23ec0fd0dc6e37dc81f14c1df2dc5`; expires 10 December 2026. The packaged manifest audit passed with application ID `com.eternia.game`, application label `ETERNIA`, and no `android.permission.INTERNET`. This remains a debug validation APK, not a production-signed release.
 
 Runtime commit: `8a094ad61505889dcca8e822eb157a3d15a34355`. Test commits: `1a85cac480371fc20db0b3e2cb3fbfc2170e29a9` and `fb5eabae955b4ae671fa5c6568b73c3a7f7ef9af`. PR #8 remains open and unmerged pending the single 24:00 IST physical acceptance and remaining release gates.
+
+
+
+## Run #156 — icon/export and offline manifest verification — 3 December 2026
+
+Run #156 (`47135539516`) passed all 17 substantive Android workflow stages on `ca9f9a96228f281f2f1baea1ec842f30e3fd8969`. The offline/privacy policy regression verified that the original bundled vector icon exists and is registered in the project configuration. Godot imported the asset and generated Android launcher icon resources during APK export. The post-export manifest audit passed with package `com.eternia.game`, label `ETERNIA`, and no `android.permission.INTERNET` declaration.
+
+Artifact `15738864080`, 28,358,936 bytes; archive digest `sha256:904f59287d7ab36982cf7ee9eb03aca431794895b73a532061687d9bdd4f73a8`; expires 10 December 2026. This is a debug validation APK and does not establish production signing or final store icon approval.
