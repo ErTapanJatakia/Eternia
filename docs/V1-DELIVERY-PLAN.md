@@ -465,6 +465,21 @@ Artifact `15747200784`, 28,361,433 bytes; archive SHA-256 `9d901a31e804af950526f
 
 | # | Milestone | Status |
 |---:|---|---|
-| 101 | Reject primary save envelopes with malformed/unsupported gameplay-state schema and recover valid backup | Implemented; fresh Android workflow Run #168 in progress; validation pending |
+| 101 | Reject primary save envelopes with malformed/unsupported gameplay-state schema and recover valid backup | Passed — Run #168 completed all 17 substantive workflow stages |
 
 Source commit `7a2cea3797376d5dd719075c4fe92a381dae0219` applies the pre-write gameplay-state validator during save-file reads as well. This closes a recovery gap where a structurally valid envelope containing an unsupported gameplay schema could be accepted as primary, preventing fallback to a valid backup. Regression commit `e7dd87ff42d216245ae3b7157ebd0ae0ed6c6ef1` verifies that an unsupported gameplay schema in the primary causes recovery from the valid backup. Run #167 was automatically cancelled/superseded; Run #168 (`47146184462`) is the fresh validation run.
+
+
+## Run #168 — gameplay-schema-aware backup recovery passed — 3 December 2026
+
+Run #168 (`47146184462`) completed successfully against test commit `e7dd87ff42d216245ae3b7157ebd0ae0ed6c6ef1`. All 17 substantive Android workflow stages passed, including the regression that rejects a structurally valid primary envelope containing unsupported gameplay schema version 99 and recovers the valid backup. Project import/startup, save recovery and legacy compatibility, gameplay validation/bounds, responsive/modal UI, English/Russian localization, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload all passed.
+
+Artifact `15747955436`, size 28,361,758 bytes; archive SHA-256 `a48f99b3e27e190100885ed8b49646e72762757c5ec6713daaaf8620ee788c19`; expires 10 December 2026. Manifest checks verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
+
+## Integration tracker update — milestone 102 — primary replacement failure cleanup — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 102 | Remove staged save temp file when final primary replacement fails; deterministic failure-injection regression | Implemented; Run #172 pending |
+
+Runtime commit `58c3be36619e07469c63a555aee320c1eccd6f36` now removes the staged primary temp file when the final atomic rename fails. Regression commits `39cd381632196446a3fb78094c6467a7d54a362d`, `93a8cdc5bb6b11d332ca1ac7dfc43bb5e35d27ef`, and `4702c742dcd4bb950bde741473a2e303482ffd37` simulate a blocked primary destination, verify that the staged temp file is removed and the destination blocker remains untouched, restore the original primary byte-for-byte, and harden test fixture cleanup. Fresh workflow Run #172 (`47153088243`) is pending; no validation pass is claimed.
