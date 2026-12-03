@@ -23,11 +23,11 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Operational; Run #178 passed all 17 substantive stages, including the exact 915×412 SubViewport layout regression | Run #178 (`47155322805`) passed all 17 substantive stages, including Android debug export, packaged manifest audit and isolated 915×412 SubViewport regression; Run #180 validates localized control sizing |
+| E-002 | Godot Android export pipeline | Operational; Operational; Run #178 passed all 17 substantive stages, including the exact 915×412 SubViewport layout regression | Run #180 (`47156039222`) passed all 17 substantive stages, including localized compact-control sizing; Run #178 also passed the isolated 915×412 SubViewport regression |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
-| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact layout implementation and 915×412 automated regression passed Run #178; comprehensive physical acceptance pending; final phone/tablet acceptance pending | Run #178 validates the exact 915×412 SubViewport, title-menu visibility/non-overlap, utility-control containment and separation from both joystick placements; Run #180 adds English/Russian label-fit checks and dynamic sizing on both joystick sides |
+| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact layout implementation and 915×412 automated regression passed Run #178; comprehensive physical acceptance pending; final phone/tablet acceptance pending | Runs #178 and #180 validate the exact 915×412 SubViewport, title-menu visibility/non-overlap, English/Russian label fit, utility/action-control containment and separation from both joystick placements |
 | E-007 | English (India) localization | Integrated; automated parity passed through Run #175 | English/Russian key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-008 | Russian localization | Integrated; automated parity passed through Run #175 | Russian/English key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-009 | Offline-only verification | Automated and baseline physical checks passed; final artifact recheck pending | Run #175 passed offline/privacy policy and packaged manifest audit; INTERNET permission absent |
@@ -49,7 +49,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation and recovery integrated; automated passes through Run #172 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; no existing save rewrite/migration |
 | E-027 | Security and privacy review | Baseline review documented; Run #175 offline/manifest gates passed; final release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #178, including the exact compact 915×412 SubViewport fixture | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172 and #175; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #180, including exact compact 915×412 SubViewport geometry and English/Russian localized controls | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172 and #175; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -547,7 +547,7 @@ Artifact `15749858757`, size 28,364,870 bytes; archive SHA-256 `2ba5169c3b058507
 
 | # | Milestone | Status |
 |---:|---|---|
-| 105 | Size title, utility and action controls to localized minimum widths in English/Russian for both joystick placements | Implemented; Run #180 pending |
+| 105 | Size title, utility and action controls to localized minimum widths in English/Russian for both joystick placements | Passed — Run #180 all 17 substantive workflow stages succeeded, including localized label-fit and layout assertions |
 
 Runtime commit `a1627883bea07bcf7dc9eef09c2c3d6db6304803` measures localized minimum widths for title-menu, utility and action controls on both joystick sides. The left-joystick action row is now right-anchored with explicit spacing; the right-joystick action column remains separated from the joystick hit area. Test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d` checks English/Russian label fit, viewport containment and control/joystick non-overlap in the exact 915×412 SubViewport. Run #180 (`47156039222`) is pending; no pass is claimed yet.
 
@@ -555,3 +555,12 @@ Runtime commit `a1627883bea07bcf7dc9eef09c2c3d6db6304803` measures localized min
 ## E-031 — bilingual privacy policy engineering draft prepared — 3 December 2026
 
 Created `docs/PRIVACY-POLICY-DRAFT.md` with English and Russian drafts describing the current offline-only architecture, local gameplay/preferences data, absence of accounts/analytics/advertising/cloud sync, local retention/deletion controls and save-integrity safeguards. It cites the Run #178 debug APK's no-INTERNET-permission manifest evidence while explicitly requiring a final production APK re-audit. Publisher legal identity, privacy contact, postal address if required, effective date, target audience and applicable legal review remain unresolved placeholders. This draft is not approved for publication or RuStore submission. Commit `55d4915fb7b03dc091019fab5cbc817847a4ec40`.
+
+
+## Run #180 — localized compact controls and full Android gate passed — 3 December 2026
+
+Run #180 (`47156039222`) completed successfully on test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d`. All 17 substantive Android workflow stages passed. The responsive UI regression exercised the exact 915×412 SubViewport in both English and Russian and with both left- and right-side joystick placements. Title, utility and action button labels met their measured minimum widths; utility/action controls remained within viewport bounds and separate from joystick hit areas; utility controls did not overlap one another. Runtime sizing changes are in `a1627883bea07bcf7dc9eef09c2c3d6db6304803`.
+
+Save recovery/legacy compatibility, gameplay validation/bounds, responsive/modal controls, localization parity, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload all passed.
+
+Artifact `15751677609`, size 28,365,928 bytes; archive SHA-256 `389f094c4cad027c3eba21149b2c9490f1de6dac088c6976c24043b1adc4a723`; expires 10 December 2026. Manifest checks verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
