@@ -53,6 +53,23 @@ func _run_tests() -> void:
 
 	systems.load_state({
 		"schema_version": 4,
+		"level": 2.75,
+		"xp": 4.5,
+		"xp_to_next": 150.25,
+		"weapon_tier": 1.5,
+		"inventory": {"continuum_dust": 9.5, "field_ration": 2.25},
+		"enemies": [{"health": 1.5, "x": 500.0, "y": 300.0}]
+	})
+	_expect(systems.level == 1, "fractional level is rejected instead of truncated")
+	_expect(systems.xp == 0, "fractional XP is rejected instead of truncated")
+	_expect(systems.xp_to_next == 100, "fractional XP threshold uses safe default")
+	_expect(systems.weapon_tier == 0, "fractional equipment tier is rejected")
+	_expect(systems.inventory.continuum_dust == 0, "fractional resource count is rejected")
+	_expect(systems.inventory.field_ration == 2, "fractional ration count uses safe default")
+	_expect(int(systems.enemies[0].health) == 2, "fractional enemy health uses region default")
+
+	systems.load_state({
+		"schema_version": 4,
 		"region_index": 4,
 		"level": 12,
 		"xp": 25,
