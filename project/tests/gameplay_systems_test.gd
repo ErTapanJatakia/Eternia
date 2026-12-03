@@ -179,6 +179,46 @@ func _run_tests() -> void:
 	_expect(str(blocked_attack.get("key", "")) == "attack_wait", "melee attack cooldown blocks repeated attacks")
 	_expect(int(cooldown_systems.enemies[0].health) == 2, "blocked attack does not apply additional damage")
 
+	# Regression checks for progression rewards, crafting costs and healing limits.
+	var progression_systems = GAMEPLAY.new()
+	progression_systems._add_xp(100)
+	_expect(progression_systems.level == 2, "reaching the XP threshold advances the player level")
+	_expect(progression_systems.xp == 0 and progression_systems.xp_to_next == 150, "level-up carries the next progression threshold correctly")
+	_expect(progression_systems.inventory.field_ration == 3, "level-up grants one field ration")
+
+	var weapon_systems = GAMEPLAY.new()
+	weapon_systems.inventory.continuum_dust = 10
+	weapon_systems.inventory.shard_fragment = 2
+	var weapon_upgrade: Dictionary = weapon_systems.upgrade_weapon()
+	_expect(str(weapon_upgrade.get("key", "")) == "weapon_upgraded", "weapon upgrade succeeds when materials meet the cost")
+	_expect(weapon_systems.weapon_tier == 1, "successful weapon upgrade advances its tier")
+	_expect(weapon_systems.inventory.continuum_dust == 0 and weapon_systems.inventory.shard_fragment == 0, "weapon upgrade deducts the exact material cost")
+	var blocked_weapon_upgrade: Dictionary = weapon_systems.upgrade_weapon()
+	_expect(str(blocked_weapon_upgrade.get("key", "")) == "upgrade_materials", "weapon upgrade is blocked when materials are insufficient")
+
+	var armor_systems = GAMEPLAY.new()
+	armor_systems.inventory.continuum_dust = 10
+	armor_systems.inventory.shard_fragment = 2
+	var armor_upgrade: Dictionary = armor_systems.upgrade_armor()
+	_expect(str(armor_upgrade.get("key", "")) == "armor_upgraded", "armour upgrade succeeds when materials meet the cost")
+	_expect(armor_systems.armor_tier == 1, "successful armour upgrade advances its tier")
+
+	var ration_systems = GAMEPLAY.new()
+	ration_systems.player_health = 60
+	ration_systems.inventory.field_ration = 1
+	var ration_result: Dictionary = ration_systems.use_field_ration()
+	_expect(str(ration_result.get("key", "")) == "ration_used", "field ration can be consumed when health is below maximum")
+	_expect(ration_systems.player_health == 100 and ration_systems.inventory.field_ration == 0, "field ration restores up to maximum health and consumes one item")
+	ration_systems.inventory.field_ration = 1
+	var full_health_result: Dictionary = ration_systems.use_field_ration()
+	_expect(str(full_health_result.get("key", "")) == "health_full", "field ration is not wasted at maximum health")
+	_expect(ration_systems.inventory.field_ration == 1, "full-health use preserves the ration")
+	ration_systems.player_health = 70
+	ration_systems.inventory.field_ration = 0
+	var empty_ration_result: Dictionary = ration_systems.use_field_ration()
+	_expect(str(empty_ration_result.get("key", "")) == "no_rations", "healing is blocked when no field rations remain")
+	_expect(ration_systems.player_health == 70, "failed healing does not alter player health")
+
 	print("ETERNIA gameplay-state validation tests completed.")
 	quit(1 if failed else 0)
 
