@@ -394,3 +394,10 @@ Artifact `15752024454`, 28,368,889 bytes; archive SHA-256 `58aef4a6b6a1bdefdac74
 ## Android 16 large-screen landscape compatibility — 3 December 2026
 
 Source review identified that Android 16 may ignore orientation restrictions for target-36 apps on large screens unless the app is classified as a game. Godot 4.7.2 exposes `package/app_category`; ETERNIA now explicitly sets `package/app_category=2` (APP_CATEGORY_GAME). The workflow asserts the exported manifest contains Android `appCategory=game`, `isGame=true` and landscape `screenOrientation`. Run #196 (`47160600784`) is validating these assertions. This protects the landscape-only design on supported large-screen Android devices.
+
+
+## Run #196 — Android game category and landscape manifest verified — 3 December 2026
+
+Run #196 (`47160600784`) passed all 17 substantive workflow stages and cleanup. The packaged APK manifest confirms Android `appCategory=game`, `isGame=true`, and landscape `screenOrientation`, plus minimum SDK 24, target SDK 36, package/launcher/icon identity and no INTERNET permission. This implements the Android 16 large-screen game exception for the landscape-only app.
+
+Artifact `15754420295`, 28,368,950 bytes; archive SHA-256 `15634906f2f394a2bfe28b795c678017def355d95a7c767dd9230372eada0724`; expires 10 December 2026. Debug validation APK only; not production-signed.
