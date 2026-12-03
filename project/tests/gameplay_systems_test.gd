@@ -138,6 +138,47 @@ func _run_tests() -> void:
 		else:
 			_expect(str(portal.get("key", "")) == "chronicle_complete", "final region portal completes the chronicle")
 
+
+	# Regression checks for pursuit, contact-damage cooldown, armour and recovery.
+	var pursuit_systems = GAMEPLAY.new()
+	var pursuit_player := Vector2(400.0, 300.0)
+	pursuit_systems.enemies[0].position = Vector2(200.0, 300.0)
+	var initial_distance: float = pursuit_systems.enemies[0].position.distance_to(pursuit_player)
+	pursuit_systems.update_world(pursuit_player, 1.0)
+	_expect(pursuit_systems.enemies[0].position.distance_to(pursuit_player) < initial_distance, "aggroed enemies pursue the player")
+
+	var damage_systems = GAMEPLAY.new()
+	var damage_player := Vector2(500.0, 300.0)
+	damage_systems.enemies[0].position = damage_player + Vector2(20.0, 0.0)
+	damage_systems.update_world(damage_player, 0.1)
+	_expect(damage_systems.player_health == 93, "enemy contact applies the expected base damage")
+	damage_systems.update_world(damage_player, 0.1)
+	_expect(damage_systems.player_health == 93, "enemy attack cooldown prevents immediate repeated damage")
+
+	var armor_systems = GAMEPLAY.new()
+	armor_systems.armor_tier = 2
+	armor_systems.enemies[0].position = damage_player + Vector2(20.0, 0.0)
+	armor_systems.update_world(damage_player, 0.1)
+	_expect(armor_systems.player_health == 97, "armour tier reduces incoming contact damage")
+
+	var recovery_systems = GAMEPLAY.new()
+	recovery_systems.player_health = 1
+	recovery_systems.enemies[0].position = damage_player + Vector2(20.0, 0.0)
+	var recovered_from_defeat: bool = recovery_systems.update_world(damage_player, 0.1)
+	_expect(recovered_from_defeat, "lethal enemy contact reports player defeat recovery")
+	_expect(recovery_systems.player_health == 40, "player returns with the documented recovery health")
+	_expect(recovery_systems.enemies.size() == 3 and recovery_systems.enemies[0].alive, "defeat recovery respawns the regional encounter")
+
+	var cooldown_systems = GAMEPLAY.new()
+	var attack_player := Vector2(600.0, 300.0)
+	cooldown_systems.enemies[0].position = attack_player + Vector2(10.0, 0.0)
+	cooldown_systems.enemies[0].health = 3
+	var first_attack: Dictionary = cooldown_systems.attack(attack_player)
+	var blocked_attack: Dictionary = cooldown_systems.attack(attack_player)
+	_expect(str(first_attack.get("key", "")) == "enemy_hit", "valid melee attack damages an in-range enemy")
+	_expect(str(blocked_attack.get("key", "")) == "attack_wait", "melee attack cooldown blocks repeated attacks")
+	_expect(int(cooldown_systems.enemies[0].health) == 2, "blocked attack does not apply additional damage")
+
 	print("ETERNIA gameplay-state validation tests completed.")
 	quit(1 if failed else 0)
 
