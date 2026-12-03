@@ -460,3 +460,11 @@ The save manager now rejects non-empty gameplay payloads unless their schema ver
 Run #166 (`47145676411`) passed all 17 substantive Android workflow stages on source/test commit `95e284eb19e7e64b1436bf4b007cf80ae8772ec3`. In particular, the save-manager recovery/legacy suite passed with new regressions for string, fractional and unsupported future gameplay schema versions, nested NaN, byte-for-byte primary-save preservation and absence of staged files after rejected writes. Project import/startup, gameplay validation, responsive/modal UI, localization parity, offline/privacy checks, Android APK export and packaged manifest audit also passed.
 
 Artifact `15747200784`, 28,361,433 bytes; archive SHA-256 `9d901a31e804af950526f58d007f69ad6a0a45c1a566d856ef7e62b41dca0ad9`; expires 10 December 2026. Debug validation APK only; not production-signed. Manifest checks verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource, and no INTERNET permission. Physical device acceptance remains scheduled for 24:00 IST; PR #8 remains open and unmerged.
+
+## Integration tracker update — milestone 101 — gameplay-schema-aware backup recovery — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 101 | Reject primary save envelopes with malformed/unsupported gameplay-state schema and recover valid backup | Implemented; fresh Android workflow Run #168 in progress; validation pending |
+
+Source commit `7a2cea3797376d5dd719075c4fe92a381dae0219` applies the pre-write gameplay-state validator during save-file reads as well. This closes a recovery gap where a structurally valid envelope containing an unsupported gameplay schema could be accepted as primary, preventing fallback to a valid backup. Regression commit `e7dd87ff42d216245ae3b7157ebd0ae0ed6c6ef1` verifies that an unsupported gameplay schema in the primary causes recovery from the valid backup. Run #167 was automatically cancelled/superseded; Run #168 (`47146184462`) is the fresh validation run.
