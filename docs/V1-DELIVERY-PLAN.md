@@ -23,11 +23,11 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Run #175 passed all 17 stages; Run #176 exposed compact viewport fixture issue; Run #177 showed root Window.size does not resize the headless root viewport; isolated SubViewport test committed in `51abafdd9addc3c16ae2347f9759d04e6244136a`; Run #178 pending | Run #175 Android debug export and manifest audit passed; Run #178 validates the isolated 915×412 SubViewport fixture |
+| E-002 | Godot Android export pipeline | Operational; Operational; Run #178 passed all 17 substantive stages, including the exact 915×412 SubViewport layout regression | Run #178 (`47155322805`) passed all 17 substantive stages, including Android debug export, packaged manifest audit and isolated 915×412 SubViewport regression |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
-| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact layout implementation committed; actual 915×412 automation pending Run #178; final phone/tablet acceptance pending | 915×412 SubViewport regression now checks title-menu visibility and joystick/utility-control separation; validation pending Run #178; one comprehensive physical acceptance remains scheduled for 24:00 IST |
+| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact layout implementation and 915×412 automated regression passed Run #178; comprehensive physical acceptance pending; final phone/tablet acceptance pending | Run #178 validates the exact 915×412 SubViewport, title-menu visibility/non-overlap, utility-control containment and separation from both joystick placements; comprehensive physical acceptance remains scheduled for 24:00 IST |
 | E-007 | English (India) localization | Integrated; automated parity passed through Run #175 | English/Russian key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-008 | Russian localization | Integrated; automated parity passed through Run #175 | Russian/English key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-009 | Offline-only verification | Automated and baseline physical checks passed; final artifact recheck pending | Run #175 passed offline/privacy policy and packaged manifest audit; INTERNET permission absent |
@@ -49,7 +49,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation and recovery integrated; automated passes through Run #172 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; no existing save rewrite/migration |
 | E-027 | Security and privacy review | Baseline review documented; Run #175 offline/manifest gates passed; final release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #175; Run #176 and #177 exposed root viewport/window fixture limitations; Run #178 validates isolated SubViewport | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172 and #175; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #178, including the exact compact 915×412 SubViewport fixture | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172 and #175; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Owner input | Draft technical disclosures; owner supplies publisher/legal contact and approves legal statements |
@@ -495,7 +495,7 @@ Artifact `15750960785`, size 28,362,696 bytes; archive SHA-256 `04745009bf46123d
 
 | # | Milestone | Status |
 |---:|---|---|
-| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Implementation committed; Run #175's viewport fixture was not actually resized; corrected in test commit `5cd33c8b1f8651d2014e010c588147f6ab7953e4`; Run #177 pending |
+| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Passed — Run #178 validates the compact layout with an isolated 915×412 SubViewport |
 
 Source commit `3a0c7e88a225c4ab689cf6d39cd42714610b0f48` now adapts title-menu vertical spacing to viewport height and shifts the top utility-control cluster away from a left-side joystick on compact landscape layouts. Regression commit `4a0679fb4292eb24cc119f43a7c219e6085e18e6` exercises a 915×412 viewport, all four title-menu controls, both joystick sides, utility-control intersections and viewport containment. Run #174 (`47153735964`) is in progress; no pass is claimed yet.
 
@@ -516,7 +516,7 @@ Artifact `15751331161`, size 28,364,407 bytes; archive SHA-256 `a588c8b1816983d2
 
 | # | Milestone | Status |
 |---:|---|---|
-| 104 | Assert that the automated compact-layout fixture actually applies 915×412 dimensions and verify utility-control containment for both joystick sides | Run #176 proved Viewport.size did not resize root window; test now resizes root Window.size; Run #177 pending |
+| 104 | Assert that the automated compact-layout fixture actually applies 915×412 dimensions and verify utility-control containment for both joystick sides | Passed — Run #178 exact-dimension assertion, title-menu non-overlap and left/right utility-control bounds passed |
 
 
 ## Integration tracker update — milestone 104 — compact viewport fixture precision — 3 December 2026
@@ -532,3 +532,12 @@ Run #176 (`47154491771`) passed import/startup, save recovery, gameplay validati
 ## Run #177 — root-window resize unsupported in headless test environment — 3 December 2026
 
 Run #177 (`47154938210`) passed project import/startup, save recovery, gameplay validation and bounds, then failed the exact 915×412 assertion because changing the root `Window.size` also did not resize the headless viewport. The test now creates an isolated `SubViewport` with an explicitly assigned 915×412 size and runs a separate main-scene instance against it. This avoids relying on root-window resizing and isolates the geometry checks. Test commit `51abafdd9addc3c16ae2347f9759d04e6244136a`; fresh Android workflow pending. Compact-phone validation remains open.
+
+
+## Run #178 — compact landscape layout and full Android gate passed — 3 December 2026
+
+Run #178 (`47155322805`) completed successfully on test commit `51abafdd9addc3c16ae2347f9759d04e6244136a`. All 17 substantive Android workflow stages passed. The responsive UI suite now uses a dedicated `SubViewport` and confirms its actual visible dimensions are exactly 915×412. It verifies all four title-menu controls remain within the viewport and do not overlap, top utility controls remain inside the viewport, and neither left- nor right-side joystick hit areas intersect those controls. This closes the headless root-window resize false-positive encountered in Runs #176/#177.
+
+Save recovery/legacy compatibility, gameplay validation/bounds, responsive/modal controls, English/Russian localization, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload all passed.
+
+Artifact `15749858757`, size 28,364,870 bytes; archive SHA-256 `2ba5169c3b058507cad1f29b2a3e7b94e94d2ef6d22b73e35377c35526d31bae`; expires 10 December 2026. Manifest checks verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
