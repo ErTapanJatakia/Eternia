@@ -28,17 +28,17 @@ func _run_tests() -> void:
 	_expect(joystick.position.x + joystick.size.x <= viewport_size.x, "right-side joystick remains within viewport bounds")
 
 	main.call("_show_inventory")
-	_expect(get_tree().paused, "inventory overlay pauses gameplay simulation")
+	_expect(paused, "inventory overlay pauses gameplay simulation")
 	main.call("_set_joystick_direction", Vector2.RIGHT)
 	var player: Node2D = main.get("player")
 	_expect(player.get("virtual_direction") == Vector2.ZERO, "joystick input is blocked while inventory overlay is open")
 	main.call("_close_overlay")
-	_expect(not get_tree().paused, "closing inventory resumes gameplay")
+	_expect(not paused, "closing inventory resumes gameplay")
 
 	main.call("_show_journal")
-	_expect(get_tree().paused, "quest journal overlay pauses gameplay simulation")
+	_expect(paused, "quest journal overlay pauses gameplay simulation")
 	main.call("_close_overlay")
-	_expect(not get_tree().paused, "closing quest journal resumes gameplay")
+	_expect(not paused, "closing quest journal resumes gameplay")
 
 	main.call("_show_title")
 	main.queue_free()
