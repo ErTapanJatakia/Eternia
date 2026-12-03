@@ -1,0 +1,82 @@
+extends Control
+
+signal direction_changed(direction: Vector2)
+
+const DEADZONE := 0.14
+const VISUAL_RADIUS := 70.0
+const KNOB_RADIUS := 27.0
+
+var _active_touch := -1
+var _mouse_active := false
+var _knob_offset := Vector2.ZERO
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	queue_redraw()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		var local_position := _to_local_position(event.position)
+		if event.pressed and _active_touch == -1 and Rect2(Vector2.ZERO, size).has_point(local_position):
+			_active_touch = event.index
+			_update_stick(local_position)
+			get_viewport().set_input_as_handled()
+		elif not event.pressed and event.index == _active_touch:
+			_active_touch = -1
+			reset_stick()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventScreenDrag and event.index == _active_touch:
+		_update_stick(_to_local_position(event.position))
+		get_viewport().set_input_as_handled()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		var local_mouse := _to_local_position(event.position)
+		if event.pressed and not _mouse_active and Rect2(Vector2.ZERO, size).has_point(local_mouse):
+			_mouse_active = true
+			_update_stick(local_mouse)
+			get_viewport().set_input_as_handled()
+		elif not event.pressed and _mouse_active:
+			_mouse_active = false
+			reset_stick()
+			get_viewport().set_input_as_handled()
+	elif event is InputEventMouseMotion and _mouse_active:
+		_update_stick(_to_local_position(event.position))
+		get_viewport().set_input_as_handled()
+
+
+func _to_local_position(screen_position: Vector2) -> Vector2:
+	return get_global_transform_with_canvas().affine_inverse() * screen_position
+
+
+func _update_stick(local_position: Vector2) -> void:
+	var center := size * 0.5
+	var offset := local_position - center
+	var max_distance := minf(size.x, size.y) * 0.38
+	if offset.length() > max_distance:
+		offset = offset.normalized() * max_distance
+	_knob_offset = offset
+	var strength := clampf(offset.length() / max_distance, 0.0, 1.0)
+	var direction := Vector2.ZERO
+	if strength >= DEADZONE:
+		direction = offset / max_distance
+	direction_changed.emit(direction)
+	queue_redraw()
+
+
+func reset_stick() -> void:
+	_knob_offset = Vector2.ZERO
+	direction_changed.emit(Vector2.ZERO)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var center := size * 0.5
+	var radius := minf(VISUAL_RADIUS, minf(size.x, size.y) * 0.42)
+	draw_circle(center, radius, Color(0.05, 0.09, 0.13, 0.52))
+	draw_arc(center, radius, 0.0, TAU, 72, Color(0.78, 0.84, 0.88, 0.78), 3.0, true)
+	draw_arc(center, radius * 0.55, 0.0, TAU, 64, Color(0.78, 0.84, 0.88, 0.22), 1.5, true)
+	draw_line(center + Vector2(-radius * 0.72, 0), center + Vector2(radius * 0.72, 0), Color(0.78, 0.84, 0.88, 0.2), 1.0)
+	draw_line(center + Vector2(0, -radius * 0.72), center + Vector2(0, radius * 0.72), Color(0.78, 0.84, 0.88, 0.2), 1.0)
+	draw_circle(center + _knob_offset, KNOB_RADIUS, Color(0.76, 0.84, 0.88, 0.92))
+	draw_arc(center + _knob_offset, KNOB_RADIUS, 0.0, TAU, 40, Color(0.95, 0.82, 0.57, 0.95), 2.0, true)
