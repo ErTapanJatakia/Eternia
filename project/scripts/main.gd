@@ -47,6 +47,14 @@ var attack_button: Button
 var ration_button: Button
 var weapon_upgrade_button: Button
 var armor_upgrade_button: Button
+var inventory_button: Button
+var journal_button: Button
+var overlay_panel: Control
+var overlay_card: Panel
+var overlay_title: Label
+var overlay_body: Label
+var overlay_close_button: Button
+var overlay_mode := ""
 var last_health := 100
 
 
@@ -170,6 +178,14 @@ func _build_interface() -> void:
 	armor_upgrade_button.custom_minimum_size = Vector2(196, 44)
 	armor_upgrade_button.size = armor_upgrade_button.custom_minimum_size
 	armor_upgrade_button.pressed.connect(_upgrade_armor)
+	inventory_button = _make_button(game_hud)
+	inventory_button.custom_minimum_size = Vector2(174, 42)
+	inventory_button.size = inventory_button.custom_minimum_size
+	inventory_button.pressed.connect(_show_inventory)
+	journal_button = _make_button(game_hud)
+	journal_button.custom_minimum_size = Vector2(174, 42)
+	journal_button.size = journal_button.custom_minimum_size
+	journal_button.pressed.connect(_show_journal)
 	systems_label = Label.new()
 	systems_label.add_theme_font_size_override("font_size", 16)
 	systems_label.add_theme_color_override("font_color", Color(0.82, 0.88, 0.83))
@@ -206,6 +222,48 @@ func _build_interface() -> void:
 	save_return_button.pressed.connect(_save_and_return)
 	pause_panel.set_meta("pause_title", pause_title)
 	pause_panel.visible = false
+
+	overlay_panel = Control.new()
+	overlay_panel.name = "InventoryJournalOverlay"
+	overlay_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui.add_child(overlay_panel)
+	var overlay_shade := ColorRect.new()
+	overlay_shade.color = Color(0.01, 0.02, 0.04, 0.84)
+	overlay_shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	overlay_panel.add_child(overlay_shade)
+	overlay_card = Panel.new()
+	overlay_card.add_theme_stylebox_override("panel", _make_overlay_style())
+	overlay_panel.add_child(overlay_card)
+	overlay_title = Label.new()
+	overlay_title.add_theme_font_size_override("font_size", 30)
+	overlay_title.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
+	overlay_title.size = Vector2(680, 48)
+	overlay_card.add_child(overlay_title)
+	overlay_body = Label.new()
+	overlay_body.add_theme_font_size_override("font_size", 20)
+	overlay_body.add_theme_color_override("font_color", Color(0.84, 0.89, 0.86))
+	overlay_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	overlay_body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	overlay_card.add_child(overlay_body)
+	overlay_close_button = _make_button(overlay_card)
+	overlay_close_button.custom_minimum_size = Vector2(176, 48)
+	overlay_close_button.size = overlay_close_button.custom_minimum_size
+	overlay_close_button.pressed.connect(_close_overlay)
+	overlay_panel.visible = false
+
+
+func _make_overlay_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.055, 0.085, 0.12, 0.98)
+	style.border_color = Color(0.48, 0.61, 0.55, 0.9)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 28.0
+	style.content_margin_top = 22.0
+	style.content_margin_right = 28.0
+	style.content_margin_bottom = 22.0
+	return style
 
 
 func _make_button(parent: Node) -> Button:
@@ -265,6 +323,9 @@ func _refresh_text() -> void:
 	ration_button.text = localization.text_for("use_ration")
 	weapon_upgrade_button.text = localization.text_for("upgrade_weapon")
 	armor_upgrade_button.text = localization.text_for("upgrade_armor")
+	inventory_button.text = localization.text_for("inventory")
+	journal_button.text = localization.text_for("quest_journal")
+	overlay_close_button.text = localization.text_for("close")
 	_refresh_systems_text()
 	resume_button.text = localization.text_for("resume")
 	save_return_button.text = localization.text_for("save_return")
@@ -293,7 +354,19 @@ func _layout_interface() -> void:
 	ration_button.position = Vector2(size.x - 390, size.y - 142)
 	weapon_upgrade_button.position = Vector2(34, 166)
 	armor_upgrade_button.position = Vector2(240, 166)
+	inventory_button.position = Vector2(34, 220)
+	journal_button.position = Vector2(220, 220)
 	systems_label.position = Vector2(34, 88)
+	if is_instance_valid(overlay_card):
+		var card_width := clampf(size.x - 48.0, 360.0, 820.0)
+		var card_height := clampf(size.y - 72.0, 360.0, 560.0)
+		overlay_card.size = Vector2(card_width, card_height)
+		overlay_card.position = (size - overlay_card.size) * 0.5
+		overlay_title.position = Vector2(28, 22)
+		overlay_title.size = Vector2(card_width - 56, 48)
+		overlay_body.position = Vector2(30, 88)
+		overlay_body.size = Vector2(card_width - 60, card_height - 166)
+		overlay_close_button.position = Vector2(card_width - 206, card_height - 70)
 	joystick.position = Vector2(34, size.y - 210) if joystick_side == "left" else Vector2(size.x - 210, size.y - 210)
 	pause_panel.get_meta("pause_title").position = Vector2(size.x * 0.5 - 90, size.y * 0.5 - 120)
 	resume_button.position = Vector2(size.x * 0.5 - 105, size.y * 0.5 - 48)
@@ -309,6 +382,7 @@ func _show_title() -> void:
 	title_panel.visible = true
 	game_hud.visible = false
 	pause_panel.visible = false
+	overlay_panel.visible = false
 	player.visible = false
 	player.set_process(false)
 	continue_button.disabled = SAVE_MANAGER.load_game().is_empty()
@@ -323,6 +397,7 @@ func _show_game() -> void:
 	title_panel.visible = false
 	game_hud.visible = true
 	pause_panel.visible = false
+	overlay_panel.visible = false
 	player.visible = true
 	player.set_process(true)
 	notice_label.text = ""
@@ -407,6 +482,7 @@ func _interact() -> void:
 	else:
 		notice_label.text = localization.text_for(str(result.get("key", "no_interaction")))
 	_refresh_systems_text()
+	_refresh_overlay_content()
 	_save_game()
 	queue_redraw()
 
@@ -417,6 +493,7 @@ func _attack() -> void:
 	var result: Dictionary = gameplay.attack(player.position)
 	notice_label.text = localization.text_for(str(result.get("key", "attack_miss")))
 	_refresh_systems_text()
+	_refresh_overlay_content()
 	_save_game()
 	queue_redraw()
 
@@ -427,6 +504,7 @@ func _upgrade_weapon() -> void:
 	var result: Dictionary = gameplay.upgrade_weapon()
 	notice_label.text = localization.text_for(str(result.get("key", "upgrade_materials")))
 	_refresh_systems_text()
+	_refresh_overlay_content()
 	_save_game()
 
 
@@ -436,6 +514,7 @@ func _upgrade_armor() -> void:
 	var result: Dictionary = gameplay.upgrade_armor()
 	notice_label.text = localization.text_for(str(result.get("key", "upgrade_materials")))
 	_refresh_systems_text()
+	_refresh_overlay_content()
 	_save_game()
 
 
@@ -445,7 +524,47 @@ func _use_ration() -> void:
 	var result: Dictionary = gameplay.use_field_ration()
 	notice_label.text = localization.text_for(str(result.get("key", "no_rations")))
 	_refresh_systems_text()
+	_refresh_overlay_content()
 	_save_game()
+
+
+func _show_inventory() -> void:
+	if not world_active or paused:
+		return
+	overlay_mode = "inventory"
+	overlay_panel.visible = true
+	_refresh_overlay_content()
+	_layout_interface()
+
+
+func _show_journal() -> void:
+	if not world_active or paused:
+		return
+	overlay_mode = "journal"
+	overlay_panel.visible = true
+	_refresh_overlay_content()
+	_layout_interface()
+
+
+func _close_overlay() -> void:
+	overlay_panel.visible = false
+	overlay_mode = ""
+
+
+func _refresh_overlay_content() -> void:
+	if not is_instance_valid(overlay_panel) or not overlay_panel.visible:
+		return
+	if overlay_mode == "inventory":
+		var weapon_cost: int = 10 + gameplay.weapon_tier * 10
+		var weapon_fragments: int = 2 + gameplay.weapon_tier
+		var armor_cost: int = 10 + gameplay.armor_tier * 10
+		var armor_fragments: int = 2 + gameplay.armor_tier
+		overlay_title.text = localization.text_for("inventory_equipment")
+		overlay_body.text = "%s: %d\n%s: %d\n%s: %d\n\n%s: %d / 3\n%s: %d / 3\n\n%s\n%s\n\n%s\n%s" % [localization.text_for("dust"), gameplay.inventory.continuum_dust, localization.text_for("fragments"), gameplay.inventory.shard_fragment, localization.text_for("rations"), gameplay.inventory.field_ration, localization.text_for("weapon_tier"), gameplay.weapon_tier, localization.text_for("armor_tier"), gameplay.armor_tier, localization.text_for("weapon_next_cost") % [weapon_cost, weapon_fragments] if gameplay.weapon_tier < 3 else localization.text_for("weapon_maxed"), localization.text_for("armor_next_cost") % [armor_cost, armor_fragments] if gameplay.armor_tier < 3 else localization.text_for("armor_maxed"), localization.text_for("weapon_effect"), localization.text_for("armor_effect")]
+	elif overlay_mode == "journal":
+		var journal: Dictionary = gameplay.quest_journal()
+		overlay_title.text = localization.text_for("quest_journal")
+		overlay_body.text = "%s: %s\n%s: %s\n%s: %d\n%s: %d\n%s: %d / %d\n\n%s: %d / %d" % [localization.text_for("journal_region"), localization.text_for(str(journal.region_key)), localization.text_for("journal_objective"), localization.text_for(str(journal.objective_key)), localization.text_for("journal_enemies"), int(journal.living_enemies), localization.text_for("journal_defeated"), int(journal.defeated_total), localization.text_for("journal_region_progress"), int(journal.region_number), int(journal.region_count), localization.text_for("journal_shards"), collected_shards.size(), SHARD_POSITIONS.size()]
 
 
 func _refresh_systems_text() -> void:
@@ -460,6 +579,7 @@ func _refresh_systems_text() -> void:
 	else:
 		objective_label.text = localization.text_for("quest_gate")
 	_update_progress()
+	_refresh_overlay_content()
 
 
 func _update_progress() -> void:
