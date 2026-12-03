@@ -81,6 +81,8 @@ static func _read_valid_payload(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return {}
+	if file.get_length() > 262144:
+		return {}
 	var parser := JSON.new()
 	if parser.parse(file.get_as_text()) != OK or typeof(parser.data) != TYPE_DICTIONARY:
 		return {}
