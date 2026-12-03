@@ -16,15 +16,17 @@ func _initialize() -> void:
 func _run_tests() -> void:
 	_cleanup()
 	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
-	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save succeeds and stages backup")
+	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save stages backup")
+	_expect(SAVE_MANAGER.save_game(Vector2(500.0, 600.0), ["shard_00", "shard_01", "shard_02"], {"schema_version": 4}), "third save rotates backup")
 	_expect(_write_text(SAVE_PATH, "{broken"), "corrupt primary fixture written")
 	var recovered := SAVE_MANAGER.load_game()
 	var recovered_position: Dictionary = recovered.get("player_position", {})
 	_expect(not recovered.is_empty(), "valid backup recovers after primary corruption")
-	_expect(float(recovered_position.get("x", -1.0)) == 100.0, "backup retains previous player position")
-	_expect(recovered.get("collected_shards", []) == ["shard_00"], "backup retains previous shard progress")
-	_expect(not SAVE_MANAGER.save_game(Vector2(500.0, 600.0), [], {"schema_version": 4}), "invalid primary is not rotated into backup")
+	_expect(float(recovered_position.get("x", -1.0)) == 300.0, "rotated backup retains immediately previous player position")
+	_expect(recovered.get("collected_shards", []) == ["shard_00", "shard_01"], "rotated backup retains immediately previous shard progress")
+	_expect(not SAVE_MANAGER.save_game(Vector2(700.0, 800.0), [], {"schema_version": 4}), "invalid primary is not rotated into backup")
 	_expect(_read_text(SAVE_PATH) == "{broken", "failed save leaves invalid primary untouched")
+
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 1,
 		"player_position": {"x": 12.0, "y": 34.0},
@@ -35,6 +37,7 @@ func _run_tests() -> void:
 	_expect(legacy_state is Dictionary, "legacy envelope initializes gameplay state")
 	if legacy_state is Dictionary:
 		_expect(legacy_state.is_empty(), "legacy gameplay state defaults empty")
+
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
 		"player_position": {"x": 55.0, "y": 66.0},
@@ -45,7 +48,39 @@ func _run_tests() -> void:
 	var primary_preferred := SAVE_MANAGER.load_game()
 	var primary_position: Dictionary = primary_preferred.get("player_position", {})
 	_expect(float(primary_position.get("x", -1.0)) == 55.0, "valid primary takes precedence over malformed backup")
+
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(77.0, ["shard_backup"]))), "valid backup for malformed-coordinate test written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": "not-a-number", "y": 66.0},
+		"collected_shards": [],
+		"gameplay_state": {}
+	})), "malformed-coordinate primary fixture written")
+	var coordinate_recovery := SAVE_MANAGER.load_game()
+	_expect(float(coordinate_recovery.get("player_position", {}).get("x", -1.0)) == 77.0, "nonnumeric coordinates are rejected and valid backup is used")
+
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(88.0, ["shard_backup"]))), "valid backup for malformed-shard test written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": [42],
+		"gameplay_state": {}
+	})), "malformed-shard primary fixture written")
+	var shard_recovery := SAVE_MANAGER.load_game()
+	_expect(float(shard_recovery.get("player_position", {}).get("x", -1.0)) == 88.0, "non-string shard identifiers are rejected and valid backup is used")
+
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(99.0, ["shard_backup"]))), "valid backup for malformed-gameplay test written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": [],
+		"gameplay_state": ["invalid"]
+	})), "malformed-gameplay primary fixture written")
+	var gameplay_recovery := SAVE_MANAGER.load_game()
+	_expect(float(gameplay_recovery.get("player_position", {}).get("x", -1.0)) == 99.0, "non-dictionary gameplay payload is rejected and valid backup is used")
+
 	_expect(_write_text(SAVE_PATH, "{invalid primary"), "malformed primary fixture written")
+	_expect(_write_text(BACKUP_PATH, "{invalid backup"), "malformed backup fixture written")
 	_expect(SAVE_MANAGER.load_game().is_empty(), "malformed primary and backup fail closed")
 	_expect(_write_text(BACKUP_PATH, JSON.stringify({
 		"schema_version": 99,
@@ -57,6 +92,15 @@ func _run_tests() -> void:
 	_cleanup()
 	print("ETERNIA save-manager recovery tests completed.")
 	quit(1 if failed else 0)
+
+
+func _valid_payload(position_x: float, shards: Array) -> Dictionary:
+	return {
+		"schema_version": 2,
+		"player_position": {"x": position_x, "y": 200.0},
+		"collected_shards": shards,
+		"gameplay_state": {"schema_version": 4}
+	}
 
 
 func _expect(condition: bool, description: String) -> void:
