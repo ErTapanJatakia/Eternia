@@ -33,7 +33,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-007 | English (India) localization | Integrated; automated parity and compact control sizing passed through Run #196 | English/Russian key parity, non-empty values, placeholders, two-column CSV parsing, compact English labels and localized save-failure feedback passed |
 | E-008 | Russian localization | Integrated; automated parity and compact control sizing passed through Run #196 | English/Russian key parity, non-empty values, placeholders, two-column CSV parsing, compact Russian labels and localized save-failure feedback passed |
 | E-009 | Offline-only verification | Automated checks passed through Run #208; final production artifact recheck pending | Run #208 offline/privacy policy and packaged manifest audit passed; INTERNET permission absent from validated debug APK |
-| E-010 | Save/load and local persistence | Gameplay schema v4; Run #210 passed semantic validation, malformed inventory/enemy fallback, XP invariants and enemy alive/health consistency; physical acceptance pending | Run #200 recovery repair; Run #205 semantic-invalid primary fallback; Run #208 XP/inventory/enemy checks; Run #210 contradictory enemy-state rejection and backup fallback |
+| E-010 | Save/load and local persistence | Gameplay schema v4; Run #211 also confirms canonical level-12 progression and consistent live/defeated enemy records are accepted; physical acceptance pending | Run #210 malformed-state rejection and backup fallback; Run #211 positive canonical state acceptance |
 | E-011 | Core game loop and player controller | Integrated; movement/bounds and immediate saved-position clamp passed Run #184; physical acceptance pending | Five-region progression, movement, combat, progression, local saves and mobile lifecycle integrated; final gameplay polish and physical acceptance remain |
 | E-012 | World map and exploration | Five-region exploration integrated; physical acceptance pending | Distinct procedural regional environments and encounter placement in Verdant, Frostveil, Ashen, Drowned and Celestial; full regression passed Run #196 |
 | E-013 | Original world regions and environments | Procedural environment treatments integrated; original art/animation pending | Woodland, frozen river, volcanic fissures, drowned causeways and celestial sky-isles are procedural; final original art and animation remain |
@@ -51,7 +51,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Run #210 passed semantic gameplay validation, malformed inventory/enemy fallback, XP invariants and enemy alive/health consistency; physical acceptance pending | Run #200 recovery repair; Run #205 semantic field checks; Run #208 malformed inventory/enemy and XP invariants; Run #210 rejects contradictory alive/health pairs and recovers valid backup |
 | E-027 | Security and privacy review | Run #210 offline/manifest gates passed; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; save semantic validation/recovery, backup preservation and enemy-state consistency covered by regression; bilingual privacy draft prepared |
-| E-028 | Full regression and device testing | Full Android regression passed Run #210; 52-point physical acceptance pending | Run #210 full Android gate, including semantic save validation, enemy alive/health consistency, backup recovery, UI/localization/offline checks and APK manifest audit |
+| E-028 | Full regression and device testing | Full Android regression passed Run #211; 52-point physical acceptance pending | Run #211 full Android gate plus positive semantic-save acceptance for canonical progression and consistent enemy states |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #208 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -877,4 +877,15 @@ Artifact `15756586821`, size 28,373,436 bytes; archive SHA-256 `6b7aaea350983453
 
 | # | Milestone | Status |
 |---:|---|---|
-| 131 | Confirm semantic validation accepts a canonical level-12 progression state with formula-consistent XP threshold and valid live/defeated enemy records | Positive regression committed in `78391825d2fac9afbd2a3f19ff1a256eb612558f`; Run #211 (`47167108741`) in progress |
+| 131 | Confirm semantic validation accepts a canonical level-12 progression state with formula-consistent XP threshold and valid live/defeated enemy records | Passed in Run #211 (`47167108741`) on test commit `78391825d2fac9afbd2a3f19ff1a256eb612558f` |
+
+
+## Run #211 — positive semantic-save acceptance and full Android gate passed — 3 December 2026
+
+Run #211 (`47167108741`) completed successfully: all 17 substantive Android workflow stages and post-job cleanup passed on test commit `78391825d2fac9afbd2a3f19ff1a256eb612558f`.
+
+The positive semantic-save fixture passed for a canonical level-12 state (`xp=25`, `xp_to_next=650`), bounded player/equipment/inventory fields, one live enemy with positive health and one defeated enemy with zero health. This confirms the stricter cross-field validator rejects malformed states without rejecting a representative valid gameplay snapshot.
+
+All save recovery, semantic validation, gameplay/bounds, responsive/modal UI, English/Russian localization, offline/privacy, Android export and manifest stages passed. Manifest again verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, game category, `isGame=true`, landscape orientation, launcher alias/icon and no INTERNET permission.
+
+Artifact `15757241761`, size 28,374,041 bytes; archive SHA-256 `58108742f9456903549212c85f66eff7690b6ed972235f6ff11157e69ce2295f`; APK SHA-256 `bf8d73ccad0da48033a209546e7672bf79bb0ca4138eacb5f5cbf5490eb69a61`; expires 10 December 2026. Debug validation APK only; not production-signed.
