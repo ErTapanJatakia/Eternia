@@ -353,3 +353,10 @@ Artifact `15752305997`, 28,368,066 bytes; archive SHA-256 `d97a1c0d1e9ea9c5ca888
 ## Active-play save failure feedback — 3 December 2026
 
 Save failures are now surfaced consistently: during active play the HUD notice displays the localized retry message; while paused the pause title displays it and Save & Return leaves the journey open. Runtime commit `c495c3b1ad179ff2f7363000f87d517b48c31485`; regression commit `77a4de3170112cb141bcf48c9aee21454da9f5b1`. Run #190 (`47158207436`) is queued; automated validation pending.
+
+
+## Run #190 — active-play and pause save failure feedback passed — 3 December 2026
+
+Run #190 (`47158207436`) passed all 17 substantive workflow stages on test commit `77a4de3170112cb141bcf48c9aee21454da9f5b1`. The regression injected a blocked save destination during active play and verified a localized HUD notice, then verified pause failure feedback, Save & Return remaining paused/open, byte-for-byte restoration of the original primary save, and a successful retry. Save recovery, gameplay, compact/localized UI, localization, offline/privacy, Android export and manifest audit all passed.
+
+Artifact `15751078981`, 28,368,595 bytes; archive SHA-256 `e37f10981b99922ebfdf9ae4ade0385021a7bc9a37c86c2f0d5698035a273afa`; expires 10 December 2026. Debug validation APK only; not production-signed.
