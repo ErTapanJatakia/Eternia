@@ -446,3 +446,11 @@ Artifact: `15744568443` (`eternia-gate0-debug-apk`), 28,359,794 bytes; archive S
 | 99 | Run #164 pause-mode/player-boundary regression and Android manifest validation | Passed — all 17 substantive workflow stages; artifact `15744568443`; PR #8 remains unmerged pending the single 24:00 IST physical acceptance |
 
 The three documentation-only commits following the tested source/test head record Run #164 evidence and lifecycle architecture. They do not change runtime code or tests. The last runtime/test commit remains `7ab47905f43c53a6b93261a79b7ab6f4c356acbe`; the preceding documentation tip was `65497f91c07e5b7086218f720eb26ee5ef3f57da`; this tracker update is committed as `aa265784c75a5b1723ccadfad806793c6d876846`.
+
+## Integration tracker update — milestone 100 — gameplay save payload validation — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 100 | Reject malformed gameplay save payloads before staging writes | Implemented; Android workflow Run #166 in progress; validation pending |
+
+The save manager now rejects non-empty gameplay payloads unless their schema version is a finite integer in the supported range 2–4. A recursive JSON-safety check rejects non-finite floating-point values, non-string dictionary keys and non-JSON Variant types before serialization or any temporary-file/backup operation. Empty gameplay dictionaries remain accepted for legacy/default call compatibility. New tests cover string, fractional and unsupported future schema versions, nested NaN, byte-for-byte preservation of the existing primary save, and absence of staged files after rejection. This change does not migrate, rewrite or delete existing saves.
