@@ -438,3 +438,11 @@ The latest runtime correction explicitly sets the player node to `Node.PROCESS_M
 The packaged manifest audit verified application ID `com.eternia.game`, label `ETERNIA`, the exported Godot launcher activity-alias targeting `com.godot.game.GodotApp`, MAIN and LAUNCHER intents, a packaged launcher icon resource, and absence of `android.permission.INTERNET`.
 
 Artifact: `15744568443` (`eternia-gate0-debug-apk`), 28,359,794 bytes; archive SHA-256 `aae8b29227574ae8fe7442e39ebd972cf34727b4a0599ad0b2b5faf1e242d6f2`; expires 10 December 2026. This is a debug validation APK, not production-signed. PR #8 remains open and unmerged pending the single comprehensive physical acceptance and remaining release gates.
+
+## Integration tracker update — milestone 99 — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 99 | Run #164 pause-mode/player-boundary regression and Android manifest validation | Passed — all 17 substantive workflow stages; artifact `15744568443`; PR #8 remains unmerged pending the single 24:00 IST physical acceptance |
+
+The three documentation-only commits following the tested source/test head record Run #164 evidence and lifecycle architecture. They do not change runtime code or tests. The last runtime/test commit remains `7ab47905f43c53a6b93261a79b7ab6f4c356acbe`; the current documentation tip is `65497f91c07e5b7086218f720eb26ee5ef3f57da`.
