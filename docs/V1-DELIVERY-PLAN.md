@@ -270,3 +270,10 @@ Artifact ID `15718984178`, size 28,107,231 bytes, SHA-256 `849d629832f8682444bc1
 The test expansion verified maximum equipment-tier rejection, exact armour material deductions, multi-level XP awards, enemy defeat rewards and defeat counter, plus left-side joystick viewport bounds and separation from attack/interact/ration controls. Existing right-side checks remain in place.
 
 A further test-only batch now covers portal sealing before the encounter is cleared, region-scaled Frostveil enemy rewards, and minimum one-point enemy contact damage at maximum armour tier. Commit: `622fcc327ee5d331c915ef2009ab2de529d4b769`. Fresh CI validation is pending.
+
+
+## Additional movement and interaction regression coverage — 3 December 2026
+
+The gameplay regression harness now additionally checks that the portal remains sealed until the regional encounter is cleared, Frostveil enemy defeat rewards scale correctly, and maximum armour still respects the minimum one-point contact-damage rule. These assertions are committed in `622fcc327ee5d331c915ef2009ab2de529d4b769` and are awaiting Run #114.
+
+The main UI regression now checks that diagonal virtual movement is normalized to the configured 250-unit player speed, preventing diagonal movement from being faster than cardinal movement. Commit: `f8424847ddc35a99d59c84b561bba654bdcc6b09`. This test-only change awaits a fresh workflow run.
