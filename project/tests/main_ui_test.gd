@@ -246,3 +246,8 @@ func _expect_right_controls_clear(joystick: Control, attack: Control, interact: 
 	_expect(not joystick_rect.intersects(Rect2(attack.position, attack.size)), locale_name + " right-side joystick does not intersect attack control")
 	_expect(not joystick_rect.intersects(Rect2(interact.position, interact.size)), locale_name + " right-side joystick does not intersect interaction control")
 	_expect(not joystick_rect.intersects(Rect2(ration.position, ration.size)), locale_name + " right-side joystick does not intersect ration control")
+	_expect(attack.size.x >= attack.get_combined_minimum_size().x, locale_name + " attack label fits its control")
+	_expect(interact.size.x >= interact.get_combined_minimum_size().x, locale_name + " interaction label fits its control")
+	_expect(ration.size.x >= ration.get_combined_minimum_size().x, locale_name + " ration label fits its control")
+	_expect(minf(attack.position.x, minf(interact.position.x, ration.position.x)) >= 0.0, locale_name + " right-side controls remain inside the left viewport boundary")
+	_expect(joystick.position.x + joystick.size.x <= get_viewport().get_visible_rect().size.x, locale_name + " right-side joystick remains inside the right viewport boundary")
