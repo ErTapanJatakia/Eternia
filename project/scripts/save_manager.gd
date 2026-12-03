@@ -214,6 +214,9 @@ static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 				return false
 			if enemy_value.has("alive") and typeof(enemy_value.alive) != TYPE_BOOL:
 				return false
+			if enemy_value.has("health") and enemy_value.has("alive"):
+				if (int(enemy_value.health) > 0) != bool(enemy_value.alive):
+					return false
 			if version_value >= 3:
 				if enemy_value.has("x") and (not _is_number(enemy_value.x) or float(enemy_value.x) < 28.0 or float(enemy_value.x) > 1252.0):
 					return false
