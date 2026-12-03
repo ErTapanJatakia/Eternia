@@ -133,6 +133,19 @@ Proposed phone set:
 
 If a separate tablet screenshot set is submitted, capture at least three real tablet screenshots as well. Capture only after the owner completes the physical acceptance session and the final candidate build is confirmed. Current final store icon and screenshots remain pending.
 
+## Age-rating questionnaire preparation (not a rating decision)
+
+The current source/build supports the following factual review notes for the owner completing RuStore's age/content questionnaire:
+
+- Fantasy melee combat and enemy encounters are present.
+- Current visuals are procedural and do not depict blood or gore.
+- Fantasy peril, hostile creatures and darker regional environments are present.
+- No sexual content, nudity, gambling, alcohol, tobacco or recreational-drug content is implemented.
+- No user-generated content, online chat, multiplayer interaction, account system, advertising or in-app purchases are implemented.
+- The game has no network permission in the validated APK.
+
+These notes are not an age-rating recommendation. The owner must inspect the final visual/audio build, complete RuStore's current questionnaire and choose the rating/content labels. Any future art, audio, dialogue or monetization change requires this review to be repeated.
+
 ## Store submission fields still requiring owner confirmation
 
 - Legal publisher/developer identity and support contact.
