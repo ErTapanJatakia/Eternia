@@ -119,7 +119,7 @@ The branch `v1/equipment-crafting` added tiered weapon and armour upgrades funde
 
 ## Merged inventory and quest journal integration batch (PR #5)
 
-Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest Journal overlays. Inventory displays all current resource counts, Field Rations, weapon/armour tiers, next upgrade costs and upgrade effects. The journal displays current region/objective, living enemies, total defeats, regional progress and shard recovery. Existing gameplay save schema v4 is unchanged; the new interface reads the existing local state and quest-journal projection. Run #56 passed Android import, startup smoke test, APK export and artifact/checksum upload. The owner confirmed all nine physical acceptance checks on phone/tablet. PR #5 was squash-merged into `main` as `ee032e067fc0d4083cf768abf54e8ffe3969592f`. Main post-merge Android workflow Run #57 is in progress.
+Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest Journal overlays. Inventory displays all current resource counts, Field Rations, weapon/armour tiers, next upgrade costs and upgrade effects. The journal displays current region/objective, living enemies, total defeats, regional progress and shard recovery. Existing gameplay save schema v4 is unchanged; the new interface reads the existing local state and quest-journal projection. Run #56 passed Android import, startup smoke test, APK export and artifact/checksum upload. The owner confirmed all nine physical acceptance checks on phone/tablet. PR #5 was squash-merged into `main` as `ee032e067fc0d4083cf768abf54e8ffe3969592f`. Main post-merge Android workflow Run #57 passed on 3 Dec 2026.
 
 
 ## Regional world environments integration batch (PR #6 candidate)
