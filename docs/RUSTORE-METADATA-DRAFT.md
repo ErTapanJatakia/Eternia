@@ -120,6 +120,19 @@ These are current published requirements and must be rechecked in the Console at
 
 **Validated Android compatibility:** Run #193's exported debug APK manifest audit confirms minimum SDK 24 (Android 7.0) and target SDK 36. The Android manifest audit in the workflow now asserts both values so they cannot drift silently. The final production-signed APK must be checked again.
 
+## Screenshot capture plan (after the 24:00 IST physical acceptance)
+
+RuStore requires at least three phone screenshots. The game is landscape-only, so use horizontal captures with a consistent aspect ratio and ensure all screenshots show the actual current game build (not mockups or fabricated UI).
+
+Proposed phone set:
+1. Verdant Reach — player, regional guide and woodland environment.
+2. Frostveil or Ashen Dominion — active encounter/combat and distinct regional environment.
+3. Celestial Divide — exploration and the five-region visual identity.
+4. Inventory — resources, equipment tiers and upgrade costs (optional additional screenshot).
+5. Quest Journal — regional objective and progress (optional additional screenshot).
+
+If a separate tablet screenshot set is submitted, capture at least three real tablet screenshots as well. Capture only after the owner completes the physical acceptance session and the final candidate build is confirmed. Current final store icon and screenshots remain pending.
+
 ## Store submission fields still requiring owner confirmation
 
 - Legal publisher/developer identity and support contact.
