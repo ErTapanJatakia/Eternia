@@ -36,6 +36,13 @@ func _run_tests() -> void:
 	if title_save_after_file != null:
 		title_save_after_file.close()
 	_expect(not title_save_before.is_empty() and title_save_after == title_save_before, "application pause on title screen preserves the existing journey save byte-for-byte")
+	main.call("_process", 30.0)
+	main.call("_save_game")
+	var title_save_after_idle_file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var title_save_after_idle := title_save_after_idle_file.get_as_text() if title_save_after_idle_file != null else ""
+	if title_save_after_idle_file != null:
+		title_save_after_idle_file.close()
+	_expect(title_save_after_idle == title_save_before, "title-screen idle processing and explicit save request preserve the existing journey byte-for-byte")
 
 	main.call("_start_new_game")
 	var fresh_journey := SAVE_MANAGER.load_game()
