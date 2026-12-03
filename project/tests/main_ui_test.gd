@@ -64,6 +64,7 @@ func _run_tests() -> void:
 	var fresh_journey := SAVE_MANAGER.load_game()
 	_expect(bool(main.get("world_active")) and not fresh_journey.is_empty(), "starting a new journey persists its initial state")
 	_expect(fresh_journey.get("collected_shards", []) == [], "new journey starts with no collected shards")
+	var viewport_size: Vector2 = get_root().get_viewport().get_visible_rect().size
 	_expect(SAVE_MANAGER.save_game(Vector2(-1000.0, 10000.0), [], {"schema_version": 4}), "finite out-of-bounds save fixture is prepared")
 	main.call("_continue_game")
 	var restored_player: Node2D = main.get("player")
@@ -72,7 +73,7 @@ func _run_tests() -> void:
 	restored_player.position = Vector2(640.0, 390.0)
 	main.set("joystick_side", "right")
 	main.call("_layout_interface")
-	var viewport_size: Vector2 = get_root().get_viewport().get_visible_rect().size
+	viewport_size = get_root().get_viewport().get_visible_rect().size
 	var hud_language_button: Button = main.get("hud_language_button")
 	var pause_button: Button = main.get("pause_button")
 	var progress_label: Label = main.get("progress_label")
