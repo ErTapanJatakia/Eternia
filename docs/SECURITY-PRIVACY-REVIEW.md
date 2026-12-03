@@ -229,3 +229,11 @@ Run #160 (`47139101286`) adds a stricter structural assertion for the exported a
 Run #160 (`47139101286`) passed all 17 substantive Android workflow stages on commit `a43004be58b54a37adf8e2484b8cc6b5b2bbb9d5`. The APK audit confirms the Godot launcher `activity-alias` has `android:exported=true`, targets `com.godot.game.GodotApp`, and includes both MAIN and LAUNCHER intents. Package identity, application label, packaged icon resource and no-INTERNET-permission policy also passed. Save, gameplay, UI, localization and offline/privacy regression suites passed; debug APK export and artifact upload completed.
 
 APK SHA-256: `6c573a7612eccc6e8bb12efd4eb631ae705dd41c11b96e01dcaed4e2241780ab`; artifact ID `15742960692`; archive SHA-256 `866e143044b30ae5ada93abea3f81f29fb49af22f896576f102020d6dd1b144a`; expires 10 December 2026. This validates the debug APK packaging only; production signing and final release review remain outstanding.
+
+## Run #164 validation evidence — 3 December 2026
+
+Run #164 (`47141494133`) passed all 17 substantive Android workflow stages on PR #8 head `7ab47905f43c53a6b93261a79b7ab6f4c356acbe`. The save recovery, gameplay-state validation/world-bounds, responsive controls/modal overlays, localization and offline/privacy suites passed. Android APK export and packaged manifest audit also passed.
+
+The exported manifest audit verified package `com.eternia.game`, application label `ETERNIA`, a launcher icon resource, an exported `activity-alias` targeting `com.godot.game.GodotApp` with MAIN and LAUNCHER intents, and no `android.permission.INTERNET`. The Android application remains offline-only at the manifest permission boundary.
+
+The latest pause isolation correction keeps the root controller in `PROCESS_MODE_ALWAYS` for navigation while assigning the player node `PROCESS_MODE_PAUSABLE`. Automated UI coverage passed, including the regression for player process mode and world-boundary movement. This is automated evidence only; physical lifecycle, input and device compatibility acceptance remains scheduled for 24:00 IST. The generated artifact is a debug validation APK, not a production-signed release. No production security sign-off is implied by this run.
