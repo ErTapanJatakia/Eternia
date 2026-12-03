@@ -4,6 +4,8 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
+**Current candidate:** PR #8 is open and unmerged on `v1/regional-world-environments`; branch head `3303f85a3a858328ec99a48ec3ac8ad0dc728dff`, compare against `main`: 307 commits ahead / 0 behind. Latest full Android validation: Run #192 (`47158899537`), all 17 substantive stages plus post-job cleanup passed. PR mergeability is true; merge remains intentionally held for the single 24:00 IST physical acceptance.
+
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
 ## Delivery principles
