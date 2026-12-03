@@ -53,7 +53,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-027 | Security and privacy review | Baseline review documented; Run #193 offline/manifest gates passed including SDK levels; final production release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; bilingual privacy-policy draft prepared; final production artifact/dependency/store disclosure review remains |
 | E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #192, including clearing stale save-error feedback after recovery | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178, #180, #184, #188 and #190; one comprehensive 52-point PR #8 phone/tablet acceptance checklist prepared for 24:00 IST at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
-| E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
+| E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #193 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
 | E-032 | RuStore submission and compliance | Bilingual listing metadata and current requirements draft prepared; account, declarations, age rating, content rights and submission remain owner-controlled | `docs/RUSTORE-METADATA-DRAFT.md` contains English/Russian descriptions, verified name/description/icon/screenshot/signing/contact requirements and owner checklist; no age rating or legal identity invented |
 | E-033 | Final release build and publication | Owner input | Release signing, store review, owner publication action |
@@ -690,3 +690,12 @@ Run #190 manifest output showed `sdkVersion:'24'` and `targetSdkVersion:'36'`. T
 Run #193 (`47159457173`) completed successfully: all 17 substantive Android workflow stages and post-job cleanup passed on workflow commit `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`. The new APK manifest assertions confirmed `sdkVersion:'24'` and `targetSdkVersion:'36'`, alongside package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged launcher icon and absence of INTERNET permission. All save, gameplay, responsive/localized UI, offline/privacy tests and APK export passed.
 
 Artifact `15752024454`, size 28,368,889 bytes; archive SHA-256 `58aef4a6b6a1bdefdac74ae0582ca57a7ffa59b82ed0310aa1cc1f7c584859e7`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Integration tracker update — milestone 115 — RuStore screenshot capture plan — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 115 | Define real landscape phone/tablet screenshot set for RuStore | Capture plan prepared in `docs/RUSTORE-METADATA-DRAFT.md`; actual screenshots deferred until physical acceptance and final candidate confirmation |
+
+The plan requires at least three real phone screenshots, with optional separate tablet set of at least three. Proposed scenes cover Verdant Reach, active combat in a distinct region, Celestial Divide, Inventory and Quest Journal. No fabricated or mock gameplay imagery will be submitted.
