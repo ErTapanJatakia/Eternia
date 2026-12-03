@@ -47,7 +47,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Inventory and journal navigation/overlays passed phone/tablet responsive acceptance; broader accessibility and settings work remains |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress | Gameplay schema v4 equipment persistence and v3 migration physically accepted; broader crash/recovery and invalid-save hardening remains |
+| E-026 | Crash handling and save integrity | In progress; envelope validation hardened on PR #7 candidate | Primary and backup payloads now share structural checks; final runtime recovery testing remains |
 | E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
 | E-028 | Full regression and device testing | PR #5 physical acceptance passed 9/9 | Owner confirmed checks 1–9 on phone/tablet; full final v1 regression and future-slice regression remain |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
@@ -130,3 +130,8 @@ Branch `v1/regional-narrative-dialogue` consolidates the five procedural regiona
 ## Regional guide narrative integration batch (PR #7 candidate)
 
 Branch `v1/regional-narrative-dialogue` is stacked on the PR #6 regional environment branch. It adds localized guide names above NPC markers and 15 region-specific dialogue lines covering first contact, hunt reminders and post-hunt acknowledgement across Verdant Reach, Frostveil, Ashen Dominion, Drowned Expanse and Celestial Divide. It reuses the existing quest stages and gameplay save schema v4; no migration, new dependency, online service or additional runtime permission is introduced. PR #7 automated validation and the consolidated physical acceptance are pending.
+
+
+### Save integrity hardening (PR #7 candidate)
+
+The save manager now validates the primary and backup envelopes consistently before returning data to gameplay. It rejects unsupported envelope versions, malformed player coordinates, invalid shard arrays and non-dictionary gameplay payloads; invalid primary saves fall back only to a valid backup. Legacy envelope v1 continues to initialize an empty gameplay state. The implementation does not rewrite or delete existing user data.
