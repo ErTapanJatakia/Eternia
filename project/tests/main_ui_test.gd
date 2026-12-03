@@ -79,6 +79,12 @@ func _run_tests() -> void:
 	_expect(not joystick_rect.intersects(Rect2(interact_button.position, interact_button.size)), "right-side joystick hit area does not intersect interaction control")
 	_expect(not joystick_rect.intersects(Rect2(ration_button.position, ration_button.size)), "right-side joystick hit area does not intersect ration control")
 	_expect(joystick.position.x + joystick.size.x <= viewport_size.x, "right-side joystick remains within viewport bounds")
+	main.call("_change_language")
+	main.call("_layout_interface")
+	_expect_right_controls_clear(joystick, attack_button, interact_button, ration_button, "English")
+	main.call("_change_language")
+	main.call("_layout_interface")
+	_expect_right_controls_clear(joystick, attack_button, interact_button, ration_button, "Russian")
 
 	main.set("joystick_side", "left")
 	main.call("_layout_interface")
@@ -233,3 +239,10 @@ func _expect(condition: bool, description: String) -> void:
 	if not condition:
 		failed = true
 		push_error("Main UI test failed: " + description)
+
+
+func _expect_right_controls_clear(joystick: Control, attack: Control, interact: Control, ration: Control, locale_name: String) -> void:
+	var joystick_rect := Rect2(joystick.position, joystick.size)
+	_expect(not joystick_rect.intersects(Rect2(attack.position, attack.size)), locale_name + " right-side joystick does not intersect attack control")
+	_expect(not joystick_rect.intersects(Rect2(interact.position, interact.size)), locale_name + " right-side joystick does not intersect interaction control")
+	_expect(not joystick_rect.intersects(Rect2(ration.position, ration.size)), locale_name + " right-side joystick does not intersect ration control")
