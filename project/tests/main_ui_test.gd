@@ -54,6 +54,25 @@ func _run_tests() -> void:
 	main.call("_close_overlay")
 	_expect(not paused, "closing quest journal resumes gameplay")
 
+	main.call("_show_inventory")
+	var overlay_cancel := InputEventKey.new()
+	overlay_cancel.keycode = KEY_ESCAPE
+	overlay_cancel.pressed = true
+	main.call("_unhandled_input", overlay_cancel)
+	_expect(not bool(main.get("overlay_panel").visible), "Escape closes the inventory overlay")
+	_expect(not get_root().paused, "Escape from inventory resumes the game tree")
+
+	main.call("_show_journal")
+	main.call("_unhandled_input", overlay_cancel)
+	_expect(not bool(main.get("overlay_panel").visible), "Escape closes the quest journal")
+	_expect(not get_root().paused, "Escape from journal resumes the game tree")
+
+	main.call("_toggle_pause")
+	_expect(bool(main.get("paused")) and get_root().paused, "pause control pauses the game tree")
+	main.call("_unhandled_input", overlay_cancel)
+	_expect(not bool(main.get("paused")) and not get_root().paused, "Escape resumes gameplay from the pause menu")
+	_expect(main.get("process_mode") == Node.PROCESS_MODE_ALWAYS, "main input controller remains responsive while the game tree is paused")
+
 	main.set("autosave_elapsed", 9.9)
 	main.call("_process", 0.2)
 	var autosaved: Dictionary = SAVE_MANAGER.load_game()
