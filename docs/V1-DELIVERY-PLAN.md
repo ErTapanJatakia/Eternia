@@ -23,7 +23,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | In progress (post-merge regression) | Run #17 passed; post-merge Run #18 failed during Godot editor CSV reimport/crashed before export; failed job has been retried |
+| E-002 | Godot Android export pipeline | In progress | Run #17 passed; Run #18 post-merge retry and new integrated gameplay build are being validated |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -32,22 +32,22 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-008 | Russian localization | Done (Gate 0 baseline) | Existing runtime strings physically tested; full v1 string coverage remains part of feature implementation |
 | E-009 | Offline-only verification | Done (Gate 0 baseline) | Airplane-mode physical check passed; re-run against final build |
 | E-010 | Save/load and local persistence | Done (Gate 0 baseline) | Basic save/continue/force-stop recovery passed; full systems require save schema expansion and regression |
-| E-011 | Core game loop and player controller | In progress | Expand prototype into complete playable loop |
-| E-012 | World map and exploration | In progress | Replace single test area with connected regions and exploration progression |
-| E-013 | Original world regions and environments | Pending | Verdant Reach, Frostveil, Ashen Dominion, Drowned Expanse, Celestial Divide |
-| E-014 | NPCs and interaction system | Pending | Reusable NPC definitions, proximity interaction, stateful interactions |
-| E-015 | Dialogue and narrative system | Pending | Branch-capable localized dialogue and narrative progression |
-| E-016 | Combat mechanics | Pending | Responsive touch combat, damage, cooldowns, feedback, balancing |
-| E-017 | Enemy behaviours and encounters | Pending | Distinct enemy archetypes, telegraphs, encounters, defeat/reward flow |
-| E-018 | Character progression and abilities | Pending | XP/progression, unlocks, ability data, persistence |
-| E-019 | Inventory and equipment | Pending | Item model, inventory UI, equip/unequip, persistence |
-| E-020 | Quests and objectives | Pending | Quest state machine, objectives, rewards, journal, localization |
-| E-021 | Items, resources and economy | Pending | Resource/item definitions, pickups, crafting/trading only if scope supports fully offline balance |
+| E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
+| E-012 | World map and exploration | In progress | Five-region route and eastern-gate transitions integrated; distinct layouts/biomes remain |
+| E-013 | Original world regions and environments | In progress | Five named regions and guide/enemy data integrated; original biome art and unique layouts remain |
+| E-014 | NPCs and interaction system | In progress | Per-region guide markers and proximity interaction integrated; richer NPC schedules/behaviours remain |
+| E-015 | Dialogue and narrative system | In progress | Localized guide dialogue and regional narrative prompts integrated; branching dialogue/journal remain |
+| E-016 | Combat mechanics | In progress | Touch attack action, range checks, enemy health and defeat feedback integrated; animation/cooldowns/balance remain |
+| E-017 | Enemy behaviours and encounters | In progress | Three-enemy regional encounter and reward loop integrated; distinct AI/archetypes remain |
+| E-018 | Character progression and abilities | In progress | XP, levels, thresholds and level-up ration rewards integrated; ability unlocks remain |
+| E-019 | Inventory and equipment | In progress | Local resource inventory and rewards integrated; inventory screen, equipment and item use remain |
+| E-020 | Quests and objectives | In progress | Regional guide/hunt/gate quest loop and localized objectives integrated; quest journal and richer chains remain |
+| E-021 | Items, resources and economy | In progress | Continuum Dust, Shard Fragments and Field Rations with enemy/level rewards; crafting/trading/economy remain |
 | E-022 | Audio, music and sound effects | Pending | Original/procedural audio, settings and mute controls |
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Existing menus/settings; expand navigation, scaling, contrast, text, input and accessibility checks |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress | Basic versioned JSON save; add atomic writes, validation, recovery and regression |
+| E-026 | Crash handling and save integrity | In progress | Save schema v2, temporary-file replacement, backup recovery and v1 migration integrated; regression pending |
 | E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
 | E-028 | Full regression and device testing | Owner input | Automated regression plus owner-run physical acceptance on target devices |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
@@ -92,12 +92,12 @@ The following are intentionally held rather than fabricated:
 | Godot 4.7.2 Android debug export | Regression under investigation; Run #17 passed, Run #18 failed during CSV reimport; failed job retry requested |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
-| Gate 0 local persistence | Physically passed |
+| Gate 0 local persistence | Physically passed; RPG save schema v2 integrated, new schema needs physical regression |
 | Gate 0 offline behaviour | Physically passed |
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
-| Full v1 systems implementation | Pending execution |
+| Full v1 systems implementation | In progress; first RPG vertical slice integrated |
 | Automated v1 regression | Pending |
 | Final physical acceptance | Owner input |
 | Production signing/store publication | Owner input |
