@@ -172,9 +172,10 @@ static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 	var version_value: Variant = state.get("schema_version", null)
 	if not _is_integer_in_range(version_value, 2, 4):
 		return false
-	var region_index := int(state.get("region_index", 0))
-	if not _is_integer_in_range(state.get("region_index", 0), 0, 4):
+	var region_index_value: Variant = state.get("region_index", 0)
+	if not _is_integer_in_range(region_index_value, 0, 4):
 		return false
+	var region_index := int(region_index_value)
 	var integer_ranges := {
 		"level": Vector2i(1, 99),
 		"xp": Vector2i(0, 100000),
