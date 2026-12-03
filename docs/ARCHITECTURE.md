@@ -35,7 +35,7 @@ All progress must remain local and versioned. No online services, tracking, adve
 - The current vertical slice uses a region-guide interaction, a three-enemy encounter and an eastern gate. Completing a regional hunt unlocks the next region.
 - Five named regions are defined: Verdant Reach, Frostveil, Ashen Dominion, Drowned Expanse and Celestial Divide.
 - Combat and progression are offline and deterministic. Defeated enemies grant XP, Continuum Dust and Shard Fragments; level-ups grant a Field Ration.
-- Save schema v2 persists region, player position, shards, quest stage, level/XP, inventory and enemy state.
+- The outer save envelope v2 stores player position, shard IDs, timestamp and a gameplay-state dictionary; gameplay schema v4 stores region, quest stage, level/XP, health, inventory, equipment and enemy state.
 - Save writes use a temporary file and verified backup staging before replacing the primary. Schema v1 outer-envelope saves remain readable and initialize the new RPG state at its safe default. Gameplay-state fields are type-checked and bounded before application; malformed inventory/enemy values use safe defaults or clamped limits. The reader also validates gameplay schema before accepting a primary envelope, so a structurally valid envelope with an unsupported gameplay schema falls back to a valid backup. If final primary replacement fails, the staged temporary file is removed while the existing save remains preserved.
 - English (India) and Russian resources now include region names, quest objectives, interaction/combat feedback and guide dialogue.
 
