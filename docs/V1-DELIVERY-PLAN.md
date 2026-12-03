@@ -33,10 +33,10 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-009 | Offline-only verification | Done for accepted integrated slice | Airplane-mode and offline behaviour physically confirmed; recheck final release candidate |
 | E-010 | Save/load and local persistence | Gameplay schema v4 physically accepted | PR #4 12/12 physical acceptance confirmed v3 migration defaults and v4 equipment tier persistence across force-stop/relaunch |
 | E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
-| E-012 | World map and exploration | In progress; procedural regional layout included in consolidated PR #7 candidate | Five distinct environment treatments and encounter placement patterns added; CI and device acceptance pending |
-| E-013 | Original world regions and environments | In progress; procedural regional environments included in consolidated PR #7 candidate | Woodland, ice, volcanic, drowned-ruin and celestial treatments added; final original art/animation remains |
-| E-014 | NPCs and interaction system | In progress; regional guide names rendered on PR #7 candidate | Five guide identities localized; proximity interaction remains shared; schedules/behaviours remain |
-| E-015 | Dialogue and narrative system | In progress; 15 regional dialogue variants on PR #7 candidate | Each region has distinct localized introduction, hunt reminder and completion acknowledgement; branching choices remain |
+| E-012 | World map and exploration | In progress; procedural regional layout included in consolidated PR #8 candidate | Five distinct environment treatments and encounter placement patterns added; CI and device acceptance pending |
+| E-013 | Original world regions and environments | In progress; procedural regional environments included in consolidated PR #8 candidate | Woodland, ice, volcanic, drowned-ruin and celestial treatments added; final original art/animation remains |
+| E-014 | NPCs and interaction system | In progress; regional guide names rendered on PR #8 candidate | Five guide identities localized; proximity interaction remains shared; schedules/behaviours remain |
+| E-015 | Dialogue and narrative system | In progress; 15 regional dialogue variants on PR #8 candidate | Each region has distinct localized introduction, hunt reminder and completion acknowledgement; branching choices remain |
 | E-016 | Combat mechanics | In progress | Range, cooldown, enemy health, pursuit and armour mitigation integrated; animation and balance polish remain |
 | E-017 | Enemy behaviours and encounters | In progress | Three-enemy regional encounter with bounded pursuit/contact damage integrated; distinct AI/archetypes remain |
 | E-018 | Character progression and abilities | In progress | XP, levels, thresholds and level-up ration rewards integrated; ability unlocks remain |
@@ -47,7 +47,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Inventory and journal navigation/overlays passed phone/tablet responsive acceptance; broader accessibility and settings work remains |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress; envelope validation hardened on PR #7 candidate | Primary and backup payloads now share structural checks; final runtime recovery testing remains |
+| E-026 | Crash handling and save integrity | In progress; envelope validation hardened on PR #8 candidate | Primary and backup payloads now share structural checks; final runtime recovery testing remains |
 | E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
 | E-028 | Full regression and device testing | PR #5 physical acceptance passed 9/9 | Owner confirmed checks 1–9 on phone/tablet; full final v1 regression and future-slice regression remain |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
@@ -89,7 +89,7 @@ The following are intentionally held rather than fabricated:
 | Stage | Status |
 |---|---|
 | GitHub source of truth | Operational |
-| Godot 4.7.2 Android debug export | PR #5 post-merge Run #57 passed; PR #6 Run #59 passed on its source slice; consolidated PR #7 run not yet visible |
+| Godot 4.7.2 Android debug export | PR #5 post-merge Run #57 passed; PR #6 Run #59 passed on its source slice; consolidated PR #8 run not yet visible |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
 | Local persistence | Gameplay schema v4 physically accepted; schema v3 migration verified by owner |
@@ -97,11 +97,11 @@ The following are intentionally held rather than fabricated:
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
-| PR #6 regional-environments PR | Closed as superseded by consolidated PR #7; its Run #59 source build passed |
-| Consolidated PR #7 | Open against main; combines regional environments, guide narrative and save hardening; automated run and physical acceptance pending |
-| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #7 consolidated candidate |
-| Automated v1 regression | PR #5 main Run #57 passed; PR #6 Run #59 passed on original source slice; PR #7 Android run not yet visible; final v1 regression pending |
-| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; consolidated PR #7 regional environments, guide narrative and save hardening queued for the owner's single device acceptance tonight |
+| PR #6 regional-environments PR | Closed as superseded by consolidated PR #8; its Run #59 source build passed |
+| Consolidated PR #8 | Open against main; combines regional environments, guide narrative and save hardening; automated run and physical acceptance pending |
+| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #8 consolidated candidate |
+| Automated v1 regression | PR #5 main Run #57 passed; PR #6 Run #59 passed on original source slice; PR #8 Android run not yet visible; final v1 regression pending |
+| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; consolidated PR #8 regional environments, guide narrative and save hardening queued for the owner's single device acceptance tonight |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
 
@@ -124,16 +124,16 @@ The branch `v1/equipment-crafting` added tiered weapon and armour upgrades funde
 Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest Journal overlays. Inventory displays all current resource counts, Field Rations, weapon/armour tiers, next upgrade costs and upgrade effects. The journal displays current region/objective, living enemies, total defeats, regional progress and shard recovery. Existing gameplay save schema v4 is unchanged; the new interface reads the existing local state and quest-journal projection. Run #56 passed Android import, startup smoke test, APK export and artifact/checksum upload. The owner confirmed all nine physical acceptance checks on phone/tablet. PR #5 was squash-merged into `main` as `ee032e067fc0d4083cf768abf54e8ffe3969592f`. Main post-merge Android workflow Run #57 passed on 3 Dec 2026.
 
 
-## Consolidated regional environments and guide narrative batch (PR #7 candidate)
+## Consolidated regional environments and guide narrative batch (PR #8 candidate)
 
-Branch `v1/regional-narrative-dialogue` consolidates the five procedural regional treatments, distinct enemy placement patterns, localized guide names and 15 region-specific dialogue lines per language. It preserves existing controls and gameplay save schema v4, and uses no external assets or services. Earlier PR #6 Run #59 passed the Android import/startup/APK export pipeline; the consolidated PR #7 requires its own CI run and the owner's single comprehensive physical acceptance before merge. Final original art, animation and collision-aware terrain remain broader v1 tasks.
-
-
-## Regional guide narrative integration batch (PR #7 candidate)
-
-Branch `v1/regional-narrative-dialogue` consolidates PR #6's five procedural regional environments and distinct enemy placements with localized guide names, 15 region-specific dialogue lines, and primary/backup save validation hardening. It reuses the existing quest stages and gameplay save schema v4; the outer save envelope remains v2. No migration, new dependency, online service or additional runtime permission is introduced. PR #6 was closed as superseded, not merged; its Run #59 passed on the original environment source. Consolidated PR #7 automated validation and the owner's single physical acceptance are pending.
+Branch `v1/regional-world-environments` consolidates the five procedural regional treatments, distinct enemy placement patterns, localized guide names and 15 region-specific dialogue lines per language. It preserves existing controls and gameplay save schema v4, and uses no external assets or services. Earlier PR #6 Run #59 passed the Android import/startup/APK export pipeline; the consolidated PR #8 requires its own CI run and the owner's single comprehensive physical acceptance before merge. Final original art, animation and collision-aware terrain remain broader v1 tasks.
 
 
-### Save integrity hardening (PR #7 candidate)
+## Regional guide narrative integration batch (PR #8 candidate)
+
+Branch `v1/regional-world-environments` consolidates PR #6's five procedural regional environments and distinct enemy placements with localized guide names, 15 region-specific dialogue lines, and primary/backup save validation hardening. It reuses the existing quest stages and gameplay save schema v4; the outer save envelope remains v2. No migration, new dependency, online service or additional runtime permission is introduced. PR #6 was closed as superseded, not merged; its Run #59 passed on the original environment source. Consolidated PR #8 automated validation and the owner's single physical acceptance are pending.
+
+
+### Save integrity hardening (PR #8 candidate)
 
 The save manager now validates the primary and backup envelopes consistently before returning data to gameplay. It rejects unsupported envelope versions, malformed player coordinates, invalid shard arrays and non-dictionary gameplay payloads; invalid primary saves fall back only to a valid backup. Legacy envelope v1 continues to initialize an empty gameplay state. The implementation does not rewrite or delete existing user data.
