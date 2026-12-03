@@ -68,3 +68,19 @@ equipment_max,Снаряжение уже улучшено до максимал
 upgrade_materials,Недостаточно пыли или осколков для улучшения.
 weapon_upgraded,Оружие улучшено. Ваши удары стали сильнее.
 armor_upgraded,Броня улучшена. Получаемый урон уменьшен.
+inventory,Инвентарь
+quest_journal,Журнал заданий
+inventory_equipment,Инвентарь и снаряжение
+close,Закрыть
+weapon_next_cost,Следующее улучшение оружия: %d пыли и %d осколков
+armor_next_cost,Следующее улучшение брони: %d пыли и %d осколков
+weapon_maxed,Оружие улучшено до максимума.
+armor_maxed,Броня улучшена до максимума.
+weapon_effect,Улучшение оружия увеличивает урон от ударов.
+armor_effect,Улучшение брони уменьшает получаемый урон.
+journal_region,Текущий регион
+journal_objective,Текущая цель
+journal_enemies,Осталось врагов
+journal_defeated,Всего побеждено врагов
+journal_region_progress,Прогресс регионов
+journal_shards,Осколки Континуума
