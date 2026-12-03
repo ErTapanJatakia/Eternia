@@ -104,6 +104,40 @@ func _run_tests() -> void:
 	_expect(systems.region_index == 0 and systems.level == 1, "string schema version resets to a safe new journey")
 	systems.load_state({"schema_version": 4.5, "region_index": 4})
 	_expect(systems.region_index == 0 and systems.level == 1, "fractional schema version resets to a safe new journey")
+
+	# Exercise the complete guide -> hunt -> clear -> guide -> portal loop in every region.
+	var expected_npcs := ["npc_lyra", "npc_kael", "npc_sorin", "npc_mira", "npc_orin"]
+	var expected_regions := ["verdant", "frostveil", "ashen", "drowned", "celestial"]
+	for region_index in range(GAMEPLAY.REGIONS.size()):
+		var regional_systems = GAMEPLAY.new()
+		regional_systems.region_index = region_index
+		regional_systems.quest_stage = 0
+		regional_systems._spawn_enemies()
+		var region: Dictionary = regional_systems.current_region
+		_expect(str(region.id) == expected_regions[region_index], "region catalog order and identity remain stable")
+		_expect(str(region.npc_key) == expected_npcs[region_index], "each region retains its distinct guide identity")
+		_expect(regional_systems.enemies.size() == 3, "each region spawns its expected three-enemy encounter")
+		var guide_position: Vector2 = region.npc_position
+		var intro: Dictionary = regional_systems.interact(guide_position)
+		_expect(str(intro.get("key", "")) == "dialogue_intro_" + expected_regions[region_index], "regional first-contact dialogue is selected")
+		var hunt: Dictionary = regional_systems.interact(guide_position)
+		_expect(str(hunt.get("key", "")) == "dialogue_hunt_" + expected_regions[region_index], "regional hunt reminder dialogue is selected")
+		for enemy_index in range(regional_systems.enemies.size()):
+			var enemy_position: Vector2 = regional_systems.enemies[enemy_index].position
+			regional_systems.enemies[enemy_index].health = 1
+			regional_systems.attack_cooldown = 0.0
+			regional_systems.attack(enemy_position)
+		_expect(regional_systems.quest_stage == 2, "defeating all regional enemies unlocks the gate")
+		var thanks: Dictionary = regional_systems.interact(guide_position)
+		_expect(str(thanks.get("key", "")) == "dialogue_thanks_" + expected_regions[region_index], "regional post-hunt dialogue is selected")
+		var portal: Dictionary = regional_systems.interact(Vector2(1200.0, 390.0))
+		if region_index < GAMEPLAY.REGIONS.size() - 1:
+			_expect(bool(portal.has("region_changed")), "cleared regional portal advances to the next region")
+			_expect(regional_systems.region_index == region_index + 1, "regional transition increments the region index")
+			_expect(regional_systems.quest_stage == 0, "new region starts with a fresh guide objective")
+		else:
+			_expect(str(portal.get("key", "")) == "chronicle_complete", "final region portal completes the chronicle")
+
 	print("ETERNIA gameplay-state validation tests completed.")
 	quit(1 if failed else 0)
 
