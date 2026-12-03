@@ -101,10 +101,10 @@ func interact(player_position: Vector2) -> Dictionary:
 			if _living_enemies() == 0:
 				quest_stage = 2
 				return {"key":"encounter_complete", "quest_changed":true}
-			return {"key":"dialogue_intro", "quest_changed":true}
+			return {"key":"dialogue_intro_" + str(current_region.id), "quest_changed":true}
 		if quest_stage == 1:
-			return {"key":"dialogue_hunt"}
-		return {"key":"dialogue_thanks"}
+			return {"key":"dialogue_hunt_" + str(current_region.id)}
+		return {"key":"dialogue_thanks_" + str(current_region.id)}
 	if player_position.x >= 1120.0 and quest_stage >= 2 and region_index < REGIONS.size() - 1:
 		region_index += 1
 		quest_stage = 0
