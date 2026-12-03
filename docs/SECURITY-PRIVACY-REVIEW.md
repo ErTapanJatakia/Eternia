@@ -215,3 +215,10 @@ Artifact `15738864080`, 28,358,936 bytes; archive digest `sha256:904f59287d7ab36
 ## Run #157 — packaged launcher-icon resource verification — 3 December 2026
 
 The Android post-export manifest audit was strengthened to require an `application-icon` resource in `aapt dump badging` output, in addition to verifying package identity, application label and absence of `android.permission.INTERNET`. Run #157 (`47136612138`) passed all 17 substantive workflow stages on `7db1c9bb7ce3816170a7068fe7d337fbf7b661a6`, including the new packaged-icon assertion. Artifact `15738773526` has SHA-256 `ad45bd9ee10ca75d551472ad02dcb6f6cac5f823ef4743b8675319d9418d4ca0` and expires 10 December 2026. This verifies presence of an exported launcher-icon resource; it does not establish final visual/brand approval or production signing. Final merged-source, dependency and store-disclosure review remain open.
+
+
+## Android exported launcher manifest verification — 3 December 2026
+
+Run #158 identified that `aapt dump badging` does not emit a `launchable-activity:` line for this Godot export, despite the packaged manifest containing a launcher `activity-alias`. The initial assertion was therefore replaced with direct `aapt dump xmltree` inspection. Run #159 (`47138584203`) passed all 17 substantive workflow stages and confirmed the alias has `android:exported=true`, targets `com.godot.game.GodotApp`, and carries both `android.intent.action.MAIN` and `android.intent.category.LAUNCHER`. The same APK audit verified package identity, app label, launcher icon resource and no INTERNET permission. APK SHA-256: `9505e7bf3e31763db126bd8466e9ef92ce8cd0687cc5f70761270f4a57546648`; artifact ID `15744510072`; archive digest `1d8a47a56dca7b67ef73af02bbf0c2f730adafda286a0609c4c9dee8fb7bdb5e`.
+
+Run #160 (`47139101286`) adds a stricter structural assertion for the exported alias flag, target activity and both launch intents. Its result is pending; no validation claim is made until completion. PR #8 remains unmerged pending CI and physical acceptance.
