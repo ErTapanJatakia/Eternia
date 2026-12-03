@@ -118,7 +118,7 @@ The official RuStore publishing guide currently specifies:
 
 These are current published requirements and must be rechecked in the Console at submission time.
 
-**Validated Android compatibility:** Run #193's exported debug APK manifest audit confirms minimum SDK 24 (Android 7.0) and target SDK 36. The Android manifest audit in the workflow now asserts both values so they cannot drift silently. The final production-signed APK must be checked again.
+**Validated Android compatibility:** Run #193's exported debug APK manifest audit confirms minimum SDK 24 (Android 7.0) and target SDK 36. The next manifest gate explicitly verifies the Android game category and landscape orientation flags required for large-screen compatibility. The Android manifest audit in the workflow now asserts both values so they cannot drift silently. The final production-signed APK must be checked again.
 
 ## Screenshot capture plan (after the 24:00 IST physical acceptance)
 
