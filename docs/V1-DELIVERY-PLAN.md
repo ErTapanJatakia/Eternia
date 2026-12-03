@@ -45,11 +45,11 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-021 | Items, resources and economy | Core resource and upgrade economy integrated; broader economy pending | Continuum Dust, Shard Fragments, Field Rations, XP rewards and tiered upgrades implemented; trading/crafting breadth remains |
 | E-022 | Audio, music and sound effects | Pending | Original/procedural audio, settings and mute controls |
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
-| E-024 | Menus, settings and accessibility | Core menus/settings, modal navigation, focus restoration, responsive controls and pause save-failure feedback passed Run #188; active-play save-failure notice pending Run #190; physical acceptance pending | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry and English/Russian localized label sizing passed Runs #178/#180; Run #188 checks localized save-failure feedback |
+| E-024 | Menus, settings and accessibility | Core menus/settings, modal navigation, focus restoration, responsive controls and active-play/pause save-failure feedback passed Run #190; physical acceptance pending | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry and English/Russian localized label sizing passed Runs #178/#180; Run #188 checks localized save-failure feedback |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation/recovery and immediate saved-position clamp passed through Run #184 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; Run #184 confirms out-of-world saved coordinates clamp before gameplay resumes |
 | E-027 | Security and privacy review | Baseline review documented; Run #180 offline/manifest gates passed; final production release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #188; Run #190 validates active-play save failure feedback | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178, #180 and #184; one comprehensive 52-point PR #8 phone/tablet acceptance checklist prepared for 24:00 IST at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #190, including active-play and pause save-failure handling | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178, #180 and #184; one comprehensive 52-point PR #8 phone/tablet acceptance checklist prepared for 24:00 IST at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -633,6 +633,15 @@ Artifact `15752305997`, size 28,368,066 bytes; archive SHA-256 `d97a1c0d1e9ea9c5
 
 | # | Milestone | Status |
 |---:|---|---|
-| 111 | Surface save failures during active play as well as in the pause menu, without discarding progress | Implemented; Run #190 pending |
+| 111 | Surface save failures during active play as well as in the pause menu, without discarding progress | Passed — Run #190 all 17 substantive stages succeeded, including active-play notice, paused retry, byte-preserved restoration and successful retry |
 
 Runtime commit `c495c3b1ad179ff2f7363000f87d517b48c31485` centralizes save-result handling: a failed save while paused updates the pause title; a failed save during active play updates the HUD notice. Test commit `77a4de3170112cb141bcf48c9aee21454da9f5b1` extends the blocked-destination regression to verify the active-play notice before exercising pause/retry behavior. Run #190 (`47158207436`) is queued; no pass is claimed yet.
+
+
+## Run #190 — active-play save failure feedback and full Android gate passed — 3 December 2026
+
+Run #190 (`47158207436`) completed successfully on test commit `77a4de3170112cb141bcf48c9aee21454da9f5b1`. All 17 substantive Android workflow stages passed. The regression blocked the primary save destination during active play and verified a localized HUD failure notice; it then verified pause-save failure feedback, Save & Return remaining paused/open, restoration of the original primary bytes, and a successful retry back to title with a recoverable save.
+
+Save recovery/legacy compatibility, gameplay validation and immediate saved-position clamping, compact 915×412 SubViewport, English/Russian localized control sizing and localization parity, offline/privacy, Android debug export, packaged manifest audit and artifact upload all passed.
+
+Artifact `15751078981`, size 28,368,595 bytes; archive SHA-256 `e37f10981b99922ebfdf9ae4ade0385021a7bc9a37c86c2f0d5698035a273afa`; expires 10 December 2026. Manifest verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
