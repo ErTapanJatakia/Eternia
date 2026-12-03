@@ -769,3 +769,10 @@ Artifact `15754723039`, size 28,369,544 bytes; archive SHA-256 `8b956b0ed5dbf697
 | # | Milestone | Status |
 |---:|---|---|
 | 121 | Validate present gameplay save fields semantically before accepting or writing: bounded integer progression/equipment, inventory dictionary/counts, enemy health/alive types and saved enemy coordinates | Implemented in `29f7356409a595729b451d2bc2e904d71e862c11`; negative tests in `fbacca1d850291df7632baf4f48c11da25ee1562`; full Android validation Run #202 pending |
+
+
+## Integration tracker update — milestone 124 — semantic-invalid gameplay primary fallback — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 124 | Reject a structurally valid envelope whose gameplay fields are semantically invalid and recover the validated backup | Regression added in `9071228724b39d13fb92ffcf764ec0d640a7cb28`; full Android workflow Run #205 (`47164252764`) queued |
