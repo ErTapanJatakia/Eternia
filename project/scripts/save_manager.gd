@@ -137,7 +137,7 @@ static func _read_valid_payload(path: String) -> Dictionary:
 	var gameplay_data: Variant = payload.get("gameplay_state", {})
 	if version == 1:
 		payload["gameplay_state"] = {}
-	elif not (gameplay_data is Dictionary):
+	elif not (gameplay_data is Dictionary) or not _is_valid_gameplay_state(gameplay_data):
 		return {}
 	return payload
 
