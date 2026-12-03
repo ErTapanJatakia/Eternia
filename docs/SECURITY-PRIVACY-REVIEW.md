@@ -273,3 +273,8 @@ Run #174 (`47153735964`) failed during GDScript parsing in the new responsive UI
 ## Run #175 — compact landscape UI regression passed — 3 December 2026
 
 Run #175 (`47154033879`) passed all 17 substantive Android workflow stages on test commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`. The responsive UI test exercised the 915×412 compact landscape fixture, verified title-menu control viewport containment, and checked that top utility controls do not intersect either joystick placement. Artifact `15751331161`, 28,364,407 bytes; archive SHA-256 `a588c8b1816983d2a2cd35b2bf5d5d050ed361e3be8a103d624d74c3f7af695f`. Debug validation APK only; not production-signed.
+
+
+## Compact viewport fixture precision — 3 December 2026
+
+The responsive UI regression has been strengthened to assert the test viewport reports exactly 915×412 after resizing, verify title-menu controls do not overlap one another, and check that right-side utility controls remain inside the viewport. Test commit `5ea15a13905394238b4b4cc3530d671ed0a7a04f`; fresh workflow Run #176 (`47154491771`) is pending.
