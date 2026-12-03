@@ -116,3 +116,8 @@ The main scene root processes while the SceneTree is paused so keyboard/controll
 - The action row is laid out according to joystick placement, retaining explicit clearance from the joystick hit area.
 - Run #178 passed the isolated 915×412 SubViewport regression for title-menu visibility/non-overlap, utility-control containment and joystick separation on both sides.
 - Run #180 is validating the follow-up English/Russian label-fit assertions and dynamic control sizing on both joystick sides. Comprehensive physical phone/tablet acceptance remains scheduled for 24:00 IST.
+
+
+## Save failure feedback
+
+The main scene propagates the save manager result. Failed writes during active play display a localized HUD notice; failures while paused display a localized pause-title message. Save & Return does not leave the active journey when persistence fails, allowing the player to retry or resume. Run #188 passed the pause-menu failure/retry regression; Run #190 is validating the additional active-play notice path.
