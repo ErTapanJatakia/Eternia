@@ -49,9 +49,9 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and active-play/pause save-failure feedback passed through Run #196 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | Strong local-save validation/recovery, immediate position clamp and retry-safe save-failure feedback passed through Run #196 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; Run #184 immediate Continue-position clamp; Runs #188/#190/#192 save-failure and recovery UX |
+| E-026 | Crash handling and save integrity | Run #196 passed; additional missing-primary/valid-backup recovery regression added and Run #197 pending | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; Run #184 immediate Continue-position clamp; Runs #188/#190/#192 save-failure and recovery UX; Run #197 checks recovery when the primary file is absent |
 | E-027 | Security and privacy review | Run #196 offline/manifest gates passed including SDK levels, game category and landscape; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; bilingual privacy draft prepared |
-| E-028 | Full regression and device testing | Full Android regression passed through Run #196; 52-point physical acceptance pending | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178, #180, #184, #188, #190, #192, #193 and #196 |
+| E-028 | Full regression and device testing | Full Android regression passed through Run #196; Run #197 validating missing-primary recovery; 52-point physical acceptance pending | Save/gameplay/UI/localization/offline suites and Android export passed through Run #196; Run #197 adds an explicit absent-primary/valid-backup recovery regression |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #196 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -722,3 +722,10 @@ Artifact `15754420295`, size 28,368,950 bytes; archive SHA-256 `15634906f2f394a2
 | # | Milestone | Status |
 |---:|---|---|
 | 117 | Prepare factual content notes for RuStore's age-rating questionnaire without selecting a rating | Completed in `docs/RUSTORE-METADATA-DRAFT.md`; owner must review the final visual/audio build and choose the rating/content labels |
+
+
+## Integration tracker update — milestone 118 — absent-primary save recovery regression — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 118 | Verify that a valid backup is recovered when the primary save file is absent (not merely corrupt) | Regression added in commit `bede58d6b02f82e4e7429224b30e21567a22d82c`; full Android workflow Run #197 (`47162315929`) in progress |
