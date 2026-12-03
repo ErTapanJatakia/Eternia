@@ -244,7 +244,11 @@ func load_state(data: Dictionary) -> void:
 	if data.is_empty() or not _is_finite_number(version_value):
 		start_new_journey()
 		return
-	var saved_version := int(version_value)
+	var version_number := float(version_value)
+	if version_number != floorf(version_number):
+		start_new_journey()
+		return
+	var saved_version := int(version_number)
 	if saved_version < 2 or saved_version > SAVE_VERSION:
 		start_new_journey()
 		return
