@@ -35,39 +35,51 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 
 
 static func load_game() -> Dictionary:
-	if not FileAccess.file_exists(SAVE_PATH):
-		return {}
-	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
-	if file == null:
-		push_warning("Unable to open local save file.")
-		return _load_backup()
-	var parser := JSON.new()
-	var parse_result := parser.parse(file.get_as_text())
-	if parse_result != OK or typeof(parser.data) != TYPE_DICTIONARY:
-		push_warning("Save file is invalid; attempting backup recovery.")
-		return _load_backup()
-	var payload: Dictionary = parser.data
-	if int(payload.get("schema_version", 0)) < 1 or int(payload.get("schema_version", 0)) > SAVE_VERSION:
-		push_warning("Save file version is unsupported.")
-		return _load_backup()
-	if typeof(payload.get("player_position", {})) != TYPE_DICTIONARY or typeof(payload.get("collected_shards", [])) != TYPE_ARRAY:
-		return _load_backup()
-	if int(payload.get("schema_version", 1)) == 1:
-		payload["gameplay_state"] = {}
-	return payload
+	var payload := _read_valid_payload(SAVE_PATH)
+	if not payload.is_empty():
+		return payload
+	if FileAccess.file_exists(SAVE_PATH):
+		push_warning("Primary save is invalid; attempting backup recovery.")
+	return _load_backup()
 
 
 static func _load_backup() -> Dictionary:
 	var backup_path := SAVE_PATH + ".bak"
-	if not FileAccess.file_exists(backup_path):
+	var payload := _read_valid_payload(backup_path)
+	if payload.is_empty() and FileAccess.file_exists(backup_path):
+		push_warning("Backup save is invalid and cannot be recovered.")
+	return payload
+
+
+static func _read_valid_payload(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
 		return {}
-	var file := FileAccess.open(backup_path, FileAccess.READ)
+	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return {}
 	var parser := JSON.new()
 	if parser.parse(file.get_as_text()) != OK or typeof(parser.data) != TYPE_DICTIONARY:
 		return {}
 	var payload: Dictionary = parser.data
-	if int(payload.get("schema_version", 0)) < 1 or int(payload.get("schema_version", 0)) > SAVE_VERSION:
+	var version := int(payload.get("schema_version", 0))
+	if version < 1 or version > SAVE_VERSION:
+		return {}
+	var position_data: Variant = payload.get("player_position", {})
+	var shard_data: Variant = payload.get("collected_shards", [])
+	if not position_data is Dictionary or not shard_data is Array:
+		return {}
+	if not _is_number(position_data.get("x")) or not _is_number(position_data.get("y")):
+		return {}
+	for shard_id in shard_data:
+		if not shard_id is String:
+			return {}
+	var gameplay_data: Variant = payload.get("gameplay_state", {})
+	if version == 1:
+		payload["gameplay_state"] = {}
+	elif not gameplay_data is Dictionary:
 		return {}
 	return payload
+
+
+static func _is_number(value: Variant) -> bool:
+	return typeof(value) == TYPE_INT or typeof(value) == TYPE_FLOAT
