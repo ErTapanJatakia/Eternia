@@ -61,6 +61,7 @@ var autosave_elapsed := 0.0
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	localization = LOCALIZATION_SCRIPT.new()
 	gameplay = GAMEPLAY_SCRIPT.new()
 	_load_settings()
@@ -394,6 +395,8 @@ func _show_title() -> void:
 	player.set_process(false)
 	continue_button.disabled = SAVE_MANAGER.load_game().is_empty()
 	_layout_interface()
+	if new_game_button.visible and not new_game_button.disabled:
+		new_game_button.grab_focus()
 
 
 func _show_game() -> void:
@@ -466,6 +469,7 @@ func _toggle_pause() -> void:
 		joystick_direction = Vector2.ZERO
 		player.virtual_direction = Vector2.ZERO
 		joystick.reset_stick()
+		resume_button.grab_focus()
 	get_tree().paused = paused
 	pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 
@@ -547,6 +551,8 @@ func _show_inventory() -> void:
 	get_tree().paused = true
 	_refresh_overlay_content()
 	_layout_interface()
+	overlay_close_button.grab_focus()
+	overlay_close_button.grab_focus()
 
 
 func _show_journal() -> void:
@@ -562,10 +568,25 @@ func _show_journal() -> void:
 	_layout_interface()
 
 
-func _close_overlay() -> void:
-	overlay_panel.visible = false
-	overlay_mode = ""
+	if is_instance_valid(inventory_button):
+		inventory_button.grab_focus()
 	get_tree().paused = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if event.keycode != KEY_ESCAPE and event.keycode != KEY_BACK:
+		return
+	if is_instance_valid(overlay_panel) and overlay_panel.visible:
+		_close_overlay()
+		get_viewport().set_input_as_handled()
+	elif paused:
+		_toggle_pause()
+		get_viewport().set_input_as_handled()
+	elif world_active:
+		_toggle_pause()
+		get_viewport().set_input_as_handled()
 
 
 func _refresh_overlay_content() -> void:
