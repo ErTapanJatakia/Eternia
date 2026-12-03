@@ -292,3 +292,10 @@ After that successful run, accessibility improvements were committed to PR #8: E
 
 
 The accessibility follow-up was further hardened after code review: because the main controller now processes input while paused, its gameplay update explicitly returns whenever the SceneTree is paused. The UI regression also verifies that enemy simulation does not advance while an overlay is open. This correction is committed on the candidate branch, but—as with the keyboard-navigation work—it remains pending a fresh workflow run.
+
+
+## Accessibility CI and focus-restoration follow-up — 3 December 2026
+
+Run #133 (`47116657547`) completed successfully on commit `a319c2e21ef110c039f014a1582e03e6b39960ea`. All workflow steps passed: Godot import/startup, save recovery and legacy compatibility, gameplay validation/bounds, responsive controls and modal pause simulation, English/Russian localization, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload. Artifact ID `15725987893`, size 28,112,014 bytes, archive digest `sha256:b1652b319e3f3cb99e5e0c5af6c3bb982f480f124c675c00cb238f9ba78bbd66`, expires 10 December 2026.
+
+The latest passing run includes the keyboard Escape handling, focus movement to modal/pause controls, focus restoration logic and the paused-gameplay simulation guard. It predates the additional explicit focus-owner assertions committed in `4f32ed9b6e7faa8c6d38a07c12fc60c243bb3b0a`. A fresh workflow run for that test-only expansion is pending. PR #8 remains open and unmerged pending fresh CI for the current head and the single comprehensive phone/tablet acceptance at 24:00 IST.
