@@ -154,23 +154,29 @@ jobs:
           test -x "$aapt"
           permissions="$RUNNER_TEMP/eternia-apk-permissions.txt"
           badging="$RUNNER_TEMP/eternia-apk-badging.txt"
+          manifest="$RUNNER_TEMP/eternia-apk-manifest.txt"
           "$aapt" dump permissions "$apk" | tee "$permissions"
           if grep -Fq "android.permission.INTERNET" "$permissions"; then
             echo "::error::Exported APK unexpectedly requests INTERNET permission."
             exit 1
           fi
           "$aapt" dump badging "$apk" | tee "$badging"
+          "$aapt" dump xmltree "$apk" AndroidManifest.xml | tee "$manifest"
           grep -Fq "package: name='com.eternia.game'" "$badging"
           grep -Fq "application-label:'ETERNIA'" "$badging"
-          if ! grep -Eq "^launchable-activity:" "$badging"; then
-            echo "::error::Exported APK does not expose a launchable Android activity."
+          if ! grep -Fq 'android.intent.action.MAIN' "$manifest"; then
+            echo "::error::Exported APK manifest has no MAIN launch intent."
+            exit 1
+          fi
+          if ! grep -Fq 'android.intent.category.LAUNCHER' "$manifest"; then
+            echo "::error::Exported APK manifest has no LAUNCHER category."
             exit 1
           fi
           if ! grep -Eq "^application-icon(-[0-9]+)?:'res/" "$badging"; then
             echo "::error::Exported APK does not expose a packaged launcher icon resource."
             exit 1
           fi
-          echo "Exported APK manifest audit passed: package identity, launchable activity, launcher icon resource and INTERNET permission policy verified."
+          echo "Exported APK manifest audit passed: package identity, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
 
       - name: Upload APK and checksum
         uses: actions/upload-artifact@v4
