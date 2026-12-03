@@ -51,10 +51,19 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - Gameplay save schema v3 persists player health and enemy positions/health/alive state. Loader accepts v2 data and initializes missing health/position fields safely; schema v1 remains supported by the outer save manager's compatibility path.
 - English (India) and Russian resources include health, ration, cooldown and recovery feedback.
 
-## Equipment crafting and progression (PR #4 candidate)
+## Equipment crafting and progression (PR #4 merged)
 
 - Equipment is represented by two locally persisted upgrade tiers: weapon and armour, each capped at tier 3.
 - Weapon tiers increase strike damage; armour tiers reduce incoming enemy contact damage while preserving a minimum damage value.
 - Upgrades consume Continuum Dust and Shard Fragments, with escalating costs. Insufficient materials and maximum-tier states return localized feedback.
 - Gameplay save schema v4 stores both equipment tiers and remains backward compatible with v2/v3 gameplay data.
 - A quest-journal data projection exposes current region, objective key, remaining enemies, total defeats and regional progress for the next UI iteration.
+
+
+## Inventory and quest journal interface (PR #5 candidate)
+
+- The game HUD exposes dedicated Inventory and Quest Journal overlays without replacing the existing touch controls or upgrade actions.
+- Inventory view presents Continuum Dust, Shard Fragments, Field Rations, weapon/armour tiers, next upgrade costs and the gameplay effects of each upgrade. Existing upgrade controls remain available on the HUD.
+- Quest Journal view projects the current region, current objective, remaining enemies, total defeats, region count/progress and Continuum Shard recovery progress from the local gameplay state.
+- Both overlays are localized for en-IN and ru-RU, remain local/offline, and do not introduce new save fields or destructive data migrations.
+- Responsive overlay sizing is calculated from the current viewport; device acceptance remains required for this new UI.
