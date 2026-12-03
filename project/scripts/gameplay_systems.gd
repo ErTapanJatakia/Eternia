@@ -240,34 +240,59 @@ func to_dict() -> Dictionary:
 
 
 func load_state(data: Dictionary) -> void:
-	var saved_version := int(data.get("schema_version", 0))
-	if data.is_empty() or saved_version < 2 or saved_version > SAVE_VERSION:
+	var version_value: Variant = data.get("schema_version", 0)
+	if data.is_empty() or not _is_finite_number(version_value):
 		start_new_journey()
 		return
-	region_index = clampi(int(data.get("region_index", 0)), 0, REGIONS.size() - 1)
-	level = clampi(int(data.get("level", 1)), 1, 99)
-	xp = clampi(int(data.get("xp", 0)), 0, 100000)
-	xp_to_next = clampi(int(data.get("xp_to_next", 100)), 100, 10000)
-	player_health = clampi(int(data.get("player_health", PLAYER_MAX_HEALTH)), 1, PLAYER_MAX_HEALTH)
-	quest_stage = clampi(int(data.get("quest_stage", 0)), 0, 2)
-	defeated_total = clampi(int(data.get("defeated_total", 0)), 0, 100000)
-	weapon_tier = clampi(int(data.get("weapon_tier", 0)), 0, 3)
-	armor_tier = clampi(int(data.get("armor_tier", 0)), 0, 3)
+	var saved_version := int(version_value)
+	if saved_version < 2 or saved_version > SAVE_VERSION:
+		start_new_journey()
+		return
+	region_index = _bounded_int(data.get("region_index", 0), 0, 0, REGIONS.size() - 1)
+	level = _bounded_int(data.get("level", 1), 1, 1, 99)
+	xp = _bounded_int(data.get("xp", 0), 0, 0, 100000)
+	xp_to_next = _bounded_int(data.get("xp_to_next", 100), 100, 100, 10000)
+	player_health = _bounded_int(data.get("player_health", PLAYER_MAX_HEALTH), PLAYER_MAX_HEALTH, 1, PLAYER_MAX_HEALTH)
+	quest_stage = _bounded_int(data.get("quest_stage", 0), 0, 0, 2)
+	defeated_total = _bounded_int(data.get("defeated_total", 0), 0, 0, 100000)
+	weapon_tier = _bounded_int(data.get("weapon_tier", 0), 0, 0, 3)
+	armor_tier = _bounded_int(data.get("armor_tier", 0), 0, 0, 3)
 	attack_cooldown = 0.0
 	var saved_inventory: Variant = data.get("inventory", {})
 	inventory = {"continuum_dust":0, "field_ration":2, "shard_fragment":0}
 	if saved_inventory is Dictionary:
 		for item_id in inventory.keys():
-			inventory[item_id] = clampi(int(saved_inventory.get(item_id, inventory[item_id])), 0, 999999)
+			inventory[item_id] = _bounded_int(saved_inventory.get(item_id, inventory[item_id]), int(inventory[item_id]), 0, 999999)
 	_spawn_enemies()
 	var saved_enemies: Variant = data.get("enemies", [])
 	if saved_enemies is Array:
 		for i in range(mini(saved_enemies.size(), enemies.size())):
 			if saved_enemies[i] is Dictionary:
 				var saved_enemy: Dictionary = saved_enemies[i]
-				enemies[i].health = clampi(int(saved_enemy.get("health", enemies[i].health)), 0, int(enemies[i].max_health))
-				enemies[i].alive = bool(saved_enemy.get("alive", enemies[i].alive)) and enemies[i].health > 0
+				var default_health := int(enemies[i].health)
+				enemies[i].health = _bounded_int(saved_enemy.get("health", default_health), default_health, 0, int(enemies[i].max_health))
+				var alive_value: Variant = saved_enemy.get("alive", enemies[i].alive)
+				var is_alive: bool = alive_value if typeof(alive_value) == TYPE_BOOL else bool(enemies[i].alive)
+				enemies[i].alive = is_alive and enemies[i].health > 0
 				if saved_version >= 3:
-					var saved_x := clampf(float(saved_enemy.get("x", enemies[i].position.x)), 28.0, 1252.0)
-					var saved_y := clampf(float(saved_enemy.get("y", enemies[i].position.y)), 155.0, 692.0)
+					var saved_x := _bounded_float(saved_enemy.get("x", enemies[i].position.x), enemies[i].position.x, 28.0, 1252.0)
+					var saved_y := _bounded_float(saved_enemy.get("y", enemies[i].position.y), enemies[i].position.y, 155.0, 692.0)
 					enemies[i].position = Vector2(saved_x, saved_y)
+
+
+static func _is_finite_number(value: Variant) -> bool:
+	if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
+		return false
+	return is_finite(float(value))
+
+
+static func _bounded_int(value: Variant, fallback: int, minimum: int, maximum: int) -> int:
+	if not _is_finite_number(value):
+		return fallback
+	return clampi(int(value), minimum, maximum)
+
+
+static func _bounded_float(value: Variant, fallback: float, minimum: float, maximum: float) -> float:
+	if not _is_finite_number(value):
+		return fallback
+	return clampf(float(value), minimum, maximum)
