@@ -75,8 +75,11 @@ func _run_tests() -> void:
 	_expect(not recovered.is_empty(), "valid backup recovers after primary corruption")
 	_expect(float(recovered_position.get("x", -1.0)) == 300.0, "rotated backup retains immediately previous player position")
 	_expect(recovered.get("collected_shards", []) == ["shard_00", "shard_01"], "rotated backup retains immediately previous shard progress")
-	_expect(not SAVE_MANAGER.save_game(Vector2(700.0, 800.0), [], {"schema_version": 4}), "invalid primary is not rotated into backup")
-	_expect(_read_text(SAVE_PATH) == "{broken", "failed save leaves invalid primary untouched")
+	_expect(SAVE_MANAGER.save_game(Vector2(700.0, 800.0), [], {"schema_version": 4}), "valid staged save repairs a corrupt primary when a valid backup exists")
+	var repaired_primary := SAVE_MANAGER.load_game()
+	_expect(float(repaired_primary.get("player_position", {}).get("x", -1.0)) == 700.0, "repaired primary becomes the active save")
+	_expect(float(SAVE_MANAGER._read_valid_payload(BACKUP_PATH).get("player_position", {}).get("x", -1.0)) == 300.0, "primary repair preserves the last known-good backup")
+	_expect(not FileAccess.file_exists(TEMP_PATH) and not FileAccess.file_exists(BACKUP_TEMP_PATH), "successful primary repair leaves no staging files")
 
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 1,
