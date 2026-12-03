@@ -54,33 +54,42 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 		var backup_temp_path := SAVE_PATH + ".bak.tmp"
 		var absolute_backup := ProjectSettings.globalize_path(backup_path)
 		var absolute_backup_temp := ProjectSettings.globalize_path(backup_temp_path)
-		if FileAccess.file_exists(backup_temp_path):
-			DirAccess.remove_absolute(absolute_backup_temp)
-		var backup_copy_error := DirAccess.copy_absolute(absolute_save, absolute_backup_temp)
-		if backup_copy_error != OK:
-			_remove_file_if_exists(backup_temp_path)
-			_remove_file_if_exists(temporary_path)
-			push_warning("Unable to stage a verified backup; existing save was not replaced.")
-			return false
-		var staged_backup := _read_valid_payload(backup_temp_path)
-		if staged_backup.is_empty():
-			_remove_file_if_exists(backup_temp_path)
-			_remove_file_if_exists(temporary_path)
-			push_warning("Staged backup failed validation; existing save was not replaced.")
-			return false
-		if FileAccess.file_exists(backup_path):
-			var backup_remove_error := DirAccess.remove_absolute(absolute_backup)
-			if backup_remove_error != OK:
+		var existing_primary_valid := not _read_valid_payload(SAVE_PATH).is_empty()
+		if not existing_primary_valid:
+			# A valid backup may have been used to recover this journey. Preserve it
+			# while replacing the corrupt primary with the already verified staged save.
+			if _read_valid_payload(backup_path).is_empty():
+				_remove_file_if_exists(temporary_path)
+				push_warning("Invalid primary save has no valid backup; refusing replacement.")
+				return false
+		else:
+			if FileAccess.file_exists(backup_temp_path):
+				DirAccess.remove_absolute(absolute_backup_temp)
+			var backup_copy_error := DirAccess.copy_absolute(absolute_save, absolute_backup_temp)
+			if backup_copy_error != OK:
 				_remove_file_if_exists(backup_temp_path)
 				_remove_file_if_exists(temporary_path)
-				push_warning("Unable to rotate the previous backup; existing save was not replaced.")
+				push_warning("Unable to stage a verified backup; existing save was not replaced.")
 				return false
-		var backup_rename_error := DirAccess.rename_absolute(absolute_backup_temp, absolute_backup)
-		if backup_rename_error != OK:
-			_remove_file_if_exists(backup_temp_path)
-			_remove_file_if_exists(temporary_path)
-			push_warning("Unable to finalize the backup; existing save was not replaced.")
-			return false
+			var staged_backup := _read_valid_payload(backup_temp_path)
+			if staged_backup.is_empty():
+				_remove_file_if_exists(backup_temp_path)
+				_remove_file_if_exists(temporary_path)
+				push_warning("Staged backup failed validation; existing save was not replaced.")
+				return false
+			if FileAccess.file_exists(backup_path):
+				var backup_remove_error := DirAccess.remove_absolute(absolute_backup)
+				if backup_remove_error != OK:
+					_remove_file_if_exists(backup_temp_path)
+					_remove_file_if_exists(temporary_path)
+					push_warning("Unable to rotate the previous backup; existing save was not replaced.")
+					return false
+			var backup_rename_error := DirAccess.rename_absolute(absolute_backup_temp, absolute_backup)
+			if backup_rename_error != OK:
+				_remove_file_if_exists(backup_temp_path)
+				_remove_file_if_exists(temporary_path)
+				push_warning("Unable to finalize the backup; existing save was not replaced.")
+				return false
 	var rename_error := DirAccess.rename_absolute(absolute_temp, absolute_save)
 	if rename_error != OK:
 		_remove_file_if_exists(temporary_path)
