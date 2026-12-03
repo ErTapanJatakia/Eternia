@@ -803,3 +803,10 @@ Artifact `15756205407`, size 28,371,985 bytes; archive SHA-256 `3a1acdad5d7b90bd
 | # | Milestone | Status |
 |---:|---|---|
 | 125 | Semantic gameplay-field validation, malformed region-index type rejection, and backup fallback from a structurally valid but semantically invalid primary | Passed in Run #205 |
+
+
+## Integration tracker update — milestone 126 — malformed inventory/enemy fallback coverage — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 126 | Verify valid-backup recovery when primary gameplay inventory shape, enemy alive type, enemy health or enemy coordinates are semantically invalid | Tests committed in `5ad8e038718515992c4ba1f4f89a2c779673e22c`; full Android workflow Run #206 (`47165204154`) in progress |
