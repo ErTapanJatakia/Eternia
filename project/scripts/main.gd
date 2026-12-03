@@ -82,11 +82,13 @@ func _build_interface() -> void:
 	title_label = Label.new()
 	title_label.add_theme_font_size_override("font_size", 48)
 	title_label.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
+	title_label.size = Vector2(620, 70)
 	title_panel.add_child(title_label)
 
 	subtitle_label = Label.new()
 	subtitle_label.add_theme_font_size_override("font_size", 21)
 	subtitle_label.add_theme_color_override("font_color", Color(0.72, 0.79, 0.86))
+	subtitle_label.size = Vector2(760, 48)
 	title_panel.add_child(subtitle_label)
 
 	new_game_button = _make_button(title_panel)
@@ -104,17 +106,21 @@ func _build_interface() -> void:
 	progress_label = Label.new()
 	progress_label.add_theme_font_size_override("font_size", 22)
 	progress_label.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
+	progress_label.size = Vector2(300, 40)
 	game_hud.add_child(progress_label)
 
 	objective_label = Label.new()
 	objective_label.add_theme_font_size_override("font_size", 18)
 	objective_label.add_theme_color_override("font_color", Color(0.77, 0.84, 0.8))
+	objective_label.size = Vector2(350, 72)
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	game_hud.add_child(objective_label)
 
 	notice_label = Label.new()
 	notice_label.add_theme_font_size_override("font_size", 18)
 	notice_label.add_theme_color_override("font_color", Color(0.96, 0.83, 0.52))
 	notice_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	notice_label.size = Vector2(440, 40)
 	game_hud.add_child(notice_label)
 
 	pause_button = _make_button(game_hud)
@@ -137,6 +143,8 @@ func _build_interface() -> void:
 	pause_title.name = "PauseTitle"
 	pause_title.add_theme_font_size_override("font_size", 34)
 	pause_title.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
+	pause_title.size = Vector2(420, 52)
+	pause_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	pause_panel.add_child(pause_title)
 	resume_button = _make_button(pause_panel)
 	resume_button.pressed.connect(_toggle_pause)
@@ -149,6 +157,7 @@ func _build_interface() -> void:
 func _make_button(parent: Node) -> Button:
 	var button := Button.new()
 	button.custom_minimum_size = Vector2(210, 54)
+	button.size = button.custom_minimum_size
 	button.add_theme_font_size_override("font_size", 18)
 	button.focus_mode = Control.FOCUS_ALL
 	parent.add_child(button)
@@ -159,6 +168,7 @@ func _add_direction_button(caption: String, action: String) -> void:
 	var button := _make_button(game_hud)
 	button.text = caption
 	button.custom_minimum_size = Vector2(68, 62)
+	button.size = button.custom_minimum_size
 	button.add_theme_font_size_override("font_size", 26)
 	button.modulate = Color(0.84, 0.91, 1.0, 0.94)
 	button.button_down.connect(_press_movement.bind(action))
@@ -200,8 +210,7 @@ func _layout_interface() -> void:
 	language_button.position = Vector2(54, 352)
 	progress_label.position = Vector2(size.x - 300, 34)
 	objective_label.position = Vector2(size.x - 360, 72)
-	notice_label.position = Vector2(size.x * 0.35, 128)
-	notice_label.size = Vector2(size.x * 0.3, 34)
+	notice_label.position = Vector2(size.x * 0.5 - 220, 128)
 	pause_button.position = Vector2(size.x - 230, size.y - 82)
 	var base_x := 34.0
 	var base_y := size.y - 190.0
@@ -221,6 +230,8 @@ func _show_title() -> void:
 	game_hud.visible = false
 	pause_panel.visible = false
 	player.visible = false
+	player.set_process(false)
+	continue_button.disabled = SAVE_MANAGER.load_game().is_empty()
 	_layout_interface()
 
 
@@ -231,6 +242,7 @@ func _show_game() -> void:
 	game_hud.visible = true
 	pause_panel.visible = false
 	player.visible = true
+	player.set_process(true)
 	notice_label.text = ""
 	_update_progress()
 	_layout_interface()
@@ -239,6 +251,7 @@ func _show_game() -> void:
 func _start_new_game() -> void:
 	collected_shards.clear()
 	player.position = Vector2(640.0, 390.0)
+	queue_redraw()
 	_save_game()
 	_show_game()
 
@@ -254,9 +267,15 @@ func _continue_game() -> void:
 		float(position_data.get("y", 390.0))
 	)
 	collected_shards.clear()
-	for shard_id in data.get("collected_shards", []):
-		if typeof(shard_id) == TYPE_STRING and not collected_shards.has(shard_id):
+	var saved_shards: Array = data.get("collected_shards", [])
+	for index in range(SHARD_POSITIONS.size()):
+		var shard_id := "shard_%02d" % index
+		if saved_shards.has(shard_id):
 			collected_shards.append(shard_id)
+	var bounds := get_viewport_rect().size
+	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
+	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
+	queue_redraw()
 	_show_game()
 
 
@@ -310,6 +329,7 @@ func _process(_delta: float) -> void:
 			notice_label.text = LOCALIZATION.tr("shard_found")
 			_update_progress()
 			_save_game()
+			queue_redraw()
 
 
 func _notification(what: int) -> void:
