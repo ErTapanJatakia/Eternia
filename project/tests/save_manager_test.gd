@@ -43,6 +43,16 @@ func _run_tests() -> void:
 	var oversized_state := {"schema_version": 4, "padding": "x".repeat(270000)}
 	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], oversized_state), "save rejects oversized serialized payload before writing")
 	_expect(_read_text(SAVE_PATH) == preserved_primary, "oversized gameplay state leaves existing primary save untouched")
+	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], {"schema_version": "4"}), "save rejects string gameplay schema versions")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "string gameplay schema rejection preserves existing primary")
+	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], {"schema_version": 4.5}), "save rejects fractional gameplay schema versions")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "fractional gameplay schema rejection preserves existing primary")
+	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], {"schema_version": 99}), "save rejects unsupported future gameplay schema versions")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "unsupported gameplay schema rejection preserves existing primary")
+	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], {"schema_version": 4, "nested": {"unsafe": NAN}}), "save rejects non-finite values nested in gameplay state")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "non-finite nested gameplay value rejection preserves existing primary")
+	_expect(not FileAccess.file_exists(TEMP_PATH), "rejected gameplay payloads do not leave staged primary files")
+	_expect(not FileAccess.file_exists(BACKUP_TEMP_PATH), "rejected gameplay payloads do not leave staged backup files")
 
 	# Force backup finalization to fail with a directory occupying the backup path.
 	# A rejected rotation must preserve the primary and clean both staged files.
