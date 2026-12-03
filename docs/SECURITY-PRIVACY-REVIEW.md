@@ -297,3 +297,8 @@ Run #178 (`47155322805`) passed all 17 substantive workflow stages on test commi
 The full workflow also passed save recovery/legacy compatibility, gameplay validation, modal UI, English/Russian localization, offline/privacy policy, Android debug export and manifest audit. The packaged APK verified `com.eternia.game`, `ETERNIA`, exported Godot launcher alias, MAIN/LAUNCHER intents, icon resource and no `android.permission.INTERNET`.
 
 Artifact `15749858757`, 28,364,870 bytes; archive SHA-256 `2ba5169c3b058507cad1f29b2a3e7b94e94d2ef6d22b73e35377c35526d31bae`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Localized control sizing on compact landscape screens — 3 December 2026
+
+Run #178 (`47155322805`) passed the exact 915×412 SubViewport layout regression. A further review extends label-fit coverage to both English and Russian and both joystick placements. Runtime commit `a1627883bea07bcf7dc9eef09c2c3d6db6304803` measures localized minimum widths for title, utility and action controls; test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d` verifies label fit, viewport containment and non-overlap. Run #180 (`47156039222`) is pending; localized sizing remains unvalidated until it passes.
