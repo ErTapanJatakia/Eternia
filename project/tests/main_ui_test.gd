@@ -31,6 +31,16 @@ func _run_tests() -> void:
 	_expect(ration_button.position.x + ration_button.size.x <= joystick.position.x, "right-side joystick does not overlap ration control")
 	_expect(joystick.position.x + joystick.size.x <= viewport_size.x, "right-side joystick remains within viewport bounds")
 
+	main.set("joystick_side", "left")
+	main.call("_layout_interface")
+	_expect(joystick.position.x >= 0.0, "left-side joystick remains inside the viewport")
+	_expect(joystick.position.y >= 0.0 and joystick.position.y + joystick.size.y <= viewport_size.y, "left-side joystick remains within vertical viewport bounds")
+	_expect(joystick.position.x + joystick.size.x <= attack_button.position.x, "left-side joystick does not overlap attack control")
+	_expect(joystick.position.x + joystick.size.x <= interact_button.position.x, "left-side joystick does not overlap interaction control")
+	_expect(joystick.position.x + joystick.size.x <= ration_button.position.x, "left-side joystick does not overlap ration control")
+	main.set("joystick_side", "right")
+	main.call("_layout_interface")
+
 	main.call("_show_inventory")
 	_expect(paused, "inventory overlay pauses gameplay simulation")
 	main.call("_set_joystick_direction", Vector2.RIGHT)
