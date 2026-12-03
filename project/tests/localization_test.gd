@@ -46,7 +46,10 @@ func _read_locale(locale: String, path: String) -> Dictionary:
 	_expect(header.size() >= 2 and header[0] == "key" and header[1] == locale, "Locale CSV header matches " + locale)
 	while not file.eof_reached():
 		var row := file.get_csv_line()
-		if row.size() < 2 or row[0].is_empty():
+		if row.is_empty() or row[0].is_empty():
+			continue
+		_expect(row.size() == 2, "CSV entry has exactly two parsed columns: " + locale + "/" + row[0])
+		if row.size() < 2:
 			continue
 		_expect(not result.has(row[0]), "Locale key is unique: " + locale + "/" + row[0])
 		result[row[0]] = row[1]
