@@ -106,6 +106,13 @@ func _run_tests() -> void:
 	var oversized_shard_recovery := SAVE_MANAGER.load_game()
 	_expect(float(oversized_shard_recovery.get("player_position", {}).get("x", -1.0)) == 91.0, "shard list exceeding the five-item game limit is rejected")
 
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(92.0, ["shard_04"]))), "valid backup for oversized-payload test written")
+	var oversized_payload := _valid_payload(1.0, [])
+	oversized_payload["padding"] = "x".repeat(270000)
+	_expect(_write_text(SAVE_PATH, JSON.stringify(oversized_payload)), "oversized primary fixture written")
+	var oversized_payload_recovery := SAVE_MANAGER.load_game()
+	_expect(float(oversized_payload_recovery.get("player_position", {}).get("x", -1.0)) == 92.0, "oversized save payload is rejected and valid backup is used")
+
 	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(99.0, ["shard_04"]))), "valid backup for malformed-gameplay test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
