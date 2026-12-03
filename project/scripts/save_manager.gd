@@ -191,6 +191,10 @@ static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 			var limits: Vector2i = integer_ranges[field]
 			if not _is_integer_in_range(state[field], limits.x, limits.y):
 				return false
+	if state.has("level") and state.has("xp") and state.has("xp_to_next"):
+		var expected_xp_threshold := 100 + (int(state.level) - 1) * 50
+		if int(state.xp_to_next) != expected_xp_threshold or int(state.xp) >= int(state.xp_to_next):
+			return false
 	if state.has("inventory"):
 		var inventory_value: Variant = state.inventory
 		if not (inventory_value is Dictionary):
