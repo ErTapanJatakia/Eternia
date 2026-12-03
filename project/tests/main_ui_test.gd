@@ -105,8 +105,8 @@ func _run_tests() -> void:
 	# Exercise a common compact landscape phone viewport in addition to the
 	# default 1280x720 tablet/desktop-sized test viewport.
 	var root_viewport: Viewport = get_root().get_viewport()
-	var original_viewport_size := root_viewport.size
-	root_viewport.size = Vector2(915.0, 412.0)
+	var original_viewport_size: Vector2i = root_viewport.size
+	root_viewport.size = Vector2i(915, 412)
 	await process_frame
 	var phone_size: Vector2 = root_viewport.get_visible_rect().size
 	main.call("_show_title")
