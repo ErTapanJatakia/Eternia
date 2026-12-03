@@ -65,6 +65,8 @@ func _run_tests() -> void:
 		{"schema_version": 4, "inventory": {"field_ration": 1.5}},
 		{"schema_version": 4, "inventory": "invalid"},
 		{"schema_version": 4, "enemies": [{"health": 2.5, "alive": true}]},
+		{"schema_version": 4, "enemies": [{"health": 0, "alive": true}]},
+		{"schema_version": 4, "enemies": [{"health": 1, "alive": false}]},
 		{"schema_version": 4, "enemies": [{"health": 2, "alive": "yes"}]},
 		{"schema_version": 4, "enemies": [{"health": 2, "alive": true, "x": 2000.0}]}
 	]
@@ -216,6 +218,8 @@ func _run_tests() -> void:
 		{"schema_version": 4, "level": 2, "xp": 0, "xp_to_next": 100},
 		{"schema_version": 4, "level": 1, "xp": 100, "xp_to_next": 100},
 		{"schema_version": 4, "enemies": [{"health": 2, "alive": "true", "x": 500.0, "y": 400.0}]},
+		{"schema_version": 4, "enemies": [{"health": 0, "alive": true, "x": 500.0, "y": 400.0}]},
+		{"schema_version": 4, "enemies": [{"health": 1, "alive": false, "x": 500.0, "y": 400.0}]},
 		{"schema_version": 4, "enemies": [{"health": 3, "alive": true, "x": 500.0, "y": 400.0}]},
 		{"schema_version": 4, "enemies": [{"health": 2, "alive": true, "x": 1300.0, "y": 400.0}]}
 	]
