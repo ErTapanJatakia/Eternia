@@ -203,6 +203,28 @@ func _run_tests() -> void:
 	_expect(str(armor_upgrade.get("key", "")) == "armor_upgraded", "armour upgrade succeeds when materials meet the cost")
 	_expect(crafting_armor_systems.armor_tier == 1, "successful armour upgrade advances its tier")
 
+	var sealed_portal_systems = GAMEPLAY.new()
+	_expect(str(sealed_portal_systems.interact(Vector2(1200.0, 390.0)).get("key", "")) == "portal_sealed", "portal remains sealed before the guide encounter begins")
+	sealed_portal_systems.quest_stage = 1
+	_expect(str(sealed_portal_systems.interact(Vector2(1200.0, 390.0)).get("key", "")) == "portal_sealed", "portal remains sealed while regional enemies remain")
+
+	var frost_reward_systems = GAMEPLAY.new()
+	frost_reward_systems.region_index = 1
+	frost_reward_systems._spawn_enemies()
+	frost_reward_systems.enemies[0].health = 1
+	var frost_reward: Dictionary = frost_reward_systems.attack(frost_reward_systems.enemies[0].position)
+	_expect(str(frost_reward.get("key", "")) == "enemy_defeated", "regional enemy defeat reports the expected event")
+	_expect(frost_reward_systems.xp == 45, "regional enemy defeat scales XP reward with region")
+	_expect(frost_reward_systems.inventory.continuum_dust == 3, "regional enemy defeat scales Continuum Dust reward")
+	_expect(frost_reward_systems.inventory.shard_fragment == 1, "regional enemy defeat grants a Shard Fragment")
+
+	var maximum_armor_systems = GAMEPLAY.new()
+	maximum_armor_systems.region_index = 0
+	maximum_armor_systems.armor_tier = 3
+	maximum_armor_systems.enemies[0].position = Vector2(500.0, 300.0)
+	maximum_armor_systems.update_world(Vector2(500.0, 300.0), 0.1)
+	_expect(maximum_armor_systems.player_health == 99, "maximum armour tier still preserves the minimum one-point contact damage")
+
 	var max_weapon_systems = GAMEPLAY.new()
 	max_weapon_systems.weapon_tier = 3
 	_expect(str(max_weapon_systems.upgrade_weapon().get("key", "")) == "equipment_max", "weapon upgrade is blocked at the maximum tier")
