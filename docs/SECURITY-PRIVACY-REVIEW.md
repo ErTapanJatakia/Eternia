@@ -118,3 +118,8 @@ The main UI test now explicitly verifies the GUI focus owner at each accessibili
 ## 11. Focus restoration assertions — CI evidence — 3 December 2026
 
 Run #134 (`47117354783`) passed on `4f32ed9b6e7faa8c6d38a07c12fc60c243bb3b0a`. The UI regression now verifies focus owner at overlay/pause transitions and on return to the originating HUD controls. The complete Android workflow also passed save recovery, gameplay validation, responsive/modal regression, localization, offline/privacy, APK export and manifest audit. Artifact `15727027153` SHA-256 `fcf42a54bbebc1c7efaa0ddca7666e5da62755a1fea5174bdbc266482155043b`. Two subsequent PR commits changed documentation only; the current PR head has no unvalidated runtime/test source changes. Physical phone/tablet acceptance remains pending at 24:00 IST.
+
+
+## 12. Android Back-key accessibility regression — 3 December 2026
+
+The UI test suite now covers the Android Back key separately from Escape, including inventory dismissal, pause-menu entry, resume, and focus restoration. This targets the mobile hardware/system navigation path explicitly. Test commit `cc7157224c3c74fcb967484e1b7f81741af589ea`; Run #135 (`47118608936`) queued at the time of this update and pending completion.
