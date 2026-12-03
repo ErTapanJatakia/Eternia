@@ -389,3 +389,8 @@ Run #190's exported debug APK manifest reported minimum SDK 24 and target SDK 36
 Run #193 (`47159457173`) passed all 17 substantive workflow stages and cleanup. The new manifest audit explicitly asserted minimum SDK 24 and target SDK 36 in addition to package identity, launcher alias, icon and no-INTERNET policy. This confirms the minimum Android version surfaced to RuStore and guards against template drift.
 
 Artifact `15752024454`, 28,368,889 bytes; archive SHA-256 `58aef4a6b6a1bdefdac74ae0582ca57a7ffa59b82ed0310aa1cc1f7c584859e7`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Android 16 large-screen landscape compatibility — 3 December 2026
+
+Source review identified that Android 16 may ignore orientation restrictions for target-36 apps on large screens unless the app is classified as a game. Godot 4.7.2 exposes `package/app_category`; ETERNIA now explicitly sets `package/app_category=2` (APP_CATEGORY_GAME). The workflow asserts the exported manifest contains Android `appCategory=game`, `isGame=true` and landscape `screenOrientation`. Run #196 (`47160600784`) is validating these assertions. This protects the landscape-only design on supported large-screen Android devices.
