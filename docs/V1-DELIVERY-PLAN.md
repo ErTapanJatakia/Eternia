@@ -55,7 +55,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #196 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
-| E-032 | RuStore submission and compliance | Bilingual listing metadata and current requirements draft prepared; account, declarations, age rating, content rights and submission remain owner-controlled | `docs/RUSTORE-METADATA-DRAFT.md` contains English/Russian descriptions, verified name/description/icon/screenshot/signing/contact requirements and owner checklist; no age rating or legal identity invented |
+| E-032 | RuStore submission and compliance | Bilingual listing metadata, verified requirements and factual age-rating questionnaire notes prepared; account, final rating/content labels, content rights and submission remain owner-controlled | `docs/RUSTORE-METADATA-DRAFT.md` contains English/Russian descriptions, asset/signing/contact requirements and content notes; no age rating or legal identity invented |
 | E-033 | Final release build and publication | Owner input | Release signing, store review, owner publication action |
 | E-034 | GitVerse downstream mirror | Owner input | Owner supplies/authorizes destination and access; then configure one-way mirror |
 
@@ -715,3 +715,10 @@ Godot's Android export option `package/app_category` uses `APP_CATEGORY_GAME=2`;
 Run #196 (`47160600784`) completed successfully: all 17 substantive Android workflow stages and post-job cleanup passed on test commit `f02fc72e3dcd6920b3e2f95e6e2bb35dedc3d9ef`. The exported APK manifest audit verified Android `appCategory=game`, `isGame=true` and landscape `screenOrientation`, in addition to min SDK 24, target SDK 36, package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias, MAIN/LAUNCHER intents, icon resource and no INTERNET permission. All save, gameplay, responsive/localized UI, localization and offline/privacy suites passed.
 
 Artifact `15754420295`, size 28,368,950 bytes; archive SHA-256 `15634906f2f394a2bfe28b795c678017def355d95a7c767dd9230372eada0724`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Integration tracker update — milestone 117 — age-rating fact sheet prepared — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 117 | Prepare factual content notes for RuStore's age-rating questionnaire without selecting a rating | Completed in `docs/RUSTORE-METADATA-DRAFT.md`; owner must review the final visual/audio build and choose the rating/content labels |
