@@ -782,6 +782,8 @@ func _draw() -> void:
 	var npc_position: Vector2 = gameplay.current_region.npc_position
 	draw_circle(npc_position, 24.0, Color(0.55, 0.72, 0.65))
 	draw_circle(npc_position + Vector2(0, -8), 11.0, Color(0.91, 0.78, 0.58))
+	var npc_name: String = localization.text_for(str(gameplay.current_region.npc_key))
+	draw_string(ThemeDB.fallback_font, npc_position + Vector2(-36.0, -34.0), npc_name, HORIZONTAL_ALIGNMENT_CENTER, 72.0, 16, Color(0.95, 0.91, 0.78))
 	var portal_color: Color = [Color(0.55, 0.85, 0.62), Color(0.55, 0.82, 0.96), Color(1.0, 0.42, 0.16), Color(0.28, 0.78, 0.82), Color(0.72, 0.62, 1.0)][clampi(int(gameplay.region_index), 0, 4)]
 	draw_circle(Vector2(bounds.x - 55, bounds.y * 0.52), 30.0, portal_color * Color(1, 1, 1, 0.38))
 	draw_arc(Vector2(bounds.x - 55, bounds.y * 0.52), 31.0, 0.0, TAU, 40, portal_color, 3.0)
