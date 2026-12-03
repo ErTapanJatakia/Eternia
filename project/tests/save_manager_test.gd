@@ -23,6 +23,9 @@ func _run_tests() -> void:
 	_expect(not SAVE_MANAGER.save_game(Vector2(INF, 200.0), [], {}), "save refuses infinite player coordinates")
 	_expect(not FileAccess.file_exists(SAVE_PATH), "rejected non-finite save does not create a primary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
+	var first_readback := SAVE_MANAGER.load_game()
+	_expect(float(first_readback.get("player_position", {}).get("x", -1.0)) == 100.0, "initial save is readable immediately after write")
+	_expect(not FileAccess.file_exists(TEMP_PATH), "successful initial save leaves no temporary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save stages backup")
 	_expect(SAVE_MANAGER.save_game(Vector2(500.0, 600.0), ["shard_00", "shard_01", "shard_02"], {"schema_version": 4}), "third save rotates backup")
 
