@@ -310,6 +310,7 @@ func _show_game() -> void:
 
 func _start_new_game() -> void:
 	collected_shards.clear()
+	gameplay.start_new_journey()
 	player.position = Vector2(640.0, 390.0)
 	queue_redraw()
 	_save_game()
@@ -321,6 +322,7 @@ func _continue_game() -> void:
 	if data.is_empty():
 		_start_new_game()
 		return
+	gameplay.load_state(data.get("gameplay_state", {}))
 	var position_data: Dictionary = data.get("player_position", {})
 	player.position = Vector2(
 		float(position_data.get("x", 640.0)),
@@ -332,6 +334,7 @@ func _continue_game() -> void:
 		var shard_id := "shard_%02d" % index
 		if saved_shards.has(shard_id):
 			collected_shards.append(shard_id)
+	gameplay.update_world(player.position, _delta)
 	var bounds := get_viewport_rect().size
 	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
 	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
@@ -368,7 +371,38 @@ func _save_and_return() -> void:
 
 func _save_game() -> void:
 	if is_instance_valid(player):
-		SAVE_MANAGER.save_game(player.position, collected_shards)
+		SAVE_MANAGER.save_game(player.position, collected_shards, gameplay.to_dict())
+
+
+func _interact() -> void:
+	if not world_active or paused:
+		return
+	var result: Dictionary = gameplay.interact(player.position)
+	if result.has("region_changed"):
+		notice_label.text = localization.text_for("region_arrival") % localization.text_for(str(result.region_changed))
+	else:
+		notice_label.text = localization.text_for(str(result.get("key", "no_interaction")))
+	_refresh_systems_text()
+	_save_game()
+	queue_redraw()
+
+
+func _attack() -> void:
+	if not world_active or paused:
+		return
+	var result: Dictionary = gameplay.attack(player.position)
+	notice_label.text = localization.text_for(str(result.get("key", "attack_miss")))
+	_refresh_systems_text()
+	_save_game()
+	queue_redraw()
+
+
+func _refresh_systems_text() -> void:
+	if not is_instance_valid(systems_label) or gameplay == null:
+		return
+	var region_name := localization.text_for(str(gameplay.current_region.get("name_key", "region_verdant")))
+	systems_label.text = "%s  |  %s %d  |  %s %d" % [region_name, localization.text_for("level"), gameplay.level, localization.text_for("xp"), gameplay.xp]
+	_update_progress()
 
 
 func _update_progress() -> void:
