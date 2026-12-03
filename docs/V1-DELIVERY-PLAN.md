@@ -35,8 +35,8 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
 | E-012 | World map and exploration | In progress; procedural regional layout implemented on PR #6 candidate | Five distinct environment treatments and encounter placement patterns added; CI and device acceptance pending |
 | E-013 | Original world regions and environments | In progress; procedural regional environments implemented on PR #6 candidate | Woodland, ice, volcanic, drowned-ruin and celestial treatments added; final original art/animation remains |
-| E-014 | NPCs and interaction system | In progress | Per-region guide markers and proximity interaction integrated; richer NPC schedules/behaviours remain |
-| E-015 | Dialogue and narrative system | In progress | Localized guide dialogue and regional narrative prompts integrated; branching dialogue/journal remain |
+| E-014 | NPCs and interaction system | In progress; regional guide names rendered on PR #7 candidate | Five guide identities localized; proximity interaction remains shared; schedules/behaviours remain |
+| E-015 | Dialogue and narrative system | In progress; 15 regional dialogue variants on PR #7 candidate | Each region has distinct localized introduction, hunt reminder and completion acknowledgement; branching choices remain |
 | E-016 | Combat mechanics | In progress | Range, cooldown, enemy health, pursuit and armour mitigation integrated; animation and balance polish remain |
 | E-017 | Enemy behaviours and encounters | In progress | Three-enemy regional encounter with bounded pursuit/contact damage integrated; distinct AI/archetypes remain |
 | E-018 | Character progression and abilities | In progress | XP, levels, thresholds and level-up ration rewards integrated; ability unlocks remain |
@@ -89,7 +89,7 @@ The following are intentionally held rather than fabricated:
 | Stage | Status |
 |---|---|
 | GitHub source of truth | Operational |
-| Godot 4.7.2 Android debug export | PR #5 Run #56 passed; post-merge main Run #57 is running |
+| Godot 4.7.2 Android debug export | PR #5 post-merge Run #57 passed; PR #6 Run #59 passed with APK artifact |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
 | Local persistence | Gameplay schema v4 physically accepted; schema v3 migration verified by owner |
@@ -97,9 +97,9 @@ The following are intentionally held rather than fabricated:
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
-| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory UI and quest journal UI merged; procedural regional environments on PR #6 candidate |
-| Automated v1 regression | PR #5 Run #56 and main Run #57 passed; PR #6 regional environment CI pending; final v1 regression pending |
-| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed by owner; PR #6 device acceptance pending |
+| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments on PR #6 candidate; regional narrative on PR #7 candidate |
+| Automated v1 regression | PR #5 main Run #57 passed; PR #6 Run #59 passed; PR #7 automated validation pending; final v1 regression pending |
+| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; PR #6 and PR #7 candidate changes queued for the owner's consolidated device acceptance tonight |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
 
@@ -125,3 +125,8 @@ Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest
 ## Regional world environments integration batch (PR #6 candidate)
 
 Branch `v1/regional-world-environments` adds five procedural regional treatments to the existing world renderer and gives each region a distinct three-enemy placement pattern. The environments are decorative/non-blocking in this milestone, preserve the existing controls and gameplay save schema v4, and use no external assets or services. The PR requires automated Android CI and owner physical acceptance before merge. Final original art, animation and collision-aware terrain remain broader v1 tasks.
+
+
+## Regional guide narrative integration batch (PR #7 candidate)
+
+Branch `v1/regional-narrative-dialogue` is stacked on the PR #6 regional environment branch. It adds localized guide names above NPC markers and 15 region-specific dialogue lines covering first contact, hunt reminders and post-hunt acknowledgement across Verdant Reach, Frostveil, Ashen Dominion, Drowned Expanse and Celestial Divide. It reuses the existing quest stages and gameplay save schema v4; no migration, new dependency, online service or additional runtime permission is introduced. PR #7 automated validation and the consolidated physical acceptance are pending.
