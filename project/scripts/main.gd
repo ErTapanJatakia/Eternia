@@ -414,10 +414,12 @@ func _update_progress() -> void:
 	if not is_instance_valid(progress_label):
 		return
 	progress_label.text = localization.text_for("hud_shards") % [collected_shards.size(), SHARD_POSITIONS.size()]
-	var complete := collected_shards.size() == SHARD_POSITIONS.size()
-	objective_label.text = localization.text_for("objective_complete") if complete else localization.text_for("objective")
-	if complete:
-		notice_label.text = localization.text_for("objective_complete")
+	if gameplay.quest_stage == 0:
+		objective_label.text = localization.text_for("quest_speak")
+	elif gameplay.quest_stage == 1:
+		objective_label.text = localization.text_for("quest_hunt")
+	else:
+		objective_label.text = localization.text_for("quest_gate")
 
 
 func _process(_delta: float) -> void:
