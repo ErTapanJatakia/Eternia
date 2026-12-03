@@ -53,7 +53,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
-| E-032 | RuStore submission and compliance | Bilingual listing metadata draft prepared; account, declarations, age rating, content rights and submission remain owner-controlled | `docs/RUSTORE-METADATA-DRAFT.md` contains English/Russian draft descriptions and a field-by-field owner checklist; no age rating or legal identity invented |
+| E-032 | RuStore submission and compliance | Bilingual listing metadata and current requirements draft prepared; account, declarations, age rating, content rights and submission remain owner-controlled | `docs/RUSTORE-METADATA-DRAFT.md` contains English/Russian descriptions, verified name/description/icon/screenshot/signing/contact requirements and owner checklist; no age rating or legal identity invented |
 | E-033 | Final release build and publication | Owner input | Release signing, store review, owner publication action |
 | E-034 | GitVerse downstream mirror | Owner input | Owner supplies/authorizes destination and access; then configure one-way mirror |
 
@@ -654,3 +654,12 @@ Artifact `15751078981`, size 28,368,595 bytes; archive SHA-256 `e37f10981b99922e
 | 112 | Clear the active-play save-failure notice after a subsequent successful save | Implemented; Run #192 pending |
 
 Runtime commit `96cf20a482fd76fb3e25d6f0c3ac2c5f48e4f752` clears the localized HUD error when a later save succeeds. Regression commit `3d7a303982e247195f67a00d14f49e5e2737e239` restores the blocked save destination, resumes the journey, performs a successful save, and asserts the stale error is cleared before Save & Return. Run #191 was cancelled by the newer commit under workflow concurrency; it is not a code failure. Run #192 (`47158899537`) is in progress.
+
+
+## Integration tracker update — milestone 113 — RuStore listing requirements verified — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 113 | Check current official RuStore listing, asset, signing, contact and moderation requirements | Completed against official RuStore developer documentation; requirements recorded in `docs/RUSTORE-METADATA-DRAFT.md`; final Console recheck still required at submission |
+
+Verified limits include a 30-character app name, 80-character short description, 4,000-character detailed description, up to five optional search tags, 512×512 PNG/JPG icon up to 3 MB, and at least three phone screenshots. Separate tablet screenshots require at least three if supplied. APK signing, matching signature/package for updates, a monotonically increasing version, at least one developer contact method and data-safety/sensitive-permission declarations are also required. Age rating and game content labels remain owner-controlled; moderation timing should be planned with up to seven days of review allowance.
