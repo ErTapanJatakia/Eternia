@@ -256,6 +256,9 @@ func _read_text(path: String) -> String:
 
 
 func _cleanup() -> void:
+	var primary_absolute := ProjectSettings.globalize_path(SAVE_PATH)
+	if DirAccess.dir_exists_absolute(primary_absolute):
+		DirAccess.remove_absolute(primary_absolute)
 	for path in [SAVE_PATH, BACKUP_PATH, TEMP_PATH, BACKUP_TEMP_PATH, PRESERVED_PATH]:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
