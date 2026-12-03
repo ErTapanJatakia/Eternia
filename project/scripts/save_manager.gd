@@ -24,9 +24,24 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 	var absolute_save := ProjectSettings.globalize_path(SAVE_PATH)
 	if FileAccess.file_exists(SAVE_PATH):
 		var backup_path := SAVE_PATH + ".bak"
+		var backup_temp_path := SAVE_PATH + ".bak.tmp"
+		var absolute_backup := ProjectSettings.globalize_path(backup_path)
+		var absolute_backup_temp := ProjectSettings.globalize_path(backup_temp_path)
+		if FileAccess.file_exists(backup_temp_path):
+			DirAccess.remove_absolute(absolute_backup_temp)
+		var backup_copy_error := DirAccess.copy_absolute(absolute_save, absolute_backup_temp)
+		if backup_copy_error != OK:
+			push_warning("Unable to stage a verified backup; existing save was not replaced.")
+			return false
 		if FileAccess.file_exists(backup_path):
-			DirAccess.remove_absolute(ProjectSettings.globalize_path(backup_path))
-		DirAccess.copy_absolute(absolute_save, ProjectSettings.globalize_path(backup_path))
+			var backup_remove_error := DirAccess.remove_absolute(absolute_backup)
+			if backup_remove_error != OK:
+				push_warning("Unable to rotate the previous backup; existing save was not replaced.")
+				return false
+		var backup_rename_error := DirAccess.rename_absolute(absolute_backup_temp, absolute_backup)
+		if backup_rename_error != OK:
+			push_warning("Unable to finalize the backup; existing save was not replaced.")
+			return false
 	var rename_error := DirAccess.rename_absolute(absolute_temp, absolute_save)
 	if rename_error != OK:
 		push_warning("Unable to atomically replace save file; temporary save retained.")
