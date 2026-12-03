@@ -74,3 +74,8 @@ A post-export workflow gate now inspects the generated APK rather than relying o
 - Run #118 exported APK SHA-256: `80c9f14ab9466eb006c3ec070156e77b2daf6f358ef638c635e312e9ae1fac44`.
 - The artifact was downloaded from GitHub Actions and its embedded `SHA256SUMS.txt` was independently checked against the APK bytes; both hashes matched.
 - This is a debug validation APK, not a production-signed release. Repeat the manifest and checksum verification against the final production artifact.
+
+
+### Staged save-write verification
+
+Before backup rotation or primary-save replacement, the save manager now checks the temporary file's post-flush I/O status and reads the staged JSON back through the same envelope validator used for recovery. A failed flush or invalid/truncated staged file is rejected and removed before the existing primary can be replaced. The save regression harness also checks immediate read-back after a successful write and verifies that the temporary file is not left behind. This hardening is committed in PR #8 and awaits fresh CI validation (Run #120).
