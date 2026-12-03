@@ -1,7 +1,7 @@
 # ETERNIA v1 — Delivery Register
 
-**Baseline:** `main` at `dbbca27a8bb23202d9414e9292921ded95d44497` (PR #4 equipment crafting merged)  
-**Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting` (merged)  
+**Baseline:** `main` at `ee032e067fc0d4083cf768abf54e8ffe3969592f` (PR #5 inventory and quest journal merged; physical acceptance 9/9)  
+**Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (all merged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
@@ -23,13 +23,13 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; latest PR build passed | PR #4 Run #50 passed import, startup smoke test, Android APK export and artifact/checksum upload; merge commit has no new run returned yet |
+| E-002 | Godot Android export pipeline | Operational; post-PR #5 merge build running | PR #5 Run #56 passed all 11 substantive steps; main post-merge Run #57 is running on merge commit |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
-| E-006 | Device compatibility and tablet layouts | Physical acceptance passed; further responsive polish in progress | Owner confirms all current physical acceptance checks completed; future feature changes require regression |
-| E-007 | English (India) localization | Current integrated slice accepted; PR #5 strings await device regression | Gate 0 through equipment strings accepted; inventory/journal strings added on PR #5 candidate |
-| E-008 | Russian localization | Current integrated slice accepted; PR #5 strings await device regression | Gate 0 through equipment strings accepted; inventory/journal strings added on PR #5 candidate |
+| E-006 | Device compatibility and tablet layouts | Current PR #5 phone/tablet acceptance passed | Owner confirmed all nine PR #5 checks, including responsive layout; future feature changes require regression |
+| E-007 | English (India) localization | Current integrated slice accepted through PR #5 | English inventory/journal strings physically accepted in PR #5 9/9 |
+| E-008 | Russian localization | Current integrated slice accepted through PR #5 | Russian inventory/journal strings physically accepted in PR #5 9/9 |
 | E-009 | Offline-only verification | Done for accepted integrated slice | Airplane-mode and offline behaviour physically confirmed; recheck final release candidate |
 | E-010 | Save/load and local persistence | Gameplay schema v4 physically accepted | PR #4 12/12 physical acceptance confirmed v3 migration defaults and v4 equipment tier persistence across force-stop/relaunch |
 | E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
@@ -40,16 +40,16 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-016 | Combat mechanics | In progress | Range, cooldown, enemy health, pursuit and armour mitigation integrated; animation and balance polish remain |
 | E-017 | Enemy behaviours and encounters | In progress | Three-enemy regional encounter with bounded pursuit/contact damage integrated; distinct AI/archetypes remain |
 | E-018 | Character progression and abilities | In progress | XP, levels, thresholds and level-up ration rewards integrated; ability unlocks remain |
-| E-019 | Inventory and equipment | In progress; inventory/equipment overlay implemented on PR #5 candidate | Displays Dust, Fragments, Rations, equipment tiers, next upgrade costs and effects; new UI awaits CI and physical acceptance |
-| E-020 | Quests and objectives | In progress; quest journal overlay implemented on PR #5 candidate | Displays current region/objective, enemies remaining, defeats, regional progress and shard recovery; richer chains remain |
+| E-019 | Inventory and equipment | Current inventory/equipment UI accepted; deeper item/economy systems remain | Inventory overlay and equipment information passed PR #5 CI and 9/9 physical acceptance |
+| E-020 | Quests and objectives | Quest Journal UI accepted; richer quest chains remain | Journal overlay passed PR #5 CI and 9/9 physical acceptance; branching and multi-stage narrative remain |
 | E-021 | Items, resources and economy | In progress | Continuum Dust and Shard Fragments now fund tiered weapon/armour upgrades; broader economy/trading remains |
 | E-022 | Audio, music and sound effects | Pending | Original/procedural audio, settings and mute controls |
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
-| E-024 | Menus, settings and accessibility | In progress | Inventory and quest journal navigation/overlays added on PR #5 candidate; responsive/accessibility device regression remains |
+| E-024 | Menus, settings and accessibility | In progress | Inventory and journal navigation/overlays passed phone/tablet responsive acceptance; broader accessibility and settings work remains |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | In progress | Gameplay schema v4 equipment persistence and v3 migration physically accepted; broader crash/recovery and invalid-save hardening remains |
 | E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
-| E-028 | Full regression and device testing | Current integrated slice physically accepted | Owner confirms all physical acceptance checks completed; each future integrated release candidate still needs regression |
+| E-028 | Full regression and device testing | PR #5 physical acceptance passed 9/9 | Owner confirmed checks 1–9 on phone/tablet; full final v1 regression and future-slice regression remain |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Pending + owner input | Create original assets/screenshots; owner confirms final branding and store requirements |
 | E-031 | Privacy policy and store documentation | Owner input | Draft technical disclosures; owner supplies publisher/legal contact and approves legal statements |
@@ -89,7 +89,7 @@ The following are intentionally held rather than fabricated:
 | Stage | Status |
 |---|---|
 | GitHub source of truth | Operational |
-| Godot 4.7.2 Android debug export | PR #4 Run #50 passed all 11 substantive steps; merge commit post-merge run not yet returned |
+| Godot 4.7.2 Android debug export | PR #5 Run #56 passed; post-merge main Run #57 is running |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
 | Local persistence | Gameplay schema v4 physically accepted; schema v3 migration verified by owner |
@@ -97,9 +97,9 @@ The following are intentionally held rather than fabricated:
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
-| Full v1 systems implementation | In progress; RPG, survival/combat and equipment crafting merged; inventory/journal UI on PR #5 candidate |
-| Automated v1 regression | Pending; PR #5 Android CI required |
-| Integrated RPG, survival/combat and equipment physical acceptance | Completed and confirmed by owner (PR #4: 12/12); PR #5 UI acceptance pending |
+| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory UI and quest journal UI merged |
+| Automated v1 regression | PR #5 Run #56 passed; main post-merge Run #57 in progress; final v1 regression pending |
+| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed by owner |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
 
@@ -117,6 +117,6 @@ The merged branch `v1/survival-combat-loop` added local enemy pursuit and contac
 The branch `v1/equipment-crafting` added tiered weapon and armour upgrades funded by Continuum Dust and Shard Fragments. Weapon tiers increase damage; armour tiers reduce incoming damage. Both cap at tier 3 with escalating costs and localized feedback. Gameplay save schema v4 persists equipment tiers while retaining schema v2/v3 loading defaults. A quest-journal data projection is exposed for a future journal UI. Run #50 passed automated validation, and the owner confirmed 12/12 physical acceptance checks. PR #4 was squash-merged into `main` as `dbbca27a8bb23202d9414e9292921ded95d44497`.
 
 
-## Inventory and quest journal integration batch (PR #5 candidate)
+## Merged inventory and quest journal integration batch (PR #5)
 
-Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest Journal overlays. Inventory displays all current resource counts, Field Rations, weapon/armour tiers, next upgrade costs and upgrade effects. The journal displays current region/objective, living enemies, total defeats, regional progress and shard recovery. Existing gameplay save schema v4 is unchanged; the new interface reads the existing local state and quest-journal projection. Automated validation and physical device acceptance are pending; do not treat this candidate as merged or accepted.
+Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest Journal overlays. Inventory displays all current resource counts, Field Rations, weapon/armour tiers, next upgrade costs and upgrade effects. The journal displays current region/objective, living enemies, total defeats, regional progress and shard recovery. Existing gameplay save schema v4 is unchanged; the new interface reads the existing local state and quest-journal projection. Run #56 passed Android import, startup smoke test, APK export and artifact/checksum upload. The owner confirmed all nine physical acceptance checks on phone/tablet. PR #5 was squash-merged into `main` as `ee032e067fc0d4083cf768abf54e8ffe3969592f`. Main post-merge Android workflow Run #57 is in progress.
