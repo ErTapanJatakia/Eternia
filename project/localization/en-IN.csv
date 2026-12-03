@@ -100,3 +100,4 @@ dialogue_thanks_drowned,The old road is clear. Follow it east and keep the memor
 dialogue_intro_celestial,The stars are slipping out of alignment. Defeat the riftlings and steady the divide.
 dialogue_hunt_celestial,The constellation is incomplete. Clear the last riftlings to restore the eastern path.
 dialogue_thanks_celestial,The stars hold their course once more. The five realms are within reach.
+save_failed,Save failed — retry or resume.
