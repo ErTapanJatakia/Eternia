@@ -25,6 +25,15 @@ func _run_tests() -> void:
 	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
 	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save stages backup")
 	_expect(SAVE_MANAGER.save_game(Vector2(500.0, 600.0), ["shard_00", "shard_01", "shard_02"], {"schema_version": 4}), "third save rotates backup")
+
+	var preserved_primary := _read_text(SAVE_PATH)
+	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_99"], {"schema_version": 4}), "save rejects unknown shard identifiers")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "unknown shard input leaves existing primary save untouched")
+	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00", "shard_00"], {"schema_version": 4}), "save rejects duplicate shard identifiers")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "duplicate shard input leaves existing primary save untouched")
+	var oversized_state := {"schema_version": 4, "padding": "x".repeat(270000)}
+	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], oversized_state), "save rejects oversized serialized payload before writing")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "oversized gameplay state leaves existing primary save untouched")
 	_expect(_write_text(SAVE_PATH, "{broken"), "corrupt primary fixture written")
 	var recovered := SAVE_MANAGER.load_game()
 	var recovered_position: Dictionary = recovered.get("player_position", {})
