@@ -641,7 +641,7 @@ func _update_progress() -> void:
 
 
 func _process(_delta: float) -> void:
-	if not world_active or paused:
+	if not world_active or paused or get_tree().paused:
 		return
 	var player_defeated: bool = gameplay.update_world(player.position, _delta)
 	if player_defeated:
