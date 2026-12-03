@@ -12,6 +12,9 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 	if not _is_valid_shard_list(collected_shards):
 		push_warning("Refusing to save invalid collected-shard identifiers.")
 		return false
+	if not _is_valid_gameplay_state(gameplay_state):
+		push_warning("Refusing to save malformed or unsupported gameplay state.")
+		return false
 	var payload := {
 		"schema_version": SAVE_VERSION,
 		"player_position": {"x": player_position.x, "y": player_position.y},
@@ -149,6 +152,38 @@ static func _is_number(value: Variant) -> bool:
 		return false
 	return is_finite(float(value))
 
+
+
+static func _is_valid_gameplay_state(state: Dictionary) -> bool:
+	if state.is_empty():
+		return true
+	var version_value: Variant = state.get("schema_version", null)
+	if not _is_number(version_value):
+		return false
+	var version_number := float(version_value)
+	if version_number != floorf(version_number) or version_number < 2 or version_number > 4:
+		return false
+	return _is_json_safe(state)
+
+
+static func _is_json_safe(value: Variant) -> bool:
+	match typeof(value):
+		TYPE_NIL, TYPE_BOOL, TYPE_STRING, TYPE_INT:
+			return true
+		TYPE_FLOAT:
+			return is_finite(float(value))
+		TYPE_ARRAY:
+			for item in value:
+				if not _is_json_safe(item):
+					return false
+			return true
+		TYPE_DICTIONARY:
+			for key in value:
+				if not (key is String) or not _is_json_safe(value[key]):
+					return false
+			return true
+		_:
+			return false
 
 
 static func _is_valid_shard_list(shards: Array) -> bool:
