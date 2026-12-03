@@ -21,6 +21,24 @@ func _run_tests() -> void:
 	_expect(not SAVE_MANAGER._is_number(NAN), "NaN is not a valid save coordinate")
 	_expect(SAVE_MANAGER._is_number(12), "integer coordinates remain valid")
 	_expect(SAVE_MANAGER._is_number(12.5), "finite floating-point coordinates remain valid")
+	var canonical_progression_state := {
+		"schema_version": 4,
+		"region_index": 0,
+		"level": 12,
+		"xp": 25,
+		"xp_to_next": 650,
+		"player_health": 75,
+		"quest_stage": 1,
+		"defeated_total": 10,
+		"weapon_tier": 2,
+		"armor_tier": 1,
+		"inventory": {"continuum_dust": 55, "field_ration": 3, "shard_fragment": 4},
+		"enemies": [
+			{"health": 2, "alive": true, "x": 500.0, "y": 300.0},
+			{"health": 0, "alive": false, "x": 760.0, "y": 400.0}
+		]
+	}
+	_expect(SAVE_MANAGER._is_valid_gameplay_state(canonical_progression_state), "canonical level-12 progression and consistent live/defeated enemies remain valid")
 	_expect(not SAVE_MANAGER.save_game(Vector2(INF, 200.0), [], {}), "save refuses infinite player coordinates")
 	_expect(not FileAccess.file_exists(SAVE_PATH), "rejected non-finite save does not create a primary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
