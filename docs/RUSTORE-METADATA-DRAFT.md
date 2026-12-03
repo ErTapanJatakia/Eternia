@@ -6,15 +6,15 @@
 
 | Field | Draft value | Owner action |
 |---|---|---|
-| App title | ETERNIA | Confirm final brand spelling |
+| App title | ETERNIA (7 characters) | Confirm final brand spelling; RuStore limit is 30 characters |
 | Package | `com.eternia.game` | Confirm final package/store identity |
 | Current engineering version | 0.0.1 / version code 1 | Set release version after signing/release freeze |
-| Category | Role-playing / Adventure | Confirm against RuStore taxonomy |
+| Category | Role-playing / Adventure | Select from current RuStore game categories and required in-game content labels; owner must confirm |
 | Monetization | No ads / no in-app purchases in current implementation | Recheck final APK |
 | Network | Offline single-player; no account or cloud service | Recheck final APK manifest |
 | Languages | English and Russian | Confirm store listing language coverage |
 | Publisher | [Legal publisher name] | Required |
-| Support contact | [Monitored support email] | Required |
+| Support contact | [Monitored support email] | At least one developer contact field is required: email, VK group or website; owner must supply a monitored option |
 | Privacy policy | [Publicly accessible approved policy URL] | Publish approved policy; do not use the internal draft URL |
 
 ## English listing
@@ -22,6 +22,8 @@
 **Short description**
 
 Explore five fractured realms in an offline action RPG.
+
+<text>Character count: 56 / 80 maximum.</text>
 
 **Full description**
 
@@ -87,6 +89,24 @@ ETERNIA — это автономное одиночное приключени�
 - Поддержка английского и русского языков.
 - Бои, задания, развитие персонажа и улучшение экипировки.
 
+## Verified RuStore listing and upload requirements
+
+The official RuStore publishing guide currently specifies:
+
+- App name: maximum 30 characters.
+- Short description: maximum 80 characters.
+- Detailed description: maximum 4,000 characters; account for the fact that the user may initially see a shortened 2,000-character view.
+- Up to five optional search tags.
+- For games, select the applicable in-game content labels and an age rating; do not infer the rating from the game's genre or difficulty.
+- Mobile app icon: 512×512 PNG or JPG, maximum 3 MB, with a fully filled background and no transparent/unfilled outer edge.
+- Phone screenshots are required; upload at least three. If separate tablet screenshots are provided, upload at least three for that device type. Supported screenshot formats are PNG/JPG; phone images up to 3 MB, tablet images up to 5 MB; recommended aspect ratio 16:9.
+- The APK must be digitally signed. For updates, the signature and package must match the previous version and the version number must increase. The first package name must be unique.
+- At least one developer contact method is required: email, VK group or website.
+- Complete data-safety and sensitive-permission declarations. All uploaded files are checked; prohibited permissions can block moderation.
+- RuStore's developer guidance says moderation usually takes up to seven days; allow for review and any requested changes.
+
+These are current published requirements and must be rechecked in the Console at submission time.
+
 ## Store submission fields still requiring owner confirmation
 
 - Legal publisher/developer identity and support contact.
@@ -100,3 +120,11 @@ ETERNIA — это автономное одиночное приключени�
 - Final production-signed APK and post-signing manifest/package/checksum verification.
 
 No age rating, legal identity, content-rights declaration, signing credential or final production version has been invented in this draft.
+
+
+## Official RuStore references
+
+- Publishing and app-card requirements: https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication
+- Age ratings: https://www.rustore.ru/help/en/developers/publishing-and-verifying-apps/app-publication/new-version-app/age-restrictions
+- Listing review guidance: https://www.rustore.ru/developer/en/blog/app-listing-in-rustore-what-to-check-before-moderation
+- Moderation overview: https://www.rustore.ru/developer/en/blog/moderation-in-rustore-requirements-timelines-and-review-stages
