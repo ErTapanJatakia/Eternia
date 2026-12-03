@@ -48,7 +48,7 @@ func _run_tests() -> void:
 	main.call("_process", 0.2)
 	var autosaved: Dictionary = SAVE_MANAGER.load_game()
 	_expect(not autosaved.is_empty(), "active-play autosave writes a recoverable save at the interval")
-	main.get("player").position = Vector2(777.0, 333.0)
+	player.position = Vector2(777.0, 333.0)
 	main.call("_notification", NOTIFICATION_APPLICATION_PAUSED)
 	var lifecycle_save: Dictionary = SAVE_MANAGER.load_game()
 	var lifecycle_position: Dictionary = lifecycle_save.get("player_position", {})
