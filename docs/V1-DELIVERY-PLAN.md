@@ -495,6 +495,11 @@ Artifact `15750960785`, size 28,362,696 bytes; archive SHA-256 `04745009bf46123d
 
 | # | Milestone | Status |
 |---:|---|---|
-| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Implemented; Run #174 pending |
+| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Implemented; Run #174 exposed a test-harness type-inference error; corrected in commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`; Run #175 pending |
 
 Source commit `3a0c7e88a225c4ab689cf6d39cd42714610b0f48` now adapts title-menu vertical spacing to viewport height and shifts the top utility-control cluster away from a left-side joystick on compact landscape layouts. Regression commit `4a0679fb4292eb24cc119f43a7c219e6085e18e6` exercises a 915×412 viewport, all four title-menu controls, both joystick sides, utility-control intersections and viewport containment. Run #174 (`47153735964`) is in progress; no pass is claimed yet.
+
+
+## Run #174 — compact-layout test harness correction — 3 December 2026
+
+Run #174 (`47153735964`) passed project import/startup, save recovery, gameplay validation and bounds, then stopped at the responsive UI test because GDScript could not infer the type of `original_viewport_size` from the root viewport property. This was a test-harness parse error; the new layout assertions did not execute and no compact-layout pass is claimed. Corrected by explicitly declaring the saved viewport dimensions as `Vector2i` in test commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`. Run #175 (`47154033879`) is the fresh full Android workflow for this correction.
