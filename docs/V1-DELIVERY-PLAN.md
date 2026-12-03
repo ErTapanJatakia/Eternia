@@ -810,3 +810,10 @@ Artifact `15756205407`, size 28,371,985 bytes; archive SHA-256 `3a1acdad5d7b90bd
 | # | Milestone | Status |
 |---:|---|---|
 | 126 | Verify valid-backup recovery when primary gameplay inventory shape, enemy alive type, enemy health or enemy coordinates are semantically invalid | Tests committed in `5ad8e038718515992c4ba1f4f89a2c779673e22c`; full Android workflow Run #206 (`47165204154`) in progress |
+
+
+## Integration tracker update — milestone 127 — cross-field progression invariants — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 127 | Require canonical XP threshold for saved level and XP below the threshold; reject inconsistent progression and recover valid backup | Runtime `7e332f0d192a8464f73ef039ba9fb57e61f3fa01`; negative/recovery tests `16aa574034caf39fa02129da0e689cbcda59bb20`; Run #208 queued |
