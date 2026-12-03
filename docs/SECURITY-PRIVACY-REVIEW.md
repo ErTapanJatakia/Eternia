@@ -319,3 +319,8 @@ Artifact `15751677609`, 28,365,928 bytes; archive SHA-256 `389f094c4cad027c3eba2
 ## Consolidated physical acceptance checklist — 3 December 2026
 
 Prepared `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` for the single 24:00 IST owner session. The 52 checks cover regional world presentation, localized guide/dialogue, progression/combat/economy, save continuity/recovery, mobile lifecycle/accessibility, compact localized UI and offline/release sanity. It distinguishes automated CI evidence from owner-run physical acceptance. PR #8 remains open/unmerged until acceptance and fresh CI pass.
+
+
+## Immediate clamp of restored player coordinates — 3 December 2026
+
+The player controller now exposes a shared world-boundary clamp method, and Continue Journey invokes it immediately after restoring saved coordinates. This prevents a finite but out-of-world coordinate in a local save from positioning the player outside the playable area even for the first resumed frame. Runtime commits `a42f0eb7b5da5937b05e3cedb66f63e286afefc1` and `6e5b0150debb06585b3d81dac0ae60426a5d3578`; regression commit `a7b5b925eb230eb70579d2f8a3367e2a2e444893`. Run #184 (`47157146617`) is pending; no pass is claimed yet.
