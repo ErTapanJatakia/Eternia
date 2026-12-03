@@ -84,3 +84,19 @@ journal_enemies,Enemies remaining
 journal_defeated,Total enemies defeated
 journal_region_progress,Regional progress
 journal_shards,Continuum Shards
+
+dialogue_intro_verdant,The first root has split. Clear the riftlings and the woodland path will open.
+dialogue_hunt_verdant,The grove is still bleeding light. Finish the hunt and return to the eastern gate.
+dialogue_thanks_verdant,The roots are quiet again. Carry the grove's light beyond this gate.
+dialogue_intro_frostveil,The ice remembers every fracture. Drive the riftlings from the frozen crossing.
+dialogue_hunt_frostveil,Their trail runs across the river. Leave none behind before you cross east.
+dialogue_thanks_frostveil,The river can sleep again. Take its clear light into the next realm.
+dialogue_intro_ashen,The old fire is waking beneath these stones. Silence the riftlings before it spreads.
+dialogue_hunt_ashen,The vents are growing hotter. Defeat the remaining riftlings and seal this passage.
+dialogue_thanks_ashen,The embers have dimmed. Let the next realm learn from this ruin.
+dialogue_intro_drowned,The drowned road still remembers its keepers. Clear the ruins of the riftlings.
+dialogue_hunt_drowned,The water is restless while they remain. Finish the hunt and return to the gate.
+dialogue_thanks_drowned,The old road is clear. Follow it east and keep the memory of this place.
+dialogue_intro_celestial,The stars are slipping out of alignment. Defeat the riftlings and steady the divide.
+dialogue_hunt_celestial,The constellation is incomplete. Clear the last riftlings to restore the eastern path.
+dialogue_thanks_celestial,The stars hold their course once more. The five realms are within reach.
