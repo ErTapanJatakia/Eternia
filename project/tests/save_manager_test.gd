@@ -191,6 +191,9 @@ func _run_tests() -> void:
 	_expect(_write_text(SAVE_PATH, "{invalid primary"), "malformed primary fixture written")
 	_expect(_write_text(BACKUP_PATH, "{invalid backup"), "malformed backup fixture written")
 	_expect(SAVE_MANAGER.load_game().is_empty(), "malformed primary and backup fail closed")
+	_expect(not SAVE_MANAGER.save_game(Vector2(700.0, 800.0), [], {"schema_version": 4}), "save refuses primary repair when both primary and backup are invalid")
+	_expect(_read_text(SAVE_PATH) == "{invalid primary", "failed repair preserves the invalid primary for forensic recovery")
+
 	_expect(_write_text(BACKUP_PATH, JSON.stringify({
 		"schema_version": 99,
 		"player_position": {"x": 1.0, "y": 2.0},
