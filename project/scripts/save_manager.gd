@@ -9,6 +9,9 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 	if not _is_number(player_position.x) or not _is_number(player_position.y):
 		push_warning("Refusing to save non-finite player coordinates.")
 		return false
+	if not _is_valid_shard_list(collected_shards):
+		push_warning("Refusing to save invalid collected-shard identifiers.")
+		return false
 	var payload := {
 		"schema_version": SAVE_VERSION,
 		"player_position": {"x": player_position.x, "y": player_position.y},
@@ -16,12 +19,16 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 		"gameplay_state": gameplay_state,
 		"saved_at_unix": Time.get_unix_time_from_system()
 	}
+	var serialized_payload := JSON.stringify(payload)
+	if serialized_payload.to_utf8_buffer().size() > MAX_SAVE_FILE_BYTES:
+		push_warning("Refusing to write a save payload larger than the supported limit.")
+		return false
 	var temporary_path := SAVE_PATH + ".tmp"
 	var file := FileAccess.open(temporary_path, FileAccess.WRITE)
 	if file == null:
 		push_warning("Unable to open temporary save file.")
 		return false
-	file.store_string(JSON.stringify(payload))
+	file.store_string(serialized_payload)
 	file.flush()
 	file = null
 	var absolute_temp := ProjectSettings.globalize_path(temporary_path)
