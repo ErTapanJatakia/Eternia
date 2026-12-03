@@ -3,11 +3,11 @@ extends RefCounted
 
 const SAVE_VERSION := 4
 const REGIONS := [
-	{"id":"verdant","name_key":"region_verdant","description_key":"region_verdant_desc","npc_key":"npc_lyra","npc_position":Vector2(340, 330),"enemy_positions":[Vector2(560, 300),Vector2(780, 470),Vector2(930, 280)]},
-	{"id":"frostveil","name_key":"region_frostveil","description_key":"region_frostveil_desc","npc_key":"npc_kael","npc_position":Vector2(300, 300),"enemy_positions":[Vector2(520, 270),Vector2(760, 440),Vector2(980, 300)]},
-	{"id":"ashen","name_key":"region_ashen","description_key":"region_ashen_desc","npc_key":"npc_sorin","npc_position":Vector2(300, 340),"enemy_positions":[Vector2(530, 300),Vector2(760, 460),Vector2(980, 300)]},
-	{"id":"drowned","name_key":"region_drowned","description_key":"region_drowned_desc","npc_key":"npc_mira","npc_position":Vector2(300, 310),"enemy_positions":[Vector2(520, 280),Vector2(770, 450),Vector2(980, 290)]},
-	{"id":"celestial","name_key":"region_celestial","description_key":"region_celestial_desc","npc_key":"npc_orin","npc_position":Vector2(300, 330),"enemy_positions":[Vector2(540, 300),Vector2(770, 460),Vector2(980, 300)]}
+	{"id":"verdant","name_key":"region_verdant","description_key":"region_verdant_desc","npc_key":"npc_lyra","npc_position":Vector2(340, 330),"enemy_positions":[Vector2(560, 280),Vector2(760, 480),Vector2(980, 300)]},
+	{"id":"frostveil","name_key":"region_frostveil","description_key":"region_frostveil_desc","npc_key":"npc_kael","npc_position":Vector2(300, 300),"enemy_positions":[Vector2(520, 480),Vector2(760, 260),Vector2(1010, 450)]},
+	{"id":"ashen","name_key":"region_ashen","description_key":"region_ashen_desc","npc_key":"npc_sorin","npc_position":Vector2(300, 340),"enemy_positions":[Vector2(560, 260),Vector2(800, 440),Vector2(1020, 280)]},
+	{"id":"drowned","name_key":"region_drowned","description_key":"region_drowned_desc","npc_key":"npc_mira","npc_position":Vector2(300, 310),"enemy_positions":[Vector2(520, 420),Vector2(780, 260),Vector2(1010, 460)]},
+	{"id":"celestial","name_key":"region_celestial","description_key":"region_celestial_desc","npc_key":"npc_orin","npc_position":Vector2(300, 330),"enemy_positions":[Vector2(560, 450),Vector2(780, 270),Vector2(1030, 400)]}
 ]
 
 const PLAYER_MAX_HEALTH := 100
