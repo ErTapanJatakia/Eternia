@@ -8,7 +8,7 @@
 
 ETERNIA is designed as an offline, single-player Android game. The current candidate has no account system, backend, multiplayer service, cloud save, analytics, advertising SDK, or paid API.
 
-The Android export preset explicitly sets `permissions/internet=false`. The runtime scripts are expected to remain free of HTTP, socket, WebSocket, peer-to-peer and third-party tracking/advertising integrations. A headless policy test is now part of the Android workflow to detect regressions in these constraints.
+The Android export preset explicitly sets `permissions/internet=false`. The runtime scripts are expected to remain free of HTTP, socket, WebSocket, peer-to-peer and third-party tracking/advertising integrations. A headless policy test checks project configuration and runtime source markers. The Android workflow also inspects the exported APK manifest with Android `aapt`, fails if `android.permission.INTERNET` is present, and verifies the packaged application ID and application label.
 
 ## 2. Local data inventory
 
@@ -63,3 +63,8 @@ The current architecture has a small offline attack surface and intentionally av
 ## Mobile input lifecycle
 
 When Android pauses the application or the desktop window loses focus, the joystick resets its held touch/mouse pointer and visual offset. The main scene also clears the player's virtual movement direction on application pause and resume. This prevents a held pointer from leaving movement latched after an interruption. The automated UI regression and lifecycle follow-up passed in Run #117; the scheduled physical acceptance remains outstanding.
+
+
+## Exported APK manifest verification
+
+A post-export workflow gate now inspects the generated APK rather than relying only on the source export preset. It uses the Android SDK `aapt` utility to dump the packaged permission list and fails if `android.permission.INTERNET` is declared. It also verifies the packaged application ID (`com.eternia.game`) and application label (`ETERNIA`). This gate is an additional automated control; the fresh Run #118 is still required to validate it before it can be reported as passing. The final production artifact must be checked again after production signing/export.
