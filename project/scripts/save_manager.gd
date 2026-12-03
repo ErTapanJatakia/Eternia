@@ -2,6 +2,7 @@ extends RefCounted
 
 const SAVE_PATH := "user://eternia_save.json"
 const SAVE_VERSION := 2
+const MAX_SAVE_FILE_BYTES := 262144
 
 
 static func save_game(player_position: Vector2, collected_shards: Array[String], gameplay_state: Dictionary = {}) -> bool:
@@ -81,7 +82,7 @@ static func _read_valid_payload(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return {}
-	if file.get_length() > 262144:
+	if file.get_length() > MAX_SAVE_FILE_BYTES:
 		return {}
 	var parser := JSON.new()
 	if parser.parse(file.get_as_text()) != OK or typeof(parser.data) != TYPE_DICTIONARY:
