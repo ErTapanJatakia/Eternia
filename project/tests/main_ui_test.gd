@@ -55,6 +55,10 @@ func _run_tests() -> void:
 	_expect(not paused, "closing quest journal resumes gameplay")
 
 	main.call("_show_inventory")
+	var gameplay_systems = main.get("gameplay")
+	var paused_enemy_position: Vector2 = gameplay_systems.enemies[0].position
+	main.call("_process", 1.0)
+	_expect(gameplay_systems.enemies[0].position == paused_enemy_position, "gameplay simulation remains paused while modal input is enabled")
 	var overlay_cancel := InputEventKey.new()
 	overlay_cancel.keycode = KEY_ESCAPE
 	overlay_cancel.pressed = true
