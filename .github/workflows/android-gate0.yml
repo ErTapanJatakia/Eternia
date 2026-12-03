@@ -188,7 +188,7 @@ jobs:
             echo "::error::Exported APK does not expose a packaged launcher icon resource."
             exit 1
           fi
-          echo "Exported APK manifest audit passed: package identity, exported Godot launcher alias, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
+          echo "Exported APK manifest audit passed: package identity, min SDK 24, target SDK 36, exported Godot launcher alias, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
 
       - name: Upload APK and checksum
         uses: actions/upload-artifact@v4
