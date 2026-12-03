@@ -172,11 +172,23 @@ jobs:
             echo "::error::Exported APK manifest has no LAUNCHER category."
             exit 1
           fi
+          if ! awk '
+            /^      E: activity-alias / { in_alias=1; alias_seen=1; next }
+            in_alias && /^      E: / { in_alias=0 }
+            in_alias && /android:exported/ && /0xffffffff/ { exported=1 }
+            in_alias && /android:targetActivity/ && /com.godot.game.GodotApp/ { target=1 }
+            in_alias && /android.intent.action.MAIN/ { main=1 }
+            in_alias && /android.intent.category.LAUNCHER/ { launcher=1 }
+            END { exit !(alias_seen && exported && target && main && launcher) }
+          ' "$manifest"; then
+            echo "::error::Exported APK launcher alias must be exported and target GodotApp with MAIN/LAUNCHER intents."
+            exit 1
+          fi
           if ! grep -Eq "^application-icon(-[0-9]+)?:'res/" "$badging"; then
             echo "::error::Exported APK does not expose a packaged launcher icon resource."
             exit 1
           fi
-          echo "Exported APK manifest audit passed: package identity, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
+          echo "Exported APK manifest audit passed: package identity, exported Godot launcher alias, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
 
       - name: Upload APK and checksum
         uses: actions/upload-artifact@v4
