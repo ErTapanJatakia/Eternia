@@ -458,5 +458,15 @@ func _draw() -> void:
 				point + Vector2(0, 13),
 				point + Vector2(-9, 0)
 			]), Color(0.92, 0.78, 0.46))
+	var npc_position: Vector2 = gameplay.current_region.npc_position
+	draw_circle(npc_position, 24.0, Color(0.55, 0.72, 0.65))
+	draw_circle(npc_position + Vector2(0, -8), 11.0, Color(0.91, 0.78, 0.58))
+	draw_circle(Vector2(bounds.x - 55, bounds.y * 0.52), 30.0, Color(0.24, 0.55, 0.56, 0.38))
+	draw_arc(Vector2(bounds.x - 55, bounds.y * 0.52), 31.0, 0.0, TAU, 40, Color(0.55, 0.85, 0.78), 3.0)
+	for enemy in gameplay.enemies:
+		if enemy.alive:
+			var enemy_position: Vector2 = enemy.position
+			draw_circle(enemy_position, 20.0, Color(0.42, 0.14, 0.18))
+			draw_arc(enemy_position, 22.0, 0.0, TAU, 32, Color(0.91, 0.43, 0.32), 2.0)
 	draw_circle(Vector2(bounds.x * 0.72, bounds.y * 0.53), 110.0, Color(0.16, 0.24, 0.25, 0.22))
 	draw_arc(Vector2(bounds.x * 0.72, bounds.y * 0.53), 112.0, 0.0, TAU, 96, Color(0.49, 0.58, 0.43, 0.5), 2.0)
