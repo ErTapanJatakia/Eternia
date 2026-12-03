@@ -222,3 +222,10 @@ The Android post-export manifest audit was strengthened to require an `applicati
 Run #158 identified that `aapt dump badging` does not emit a `launchable-activity:` line for this Godot export, despite the packaged manifest containing a launcher `activity-alias`. The initial assertion was therefore replaced with direct `aapt dump xmltree` inspection. Run #159 (`47138584203`) passed all 17 substantive workflow stages and confirmed the alias has `android:exported=true`, targets `com.godot.game.GodotApp`, and carries both `android.intent.action.MAIN` and `android.intent.category.LAUNCHER`. The same APK audit verified package identity, app label, launcher icon resource and no INTERNET permission. APK SHA-256: `9505e7bf3e31763db126bd8466e9ef92ce8cd0687cc5f70761270f4a57546648`; artifact ID `15744510072`; archive digest `1d8a47a56dca7b67ef73af02bbf0c2f730adafda286a0609c4c9dee8fb7bdb5e`.
 
 Run #160 (`47139101286`) adds a stricter structural assertion for the exported alias flag, target activity and both launch intents. Its result is pending; no validation claim is made until completion. PR #8 remains unmerged pending CI and physical acceptance.
+
+
+## Run #160 — exported launcher alias verification passed — 3 December 2026
+
+Run #160 (`47139101286`) passed all 17 substantive Android workflow stages on commit `a43004be58b54a37adf8e2484b8cc6b5b2bbb9d5`. The APK audit confirms the Godot launcher `activity-alias` has `android:exported=true`, targets `com.godot.game.GodotApp`, and includes both MAIN and LAUNCHER intents. Package identity, application label, packaged icon resource and no-INTERNET-permission policy also passed. Save, gameplay, UI, localization and offline/privacy regression suites passed; debug APK export and artifact upload completed.
+
+APK SHA-256: `6c573a7612eccc6e8bb12efd4eb631ae705dd41c11b96e01dcaed4e2241780ab`; artifact ID `15742960692`; archive SHA-256 `866e143044b30ae5ada93abea3f81f29fb49af22f896576f102020d6dd1b144a`; expires 10 December 2026. This validates the debug APK packaging only; production signing and final release review remain outstanding.
