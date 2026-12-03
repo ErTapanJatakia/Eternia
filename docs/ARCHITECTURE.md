@@ -91,5 +91,6 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - Primary and backup save files now pass through the same structural validation before gameplay state is applied.
 - The envelope schema version, player-position numeric coordinates, collected-shard array element types and gameplay-state dictionary are validated.
 - Invalid primary payloads fall back to a structurally valid backup; invalid backups are rejected safely.
+- Backup rotation stages a fresh backup before replacing the previous backup and refuses to replace the primary save if backup staging or rotation fails.
 - Legacy envelope schema v1 still initializes gameplay state to an empty dictionary. The outer save envelope remains schema v2 and gameplay state remains schema v4.
 - Validation is local and does not rewrite, migrate or delete existing save data.
