@@ -49,6 +49,13 @@ Build your journey through:
 
 ETERNIA currently supports English and Russian. It is designed to play offline and does not require a player account.
 
+**Proposed optional search tags (owner to confirm; RuStore allows up to five)**
+- Offline
+- Role-playing
+- Fantasy
+- Adventure
+- Single-player
+
 **Feature bullets**
 - Five procedural regional environments.
 - Offline single-player gameplay.
