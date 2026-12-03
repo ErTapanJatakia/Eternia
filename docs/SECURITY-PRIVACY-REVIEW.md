@@ -302,3 +302,8 @@ Artifact `15749858757`, 28,364,870 bytes; archive SHA-256 `2ba5169c3b058507cad1f
 ## Localized control sizing on compact landscape screens — 3 December 2026
 
 Run #178 (`47155322805`) passed the exact 915×412 SubViewport layout regression. A further review extends label-fit coverage to both English and Russian and both joystick placements. Runtime commit `a1627883bea07bcf7dc9eef09c2c3d6db6304803` measures localized minimum widths for title, utility and action controls; test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d` verifies label fit, viewport containment and non-overlap. Run #180 (`47156039222`) is pending; localized sizing remains unvalidated until it passes.
+
+
+## Privacy policy documentation readiness — 3 December 2026
+
+A bilingual engineering draft is available at `docs/PRIVACY-POLICY-DRAFT.md`. It documents current local gameplay/preferences data, offline operation, no app accounts, cloud sync, advertising or analytics, user deletion controls and save-integrity safeguards. It references the Run #178 debug artifact's manifest result and requires a repeat audit on the production APK. Legal publisher identity, privacy contact, jurisdiction-specific review, audience/age rating and effective date remain owner-controlled; the draft is explicitly not publication-ready.
