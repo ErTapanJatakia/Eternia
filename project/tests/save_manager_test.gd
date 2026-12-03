@@ -76,6 +76,36 @@ func _run_tests() -> void:
 	var shard_recovery := SAVE_MANAGER.load_game()
 	_expect(float(shard_recovery.get("player_position", {}).get("x", -1.0)) == 88.0, "non-string shard identifiers are rejected and valid backup is used")
 
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(89.0, ["shard_backup"]))), "valid backup for unknown-shard test written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": ["shard_99"],
+		"gameplay_state": {}
+	})), "unknown-shard primary fixture written")
+	var unknown_shard_recovery := SAVE_MANAGER.load_game()
+	_expect(float(unknown_shard_recovery.get("player_position", {}).get("x", -1.0)) == 89.0, "unknown shard identifiers are rejected and valid backup is used")
+
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(90.0, ["shard_backup"]))), "valid backup for duplicate-shard test written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": ["shard_00", "shard_00"],
+		"gameplay_state": {}
+	})), "duplicate-shard primary fixture written")
+	var duplicate_shard_recovery := SAVE_MANAGER.load_game()
+	_expect(float(duplicate_shard_recovery.get("player_position", {}).get("x", -1.0)) == 90.0, "duplicate shard identifiers are rejected and valid backup is used")
+
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(91.0, ["shard_backup"]))), "valid backup for oversized-shard test written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": ["shard_00", "shard_01", "shard_02", "shard_03", "shard_04", "shard_00"],
+		"gameplay_state": {}
+	})), "oversized-shard primary fixture written")
+	var oversized_shard_recovery := SAVE_MANAGER.load_game()
+	_expect(float(oversized_shard_recovery.get("player_position", {}).get("x", -1.0)) == 91.0, "shard list exceeding the five-item game limit is rejected")
+
 	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(99.0, ["shard_backup"]))), "valid backup for malformed-gameplay test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
