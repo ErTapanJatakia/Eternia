@@ -40,6 +40,7 @@ func _initialize() -> void:
 func _run_tests() -> void:
 	var export_preset := _read_file("res://export_presets.cfg")
 	var project_config := _read_file("res://project.godot")
+	var project_icon := _read_file("res://assets/eternia_icon.svg")
 	_expect(not export_preset.is_empty(), "Android export preset is readable")
 	_expect(export_preset.contains("permissions/internet=false"), "Android Internet permission remains disabled")
 	_expect(not export_preset.contains("permissions/internet=true"), "Android Internet permission is not enabled elsewhere")
@@ -47,6 +48,8 @@ func _run_tests() -> void:
 	_expect(export_preset.contains("architectures/arm64-v8a=true"), "arm64-v8a Android architecture remains enabled")
 	_expect(export_preset.contains("screen/orientation=1"), "Android orientation remains landscape")
 	_expect(not project_config.contains("[autoload]"), "No global autoload service is configured")
+	_expect(project_config.contains('config/icon="res://assets/eternia_icon.svg"'), "Project registers the bundled ETERNIA icon")
+	_expect(not project_icon.is_empty() and project_icon.contains("<svg") and project_icon.contains("</svg>"), "Bundled ETERNIA SVG icon is present and structurally delimited")
 
 	for script_path in RUNTIME_SCRIPTS:
 		var source := _read_file(script_path)
