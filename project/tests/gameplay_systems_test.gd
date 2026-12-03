@@ -196,12 +196,12 @@ func _run_tests() -> void:
 	var blocked_weapon_upgrade: Dictionary = weapon_systems.upgrade_weapon()
 	_expect(str(blocked_weapon_upgrade.get("key", "")) == "upgrade_materials", "weapon upgrade is blocked when materials are insufficient")
 
-	var armor_systems = GAMEPLAY.new()
-	armor_systems.inventory.continuum_dust = 10
-	armor_systems.inventory.shard_fragment = 2
-	var armor_upgrade: Dictionary = armor_systems.upgrade_armor()
+	var crafting_armor_systems = GAMEPLAY.new()
+	crafting_armor_systems.inventory.continuum_dust = 10
+	crafting_armor_systems.inventory.shard_fragment = 2
+	var armor_upgrade: Dictionary = crafting_armor_systems.upgrade_armor()
 	_expect(str(armor_upgrade.get("key", "")) == "armor_upgraded", "armour upgrade succeeds when materials meet the cost")
-	_expect(armor_systems.armor_tier == 1, "successful armour upgrade advances its tier")
+	_expect(crafting_armor_systems.armor_tier == 1, "successful armour upgrade advances its tier")
 
 	var ration_systems = GAMEPLAY.new()
 	ration_systems.player_health = 60
