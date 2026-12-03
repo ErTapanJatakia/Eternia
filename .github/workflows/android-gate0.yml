@@ -117,6 +117,12 @@ jobs:
           set -euo pipefail
           godot --headless --path . --script res://tests/gameplay_systems_test.gd
 
+      - name: Test offline and privacy runtime policy
+        working-directory: project
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/offline_policy_test.gd
+
       - name: Export Android debug APK
         working-directory: project
         run: |
