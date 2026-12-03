@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate:** PR #8 is open and unmerged on `v1/regional-world-environments`; branch head `7e29b2e8bc37cfeb9188f1fb6145f11f10f8a06d`, compare against `main`: 323 commits ahead / 0 behind. Latest full Android validation: Run #193 (`47159457173`), all 17 substantive stages plus post-job cleanup passed, including min SDK 24 / target SDK 36 manifest assertions. GitHub mergeability metadata is currently inconsistent across reads; merge remains intentionally held for the single 24:00 IST physical acceptance.
+**Current candidate:** PR #8 is open and unmerged on `v1/regional-world-environments`; branch head `21f2c3cbd151623232dcb4fc4e5b20525a0bf28d`, compare against `main`: 337 commits ahead / 0 behind. GitHub reports the PR mergeable, but merge remains intentionally held for the single 24:00 IST physical acceptance. Latest full Android validation: Run #196 (`47160600784`), all 17 substantive stages plus post-job cleanup passed, including min SDK 24, target SDK 36, Android game category and landscape manifest assertions.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
