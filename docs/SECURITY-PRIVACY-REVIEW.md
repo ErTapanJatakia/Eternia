@@ -67,7 +67,7 @@ When Android pauses the application or the desktop window loses focus, the joyst
 
 ## Exported APK manifest verification
 
-A post-export workflow gate now inspects the generated APK rather than relying only on the source export preset. It uses the Android SDK `aapt` utility to dump the packaged permission list and fails if `android.permission.INTERNET` is declared. It also verifies the packaged application ID (`com.eternia.game`) and application label (`ETERNIA`). This gate is an additional automated control; the fresh Run #118 is still required to validate it before it can be reported as passing. The final production artifact must be checked again after production signing/export.
+A post-export workflow gate now inspects the generated APK rather than relying only on the source export preset. It uses the Android SDK `aapt` utility to dump the packaged permission list and fails if `android.permission.INTERNET` is declared. It also verifies the packaged application ID (`com.eternia.game`) and application label (`ETERNIA`). This gate passed in Run #118 (47111905775): the packaged application ID (`com.eternia.game`) and label (`ETERNIA`) were verified, and the APK did not declare `android.permission.INTERNET`. The final production artifact must be checked again after production signing/export.
 
 
 ### Run #118 artifact evidence
@@ -96,3 +96,10 @@ The main UI headless regression now drives the active player beyond the left and
 Run #120 (`47112742255`) completed successfully on commit `cd78c1e646874935f58499a8a583ae29e0da04fc`. All 17 substantive workflow stages passed, including the save-manager regression that verifies successful writes are immediately readable and do not leave a temporary file, gameplay-state validation, responsive controls/mobile lifecycle tests, localization parity, offline/privacy checks, Android debug APK export, APK manifest audit and artifact upload. Artifact ID `15722412434`, size 28,109,438 bytes; archive digest `sha256:e82732e76f8f5e3669304a2c96c0022f80b06672427b82780bb48135aa599514`; expires 10 December 2026.
 
 Subsequent PR #8 changes extend staged-save verification to compare the entire parsed payload with the intended in-memory payload, and add active-player world-boundary regression assertions. Those newer changes are not covered by Run #120; fresh CI validation is pending in Runs #122 and #123.
+
+
+## 8. Latest save-integrity validation follow-up — 3 December 2026
+
+The staged-save write path now compares the fully parsed staged payload with a separately parsed representation of the intended serialized payload before rotating the backup or replacing the primary save. This avoids comparing JSON text representations while retaining a full payload integrity check. A regression assertion was added for the complete read-back fields: envelope schema, player coordinates, shard identifiers, gameplay state and a finite save timestamp.
+
+Run #126 (47115109160) reached the save-manager suite after successful SDK setup, project import and startup smoke test. It failed because the test compared the entire parsed Dictionary against a literal Dictionary, which was overly strict for JSON numeric representation. The save operation itself succeeded; the failure was in the assertion. The test was corrected in commit 40fc5fb778abf48f6a1efc2672f7cc2aefb14a98 to assert each persisted field and numeric value explicitly. A fresh full workflow is running for that correction; no pass is claimed until it completes. PR #8 remains unmerged pending the complete CI gate and the scheduled 24:00 IST phone/tablet acceptance.
