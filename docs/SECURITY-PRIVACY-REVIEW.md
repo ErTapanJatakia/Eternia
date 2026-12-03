@@ -123,3 +123,8 @@ Run #134 (`47117354783`) passed on `4f32ed9b6e7faa8c6d38a07c12fc60c243bb3b0a`. T
 ## 12. Android Back-key accessibility regression — 3 December 2026
 
 The UI test suite now covers the Android Back key separately from Escape, including inventory dismissal, pause-menu entry, resume, and focus restoration. This targets the mobile hardware/system navigation path explicitly. Test commit `cc7157224c3c74fcb967484e1b7f81741af589ea`; Run #135 (`47118608936`) queued at the time of this update and pending completion.
+
+
+## 13. Android Back-key regression validation — 3 December 2026
+
+Run #135 (`47118608936`) passed all 17 substantive workflow stages on test commit `cc7157224c3c74fcb967484e1b7f81741af589ea`. This validates Android Back dismissal of the inventory overlay, pause-menu entry/resume, and focus restoration, alongside save recovery, gameplay bounds, responsive/modal UI, localization, offline/privacy, Android export and APK manifest audit. Artifact `15728030576` (28,113,131 bytes), archive digest `sha256:63b8265383b1dd655c712f7b0e3b5ceff95cd071cbd9144154639ec3d85a634c`, expires 10 December 2026. A subsequent test-only commit `8ec5ae2f1312137d88da62b0b54bafb4d8deb63d` adds Android Back handling for the quest journal and verifies key-release and key-echo events do not dismiss it; fresh CI validation is pending.
