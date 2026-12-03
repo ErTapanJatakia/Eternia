@@ -199,3 +199,12 @@ The PR remains open and unmerged. The owner's one comprehensive phone/tablet acc
 ## Main UI harness correction — 3 December 2026
 
 Run #103 (`47083078539`) exposed a test-harness API mistake, not a runtime gameplay defect: the test script extends SceneTree, which does not provide Node.get_tree(). The four pause assertions were corrected to use SceneTree's built-in `paused` property in commit `ed2b7918b37c75073e761521fb8fc76cad09876f`. All earlier Run #103 stages passed through the gameplay-state harness; the responsive-controls/modal test stopped the workflow before localization, offline-policy and APK export stages. Run #104 (`47083310680`) is now validating the corrected harness and full workflow. The PR remains open and unmerged pending that result and the scheduled 24:00 IST physical acceptance.
+
+
+## Run #104 success and expanded persistence regression — 3 December 2026
+
+Run #104 (`47083310680`) completed successfully on code commit `ed2b7918b37c75073e761521fb8fc76cad09876f`. All 17 substantive workflow steps passed, including project import/startup, save recovery and write-preservation tests, gameplay-state validation, responsive controls/modal overlay tests, English/Russian localization, offline/privacy policy, Android debug APK export and artifact upload. Artifact ID `15706119248`, size 28,102,878 bytes, SHA-256 `fe24bedb1bcf06b9784068801fcc267aed050c38fd4f2ba76145c4052c778cf2`, expires 10 December 2026.
+
+The main UI regression harness has now been extended to exercise the 10-second active-play autosave threshold and Android application-pause save notification, in addition to joystick/control separation, viewport bounds, inventory/journal modal pause/resume and joystick input suppression. These additional tests are committed in `6f2eec92276041835738c187dd6b77fc3899b32c`; a fresh workflow run is required before claiming these new assertions pass.
+
+PR #8 remains open and unmerged. The current code and UI harness remain subject to the single comprehensive phone/tablet acceptance scheduled for 24:00 IST.
