@@ -643,7 +643,18 @@ func _process(_delta: float) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED:
+		joystick_direction = Vector2.ZERO
+		if is_instance_valid(player):
+			player.virtual_direction = Vector2.ZERO
+		if is_instance_valid(joystick):
+			joystick.reset_stick()
 		_save_game()
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		joystick_direction = Vector2.ZERO
+		if is_instance_valid(player):
+			player.virtual_direction = Vector2.ZERO
+		if is_instance_valid(joystick):
+			joystick.reset_stick()
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_save_game()
 		get_tree().quit()
