@@ -146,7 +146,7 @@ func _build_interface() -> void:
 	joystick.set_script(JOYSTICK_SCRIPT)
 	joystick.custom_minimum_size = Vector2(176, 176)
 	joystick.size = joystick.custom_minimum_size
-	joystick.direction_changed.connect(_set_joystick_direction)
+	joystick.connect("direction_changed", Callable(self, "_set_joystick_direction"))
 	game_hud.add_child(joystick)
 
 	pause_panel = Control.new()
@@ -185,7 +185,7 @@ func _make_button(parent: Node) -> Button:
 func _set_joystick_direction(direction: Vector2) -> void:
 	joystick_direction = direction
 	if is_instance_valid(player):
-		player.virtual_direction = direction
+		player.set("virtual_direction", direction)
 
 
 func _load_settings() -> void:
@@ -193,6 +193,8 @@ func _load_settings() -> void:
 	if settings.load(SETTINGS_PATH) == OK:
 		localization.current_locale = str(settings.get_value("localization", "locale", "en-IN"))
 		joystick_side = str(settings.get_value("controls", "joystick_side", "left"))
+	else:
+		localization.current_locale = ""
 	if joystick_side != "right":
 		joystick_side = "left"
 
@@ -255,7 +257,7 @@ func _show_title() -> void:
 	paused = false
 	joystick_direction = Vector2.ZERO
 	if is_instance_valid(joystick):
-		joystick.reset_stick()
+		joystick.call("reset_stick")
 	title_panel.visible = true
 	game_hud.visible = false
 	pause_panel.visible = false
@@ -269,7 +271,7 @@ func _show_game() -> void:
 	world_active = true
 	paused = false
 	joystick_direction = Vector2.ZERO
-	player.virtual_direction = Vector2.ZERO
+	player.set("virtual_direction", Vector2.ZERO)
 	title_panel.visible = false
 	game_hud.visible = true
 	pause_panel.visible = false
