@@ -350,9 +350,11 @@ func _layout_interface() -> void:
 	joystick_side_button.position = Vector2(54, 418)
 	hud_language_button.position = Vector2(34, 34)
 	progress_label.position = Vector2(size.x - 300, 34)
-	objective_label.position = Vector2(size.x - 360, 72)
+	objective_label.position = Vector2(size.x - 360, 82)
 	notice_label.position = Vector2(size.x * 0.5 - 220, 128)
-	pause_button.position = Vector2(size.x - 230, 34)
+	# Keep Pause beside the language control; the right edge is reserved for
+	# progress and objective information on both phone and tablet layouts.
+	pause_button.position = Vector2(220, 34)
 	interact_button.position = Vector2(size.x - 390, size.y - 82)
 	attack_button.position = Vector2(size.x - 210, size.y - 82)
 	ration_button.position = Vector2(size.x - 390, size.y - 142)
