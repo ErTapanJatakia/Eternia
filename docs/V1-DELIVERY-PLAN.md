@@ -23,7 +23,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Run #175 passed all 17 stages; Run #176 exposed compact viewport fixture issue; Run #177 pending | Run #175 Android debug export and manifest audit passed; Run #177 reruns the corrected root-window resize fixture |
+| E-002 | Godot Android export pipeline | Operational; Run #175 passed all 17 stages; Run #176 exposed compact viewport fixture issue; Run #177 showed root Window.size also does not resize the headless root viewport; corrected test now uses an isolated SubViewport in commit `51abafdd9addc3c16ae2347f9759d04e6244136a`; fresh run pending | Run #175 Android debug export and manifest audit passed; Run #177 reruns the corrected root-window resize fixture |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -45,7 +45,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-021 | Items, resources and economy | Core resource and upgrade economy integrated; broader economy pending | Continuum Dust, Shard Fragments, Field Rations, XP rewards and tiered upgrades implemented; trading/crafting breadth remains |
 | E-022 | Audio, music and sound effects | Pending | Original/procedural audio, settings and mute controls |
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
-| E-024 | Menus, settings and accessibility | Core menus/settings, modal navigation, focus restoration and responsive controls integrated; physical PR #8 acceptance pending | Escape/Android Back, focus return, pause isolation and settings persistence passed; Run #175 compact-layout checks used the default viewport, Run #176 exposed this fixture defect, and Run #177 validates the corrected root-window resize |
+| E-024 | Menus, settings and accessibility | Core menus/settings, modal navigation, focus restoration and responsive controls integrated; physical PR #8 acceptance pending | Escape/Android Back, focus return, pause isolation and settings persistence passed; Run #175 compact-layout checks used the default viewport, Run #176 exposed this fixture defect, and Run #177 showed root-window resize is ineffective in headless CI; isolated SubViewport fixture now validates compact dimensions in a fresh run |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation and recovery integrated; automated passes through Run #172 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; no existing save rewrite/migration |
 | E-027 | Security and privacy review | Baseline review documented; Run #175 offline/manifest gates passed; final release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
@@ -527,3 +527,8 @@ The compact landscape test now asserts the root viewport actually reports exactl
 ## Run #176 — compact viewport fixture correction — 3 December 2026
 
 Run #176 (`47154491771`) passed import/startup, save recovery, gameplay validation and bounds, then failed the new exact 915×412 assertion. The headless test environment did not apply the requested size change through the root `Viewport.size` property. This exposed a false-positive risk in Run #175: its earlier layout assertions passed, but the viewport remained at its default dimensions, so Run #175 does not validate the compact-phone geometry. The test now resizes the root `Window.size` directly and checks the resulting visible viewport. Test commit `5cd33c8b1f8651d2014e010c588147f6ab7953e4`; Run #177 (`47154938210`) is the fresh full Android workflow. No 915×412 pass is claimed until Run #177 succeeds.
+
+
+## Run #177 — root-window resize unsupported in headless test environment — 3 December 2026
+
+Run #177 (`47154938210`) passed project import/startup, save recovery, gameplay validation and bounds, then failed the exact 915×412 assertion because changing the root `Window.size` also did not resize the headless viewport. The test now creates an isolated `SubViewport` with an explicitly assigned 915×412 size and runs a separate main-scene instance against it. This avoids relying on root-window resizing and isolates the geometry checks. Test commit `51abafdd9addc3c16ae2347f9759d04e6244136a`; fresh Android workflow pending. Compact-phone validation remains open.
