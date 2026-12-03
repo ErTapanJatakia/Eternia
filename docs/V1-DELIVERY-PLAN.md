@@ -47,9 +47,9 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Inventory and journal navigation/overlays passed phone/tablet responsive acceptance; broader accessibility and settings work remains |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress; finite-coordinate save validation added | Primary/backup payload validation, gameplay-state bounds and rejection of NaN/Infinity save coordinates implemented; Runs #70, #71 and #74 passed; Run #85 passed finite-coordinate rejection and strict integral schema versions |
+| E-026 | Crash handling and save integrity | In progress; finite-coordinate save validation added | Primary/backup payload validation, gameplay-state bounds and rejection of NaN/Infinity save coordinates implemented; Runs #70, #71 and #74 passed; Run #85 passed finite-coordinate rejection and strict integral envelope schema versions; Run #86 adds strict gameplay-state schema validation |
 | E-027 | Security and privacy review | Offline/privacy CI guard passed; final review remains open | Run #76 passed Android Internet permission, export identity/orientation/architecture, autoload and runtime API/SDK marker checks; final merged manifest, dependency and store disclosure review remain |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated suites | PR #8 save/gameplay/offline suites passed through Run #76; latest save/localization tests passed in Run #85; comprehensive phone/tablet regression scheduled for 24:00 IST |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated suites | PR #8 save/gameplay/offline suites passed through Run #76; save/localization tests passed in Run #85; fractional gameplay schema test in Run #86; comprehensive phone/tablet regression scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Pending + owner input | Create original assets/screenshots; owner confirms final branding and store requirements |
 | E-031 | Privacy policy and store documentation | Owner input | Draft technical disclosures; owner supplies publisher/legal contact and approves legal statements |
@@ -98,9 +98,9 @@ The following are intentionally held rather than fabricated:
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
 | PR #6 regional-environments PR | Closed as superseded by consolidated PR #8; its Run #59 source build passed |
-| Consolidated PR #8 | Open against main; Runs #70, #71, #74 and #76 passed; finite-coordinate save guard and localization parity test added; Run #85 substantive checks and APK upload passed; final cleanup pending; physical acceptance scheduled for 24:00 IST |
+| Consolidated PR #8 | Open against main; Runs #70, #71, #74 and #76 passed; finite-coordinate save guard and localization parity test added; Run #85 passed; Run #86 validates fractional gameplay schema rejection; physical acceptance scheduled for 24:00 IST |
 | Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #8 consolidated candidate |
-| Automated v1 regression | PR #8 Runs #70, #71, #74 and #76 passed; Run #85 passed all substantive validation steps and uploaded APK; final job cleanup is still in progress. Non-finite save rejection, strict schema versions, quoted CSV values and English/Russian localization parity all passed |
+| Automated v1 regression | PR #8 Runs #70, #71, #74 and #76 passed; Run #85 completed successfully: all substantive validation steps, APK export and artifact upload passed. Non-finite save rejection, strict envelope schema versions, quoted CSV values and English/Russian localization parity all passed; Run #86 validates fractional gameplay-state schema rejection |
 | Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; consolidated PR #8 regional environments, guide narrative and save hardening queued for the owner's single device acceptance tonight |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
@@ -141,7 +141,7 @@ The save manager validates primary and backup envelopes consistently before retu
 
 ## Offline security and privacy baseline (PR #8 candidate)
 
-A first engineering security/privacy review is documented in `docs/SECURITY-PRIVACY-REVIEW.md`. It records the offline runtime boundary, local data inventory, save validation controls, known residual risks and release gates. A headless offline/privacy policy test checks the Android Internet permission, package identity, landscape/arm64 export settings, absence of autoload services, and prohibited network/analytics/advertising API markers in runtime scripts. Run #76 passed this guard with the full Android export pipeline. Follow-up hardening rejects non-finite player coordinates and non-integral/string schema versions. CSV fields containing commas are now quoted to prevent runtime translation truncation; a regression harness checks exact two-column parsing, key parity and placeholder counts. Run #85 passed the expanded save/localization suite and Android export; artifact upload succeeded, with final job cleanup still in progress. Final release-manifest and dependency review remain open.
+A first engineering security/privacy review is documented in `docs/SECURITY-PRIVACY-REVIEW.md`. It records the offline runtime boundary, local data inventory, save validation controls, known residual risks and release gates. A headless offline/privacy policy test checks the Android Internet permission, package identity, landscape/arm64 export settings, absence of autoload services, and prohibited network/analytics/advertising API markers in runtime scripts. Run #76 passed this guard with the full Android export pipeline. Follow-up hardening rejects non-finite player coordinates and non-integral/string schema versions. CSV fields containing commas are now quoted to prevent runtime translation truncation; a regression harness checks exact two-column parsing, key parity and placeholder counts. Run #85 completed successfully with the expanded save/localization suite and Android APK export. Run #86 adds rejection of fractional gameplay-state schema versions. Final release-manifest and dependency review remain open.
 
 
 ## Additional save and localization regression coverage (PR #8 candidate)
@@ -151,7 +151,12 @@ The save manager now refuses to persist player coordinates containing positive/n
 
 ## Save-envelope and localization correctness follow-up (PR #8 candidate)
 
-Save-envelope schema versions are now required to be finite integral numeric values; strings, fractional values and unsupported versions are rejected. The save regression suite covers these cases and confirms NaN/infinite coordinates cannot create a save. Both locale CSV files now quote comma-containing values so Godot's CSV parser preserves the complete translation in the second column. The localization harness rejects malformed extra columns and verifies unique keys, locale parity, non-empty values and matching placeholder counts. Run #85 passed the latest combined save/localization candidate tests and uploaded the APK; final workflow cleanup is pending.
+Save-envelope schema versions are now required to be finite integral numeric values; strings, fractional values and unsupported versions are rejected. The save regression suite covers these cases and confirms NaN/infinite coordinates cannot create a save. Both locale CSV files now quote comma-containing values so Godot's CSV parser preserves the complete translation in the second column. The localization harness rejects malformed extra columns and verifies unique keys, locale parity, non-empty values and matching placeholder counts. Run #85 passed the latest combined save/localization candidate tests and uploaded the APK. Run #86 validates strict gameplay-state schema version handling.
 
 
 Run #85 artifact: `eternia-gate0-debug-apk`, ID `15693474172`, size 28,093,165 bytes, SHA-256 `690fdda65f71f638627f4fe37b2ec81034a955ca04b03edafe7bf1d2a1fca658`, expires 10 December 2026. All substantive test/export/upload steps passed; the final post-job cleanup step has not yet reported completion.
+
+
+## Gameplay schema version strictness follow-up (PR #8 candidate)
+
+Gameplay-state loading now rejects fractional schema versions as well as nonnumeric/non-finite versions, rather than truncating them to an integer. The gameplay-state regression harness includes a fractional-version fixture. Run #86 validates this additional hardening with the Android build pipeline.
