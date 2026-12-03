@@ -500,8 +500,7 @@ func _toggle_pause() -> void:
 	pause_title.text = localization.text_for("pause")
 	pause_title.add_theme_font_size_override("font_size", 34)
 	if paused:
-		if not _save_game():
-			_show_save_failure()
+		_save_game()
 		joystick_direction = Vector2.ZERO
 		player.virtual_direction = Vector2.ZERO
 		joystick.reset_stick()
@@ -514,7 +513,6 @@ func _toggle_pause() -> void:
 
 func _save_and_return() -> void:
 	if not _save_game():
-		_show_save_failure()
 		return
 	get_tree().paused = false
 	_show_title()
@@ -529,7 +527,13 @@ func _show_save_failure() -> void:
 func _save_game() -> bool:
 	if not world_active or not is_instance_valid(player):
 		return false
-	return SAVE_MANAGER.save_game(player.position, collected_shards, gameplay.to_dict())
+	var saved := SAVE_MANAGER.save_game(player.position, collected_shards, gameplay.to_dict())
+	if not saved:
+		if paused:
+			_show_save_failure()
+		elif is_instance_valid(notice_label):
+			notice_label.text = localization.text_for("save_failed")
+	return saved
 
 
 func _interact() -> void:
