@@ -451,6 +451,12 @@ The three documentation-only commits following the tested source/test head recor
 
 | # | Milestone | Status |
 |---:|---|---|
-| 100 | Reject malformed gameplay save payloads before staging writes | Implemented; Android workflow Run #166 in progress; validation pending |
+| 100 | Reject malformed gameplay save payloads before staging writes | <badge>Run #166 passed</badge> — all automated validation and APK export stages succeeded |
 
 The save manager now rejects non-empty gameplay payloads unless their schema version is a finite integer in the supported range 2–4. A recursive JSON-safety check rejects non-finite floating-point values, non-string dictionary keys and non-JSON Variant types before serialization or any temporary-file/backup operation. Empty gameplay dictionaries remain accepted for legacy/default call compatibility. New tests cover string, fractional and unsupported future schema versions, nested NaN, byte-for-byte preservation of the existing primary save, and absence of staged files after rejection. This change does not migrate, rewrite or delete existing saves.
+
+## Run #166 — gameplay save payload integrity validation passed — 3 December 2026
+
+Run #166 (`47145676411`) passed all 17 substantive Android workflow stages on source/test commit `95e284eb19e7e64b1436bf4b007cf80ae8772ec3`. In particular, the save-manager recovery/legacy suite passed with new regressions for string, fractional and unsupported future gameplay schema versions, nested NaN, byte-for-byte primary-save preservation and absence of staged files after rejected writes. Project import/startup, gameplay validation, responsive/modal UI, localization parity, offline/privacy checks, Android APK export and packaged manifest audit also passed.
+
+Artifact `15747200784`, 28,361,433 bytes; archive SHA-256 `9d901a31e804af950526f58d007f69ad6a0a45c1a566d856ef7e62b41dca0ad9`; expires 10 December 2026. Debug validation APK only; not production-signed. Manifest checks verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource, and no INTERNET permission. Physical device acceptance remains scheduled for 24:00 IST; PR #8 remains open and unmerged.
