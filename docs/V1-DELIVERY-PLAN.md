@@ -395,3 +395,15 @@ Artifact `15733624167` (`eternia-gate0-debug-apk`), size 28,118,018 bytes, archi
 ### Merge and physical acceptance guard
 - PR #8 remains open and unmerged.
 - The one comprehensive phone/tablet physical acceptance remains scheduled for 24:00 IST. Do not request interim device acceptance.
+
+
+
+## Run #156 — project icon and full Android gate passed — 3 December 2026
+
+Run #156 (`47135539516`) completed successfully on source/test commit `ca9f9a96228f281f2f1baea1ec842f30e3fd8969`. All 17 substantive workflow stages passed, including project import, startup smoke test, save recovery/legacy compatibility, gameplay-state validation, responsive/modal UI, English/Russian localization parity, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload.
+
+The newly registered vector project icon imported successfully. The exported APK contains generated launcher icon resources, and the manifest identifies `ETERNIA` with package `com.eternia.game`. The packaged audit again verified that `android.permission.INTERNET` is absent. No missing-project-icon warning was observed in the successful export log. This validates the interim engineering icon, not final store-branding acceptance.
+
+Artifact: `15738864080` (`eternia-gate0-debug-apk`), 28,358,936 bytes; archive digest `sha256:904f59287d7ab36982cf7ee9eb03aca431794895b73a532061687d9bdd4f73a8`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+PR #8 remains open and unmerged pending the single 24:00 IST physical acceptance and remaining release gates.
