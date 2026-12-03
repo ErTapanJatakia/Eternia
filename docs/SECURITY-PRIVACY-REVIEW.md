@@ -32,15 +32,22 @@ The current design does not require player identity, email address, phone number
 - Gameplay-state fields are type-checked and bounded before application. Region, progression, health, quest stage, inventory and equipment values are constrained to supported ranges.
 - Legacy outer-envelope v1 remains supported and initializes gameplay state safely.
 - Regression tests cover repeated backup rotation, corrupt/malformed primary and backup files, unsupported future schemas, malformed gameplay fields, safe bounds, valid-state preservation and rejection of non-finite save coordinates.
+- Save writes reject unknown or duplicate shard identifiers and serialized payloads larger than 256 KiB before opening the temporary save file. Regression cases verify that these rejected inputs leave the existing primary save byte-for-byte unchanged.
 
-## 4. Known limitations and residual risks
+## 4. Autosave and application lifecycle
+
+The current gameplay candidate writes progress automatically every 10 seconds while the world is active. It also requests a save when Android reports application pause, when the window close request is received, and when the main scene exits. Existing event-driven saves remain in place for meaningful state changes such as shard collection, combat, interaction, upgrades, healing and pause.
+
+This reduces routine progress loss without introducing a backend, network permission, account, analytics or third-party service. A sudden process kill, operating-system crash or power loss between autosave intervals can still lose the most recent unsaved interval; this is a residual limitation, not a guarantee of zero data loss. The autosave/lifecycle code is included in the current Android workflow run and remains subject to the scheduled phone/tablet acceptance.
+
+## 5. Known limitations and residual risks
 
 - Local save files are not encrypted or cryptographically authenticated. A user with filesystem access or a modified device can inspect or alter local progress. This is a deliberate low-complexity design for a fully offline game, not a secure storage mechanism for secrets.
 - There is no cloud backup or remote recovery. A device-level loss or deletion of app data can result in loss of progress.
 - Structural validation reduces crash/corruption risk but does not prove that every semantically modified save is legitimate.
 - No production signing credentials are stored in the repository. The current workflow exports a debug APK, not a production release.
 
-## 5. Release gates still required
+## 6. Release gates still required
 
 1. Recheck the final merged Android manifest and permissions from the release artifact.
 2. Review the final dependency and asset inventory, including provenance and licence obligations.
@@ -48,16 +55,6 @@ The current design does not require player identity, email address, phone number
 4. Complete final phone/tablet acceptance and offline behaviour regression.
 5. Prepare accurate RuStore privacy and publisher declarations. Do not claim collection or processing practices that have not been verified against the final build and store SDK inventory.
 
-## 6. Current assessment
+## 7. Current assessment
 
-The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The automated offline/privacy policy test passed in Android gate Run #76. Additional save-coordinate hardening and localization parity checks are being validated in Run #80. This document is an engineering review, not a formal security certification or legal privacy opinion.
-
-
-## Additional local save input bounds
-
-The local save reader rejects files larger than 256 KiB before JSON parsing. The current five-shard game schema is enforced as a unique allowlist (`shard_00` through `shard_04`); unknown, duplicate, non-string and excess shard entries invalidate the primary payload and permit recovery only from a valid backup. Gameplay integer fields reject fractional values rather than truncating them. These are defensive local-data integrity controls, not a claim that a modified local save can be prevented from being edited by the device owner. Automated validation is pending in Run #95.
-
-
-## Save-write validation and bounded serialization
-
-Before writing, the save manager now validates collected shard identifiers against the five defined IDs, rejects duplicates and serializes the candidate payload to measure its UTF-8 size. Payloads exceeding 256 KiB are rejected before a temporary file is opened, preserving the existing primary save. Regression coverage verifies that unknown/duplicate shard input and oversized gameplay-state payloads do not alter the existing primary file. These follow-up tests are implemented after successful Run #95 and await a fresh automated run.
+The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The automated offline/privacy policy test passed in earlier Android gate runs, including Run #95. The latest autosave/lifecycle code is under validation in Run #100. This document is an engineering review, not a formal security certification or legal privacy opinion.
