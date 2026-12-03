@@ -47,7 +47,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Inventory and journal navigation/overlays passed phone/tablet responsive acceptance; broader accessibility and settings work remains |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress; envelope validation hardened on PR #8 candidate | Primary/backup payload validation and gameplay-state bounds are implemented; Runs #70/#71 passed; Run #74 validates the new gameplay-state harness and expanded workflow |
+| E-026 | Crash handling and save integrity | In progress; envelope validation hardened on PR #8 candidate | Primary/backup payload validation and gameplay-state bounds are implemented; Runs #70, #71 and #74 passed; both save and gameplay-state regression harnesses are green |
 | E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
 | E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted | PR #8 comprehensive phone/tablet regression remains scheduled for 24:00 IST; full final v1 regression remains |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
@@ -89,7 +89,7 @@ The following are intentionally held rather than fabricated:
 | Stage | Status |
 |---|---|
 | GitHub source of truth | Operational |
-| Godot 4.7.2 Android debug export | PR #8 Run #70 passed on commit `5c43fa0`; Run #74 is validating gameplay-state bounds and the expanded save suite |
+| Godot 4.7.2 Android debug export | PR #8 Run #70 passed on commit `5c43fa0`; Run #74 passed gameplay-state bounds, malformed-data fallback and APK export |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
 | Local persistence | Gameplay schema v4 physically accepted; schema v3 migration verified by owner |
@@ -100,7 +100,7 @@ The following are intentionally held rather than fabricated:
 | PR #6 regional-environments PR | Closed as superseded by consolidated PR #8; its Run #59 source build passed |
 | Consolidated PR #8 | Open against main; Run #70 passed for commit `5c43fa0`; save and gameplay-state hardening expanded; Run #74 validating; physical acceptance scheduled for 24:00 IST |
 | Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #8 consolidated candidate |
-| Automated v1 regression | PR #8 Run #70 passed all 12 substantive steps; Run #74 validates gameplay-state field bounds and malformed-data fallback; final v1 regression pending |
+| Automated v1 regression | PR #8 Run #70 passed all 12 substantive steps; Run #74 passed gameplay-state field bounds and malformed-data fallback; final v1 regression pending |
 | Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; consolidated PR #8 regional environments, guide narrative and save hardening queued for the owner's single device acceptance tonight |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
@@ -131,7 +131,7 @@ Branch `v1/regional-world-environments` consolidates the five procedural regiona
 
 ## Regional guide narrative integration batch (PR #8 candidate)
 
-Branch `v1/regional-world-environments` consolidates PR #6's five procedural regional environments and distinct enemy placements with localized guide names, 15 region-specific dialogue lines, and primary/backup save validation hardening. It reuses the existing quest stages and gameplay save schema v4; the outer save envelope remains v2. No migration, new dependency, online service or additional runtime permission is introduced. PR #6 was closed as superseded, not merged; its Run #59 passed on the original environment source. Run #70 passed on commit `5c43fa0`; Run #71 passed the repeated backup-rotation and malformed envelope tests. Gameplay-state loading now validates types and clamps progression, inventory and enemy fields. Run #74 is validating a dedicated gameplay-state harness alongside the save regression suite. The owner's single physical acceptance remains scheduled for 24:00 IST.
+Branch `v1/regional-world-environments` consolidates PR #6's five procedural regional environments and distinct enemy placements with localized guide names, 15 region-specific dialogue lines, and primary/backup save validation hardening. It reuses the existing quest stages and gameplay save schema v4; the outer save envelope remains v2. No migration, new dependency, online service or additional runtime permission is introduced. PR #6 was closed as superseded, not merged; its Run #59 passed on the original environment source. Run #70 passed on commit `5c43fa0`; Run #71 passed the repeated backup-rotation and malformed envelope tests. Gameplay-state loading now validates types and clamps progression, inventory and enemy fields. Run #74 passed a dedicated gameplay-state harness alongside the save regression suite. The owner's single physical acceptance remains scheduled for 24:00 IST.
 
 
 ### Save integrity hardening (PR #8 candidate)
