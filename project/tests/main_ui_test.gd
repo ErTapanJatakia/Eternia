@@ -321,6 +321,8 @@ func _run_tests() -> void:
 	_expect(primary_moved, "existing primary save is preserved before save-failure injection")
 	var blocker_created := DirAccess.make_dir_absolute(ProjectSettings.globalize_path(SAVE_PATH)) == OK
 	_expect(blocker_created, "save destination blocker is created")
+	_expect(not bool(main.call("_save_game")), "active-play save reports a blocked destination")
+	_expect(main.get("notice_label").text == main.get("localization").text_for("save_failed"), "active-play save failure displays a localized notice")
 	main.call("_toggle_pause")
 	var pause_title: Label = main.get("pause_panel").get_meta("pause_title")
 	_expect(bool(main.get("paused")) and get_root().get_tree().paused, "pause menu remains open when automatic pause save fails")
