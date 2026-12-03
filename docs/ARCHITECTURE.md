@@ -50,3 +50,11 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - Field Rations restore up to 40 health and are consumed from the local inventory. Level-ups continue to grant a ration.
 - Gameplay save schema v3 persists player health and enemy positions/health/alive state. Loader accepts v2 data and initializes missing health/position fields safely; schema v1 remains supported by the outer save manager's compatibility path.
 - English (India) and Russian resources include health, ration, cooldown and recovery feedback.
+
+## Equipment crafting and progression (PR #4 candidate)
+
+- Equipment is represented by two locally persisted upgrade tiers: weapon and armour, each capped at tier 3.
+- Weapon tiers increase strike damage; armour tiers reduce incoming enemy contact damage while preserving a minimum damage value.
+- Upgrades consume Continuum Dust and Shard Fragments, with escalating costs. Insufficient materials and maximum-tier states return localized feedback.
+- Gameplay save schema v4 stores both equipment tiers and remains backward compatible with v2/v3 gameplay data.
+- A quest-journal data projection exposes current region, objective key, remaining enemies, total defeats and regional progress for the next UI iteration.
