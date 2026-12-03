@@ -17,6 +17,8 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
 	if event is InputEventScreenTouch:
 		var local_position := _to_local_position(event.position)
 		if event.pressed and _active_touch == -1 and Rect2(Vector2.ZERO, size).has_point(local_position):
