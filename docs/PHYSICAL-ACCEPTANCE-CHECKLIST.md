@@ -86,7 +86,7 @@ Perform one comprehensive phone/tablet session. Do not use a valuable existing s
 |---|---|
 | Device model / Android version | |
 | Screen resolution / density | |
-| APK artifact / checksum | Run #180 artifact 15751677609; archive SHA-256 recorded in delivery plan |
+| APK artifact / checksum | Run #188 artifact 15752305997; archive SHA-256 `d97a1c0d1e9ea9c5ca88830a423dcef6faf353e1c8ae0b7ffa5f92353b371096` |
 | Date/time (IST) | |
 | Passed items | |
 | Failed items | |
