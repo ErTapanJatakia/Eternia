@@ -336,3 +336,8 @@ Artifact `15750979019`, 28,366,285 bytes; archive SHA-256 `a1ee1818423fad3b04f45
 ## Save failure user feedback and retry-safe pause flow — 3 December 2026
 
 The main scene now propagates the save manager's boolean result. If the automatic pause save or Save & Return fails, the pause panel displays a localized retry message and leaves the active journey paused/open rather than silently returning to the title screen. English/Russian `save_failed` keys were added. A deterministic UI test blocks the primary save destination, checks the error state and journey preservation, restores the original primary, then retries successfully. Runtime commit `5173e7256bb56b6a58883994746758e54f423c42`; test commit `63c81180214e501f07bba746aedc9ae537b17050`; locale commits `2d8f37c35d39376100a43eb5ce8756f1b1751ab3` and `ebcb7a4471cb7f43c6ea36760d5de3d8de98a825`. Run #188 (`47157636000`) is pending.
+
+
+## RuStore listing metadata preparation — 3 December 2026
+
+Created `docs/RUSTORE-METADATA-DRAFT.md` with English and Russian short/full descriptions, factual feature bullets and an owner-controlled submission checklist. It does not invent publisher identity, support contact, package/version confirmation, age rating, content-rights declarations or signing details. The privacy-policy URL remains blocked on legal approval and publication of the bilingual privacy-policy draft. Store taxonomy and character limits must be checked against current RuStore requirements before submission.
