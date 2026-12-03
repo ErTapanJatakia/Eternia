@@ -96,3 +96,7 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - Gameplay-state loading validates numeric schema/version fields, clamps progression and resource values, checks enemy health/alive fields and bounds persisted enemy coordinates. Invalid field types fall back to deterministic regional defaults.
 - Headless regression harnesses cover backup recovery/rotation, legacy envelope compatibility, malformed primary/backup payloads, unsupported future schemas, gameplay-state bounds and valid-state preservation.
 - Validation is local and does not rewrite, migrate or delete existing save data.
+
+## Pause and application lifecycle isolation (PR #8 candidate)
+
+The main scene root processes while the SceneTree is paused so keyboard/controller cancellation and pause/overlay navigation remain responsive. The player node is explicitly assigned `Node.PROCESS_MODE_PAUSABLE`; this prevents its movement simulation from running while the tree is paused. The joystick and application pause/resume lifecycle handlers clear stale movement direction and recenter the control. Run #164 passed the automated pause-mode, UI and boundary regression coverage. Device lifecycle acceptance remains pending.
