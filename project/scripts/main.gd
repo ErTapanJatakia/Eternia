@@ -14,6 +14,7 @@ const SHARD_POSITIONS := [
 	Vector2(690, 365)
 ]
 const WORLD_MARGIN := 28.0
+const AUTOSAVE_INTERVAL_SECONDS := 10.0
 
 var localization
 var player: Node2D
@@ -56,6 +57,7 @@ var overlay_body: Label
 var overlay_close_button: Button
 var overlay_mode := ""
 var last_health := 100
+var autosave_elapsed := 0.0
 
 
 func _ready() -> void:
@@ -392,6 +394,7 @@ func _show_title() -> void:
 func _show_game() -> void:
 	world_active = true
 	paused = false
+	autosave_elapsed = 0.0
 	joystick_direction = Vector2.ZERO
 	player.set("virtual_direction", Vector2.ZERO)
 	title_panel.visible = false
@@ -617,11 +620,17 @@ func _process(_delta: float) -> void:
 			notice_label.text = localization.text_for("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else localization.text_for("shard_found")
 			_save_game()
 			queue_redraw()
+	autosave_elapsed += _delta
+	if autosave_elapsed >= AUTOSAVE_INTERVAL_SECONDS:
+		autosave_elapsed = 0.0
+		_save_game()
 	queue_redraw()
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+	if what == NOTIFICATION_APPLICATION_PAUSED:
+		_save_game()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_save_game()
 		get_tree().quit()
 
