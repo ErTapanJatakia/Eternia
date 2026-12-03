@@ -249,3 +249,10 @@ Artifact `15747200784`, 28,361,433 bytes; archive digest `sha256:9d901a31e804af9
 ## Follow-up: gameplay-schema-aware backup recovery — pending Run #168 — 3 December 2026
 
 The same gameplay-state validator is now applied when reading save envelopes. A primary envelope with an unsupported or malformed gameplay schema is rejected, allowing the loader to recover from a valid backup rather than accepting the envelope and allowing gameplay initialization to reset to a new journey. A regression fixture writes a valid backup and an otherwise structurally valid primary with unsupported gameplay schema version 99, then asserts recovery of the backup's player position. Source commit `7a2cea3797376d5dd719075c4fe92a381dae0219`; test commit `e7dd87ff42d216245ae3b7157ebd0ae0ed6c6ef1`. Run #168 (`47146184462`) is in progress; this change remains unvalidated until that run completes.
+
+
+## Save recovery and failed primary replacement — 3 December 2026
+
+Run #168 (`47146184462`) passed all 17 substantive Android workflow stages. The save-manager regression verifies that a primary envelope with a structurally valid outer schema but unsupported gameplay-state schema is rejected, allowing a valid backup to recover. The APK manifest audit verified package `com.eternia.game`, label `ETERNIA`, exported launcher alias with MAIN/LAUNCHER intents, packaged launcher icon resource, and absence of `android.permission.INTERNET`. Artifact `15747955436` is a debug validation APK, not a production-signed release.
+
+A further durability edge case is under validation: if the final primary-file rename fails after staging, the save manager now removes the staged `.tmp` file and leaves the destination untouched. The regression injects a directory at the primary destination, confirms failed replacement and temp cleanup, then restores and byte-compares the original save. Runtime commit `58c3be36619e07469c63a555aee320c1eccd6f36`; tests `39cd381632196446a3fb78094c6467a7d54a362d`, `93a8cdc5bb6b11d332ca1ac7dfc43bb5e35d27ef`, `4702c742dcd4bb950bde741473a2e303482ffd37`. Run #172 (`47153088243`) is pending; do not count this control as validated until that workflow succeeds.
