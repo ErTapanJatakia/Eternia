@@ -18,6 +18,13 @@ func _run_tests() -> void:
 	root.add_child(main)
 	await process_frame
 
+	var title_back := InputEventKey.new()
+	title_back.keycode = KEY_BACK
+	title_back.pressed = true
+	main.call("_unhandled_input", title_back)
+	_expect(not bool(main.get("world_active")) and not bool(main.get("paused")), "Android Back on title screen does not enter gameplay or pause state")
+	_expect(not bool(main.get("overlay_panel").visible), "Android Back on title screen leaves overlays closed")
+
 	main.call("_show_game")
 	main.set("joystick_side", "right")
 	main.call("_layout_interface")
