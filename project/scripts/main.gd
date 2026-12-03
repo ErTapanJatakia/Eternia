@@ -555,10 +555,10 @@ func _refresh_overlay_content() -> void:
 	if not is_instance_valid(overlay_panel) or not overlay_panel.visible:
 		return
 	if overlay_mode == "inventory":
-		var weapon_cost := 10 + gameplay.weapon_tier * 10
-		var weapon_fragments := 2 + gameplay.weapon_tier
-		var armor_cost := 10 + gameplay.armor_tier * 10
-		var armor_fragments := 2 + gameplay.armor_tier
+		var weapon_cost: int = 10 + gameplay.weapon_tier * 10
+		var weapon_fragments: int = 2 + gameplay.weapon_tier
+		var armor_cost: int = 10 + gameplay.armor_tier * 10
+		var armor_fragments: int = 2 + gameplay.armor_tier
 		overlay_title.text = localization.text_for("inventory_equipment")
 		overlay_body.text = "%s: %d\n%s: %d\n%s: %d\n\n%s: %d / 3\n%s: %d / 3\n\n%s\n%s\n\n%s\n%s" % [localization.text_for("dust"), gameplay.inventory.continuum_dust, localization.text_for("fragments"), gameplay.inventory.shard_fragment, localization.text_for("rations"), gameplay.inventory.field_ration, localization.text_for("weapon_tier"), gameplay.weapon_tier, localization.text_for("armor_tier"), gameplay.armor_tier, localization.text_for("weapon_next_cost") % [weapon_cost, weapon_fragments] if gameplay.weapon_tier < 3 else localization.text_for("weapon_maxed"), localization.text_for("armor_next_cost") % [armor_cost, armor_fragments] if gameplay.armor_tier < 3 else localization.text_for("armor_maxed"), localization.text_for("weapon_effect"), localization.text_for("armor_effect")]
 	elif overlay_mode == "journal":
