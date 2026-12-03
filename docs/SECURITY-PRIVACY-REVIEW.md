@@ -365,3 +365,8 @@ Artifact `15751078981`, 28,368,595 bytes; archive SHA-256 `e37f10981b99922ebfdf9
 ## Clear stale save failure notice after successful retry — 3 December 2026
 
 A successful save now clears the active-play HUD's previous localized save-failure notice. Runtime commit `96cf20a482fd76fb3e25d6f0c3ac2c5f48e4f752`; regression commit `3d7a303982e247195f67a00d14f49e5e2737e239`. Run #191 was cancelled by a newer commit under concurrency and is not a code failure; Run #192 (`47158899537`) validates the successful-retry notice reset.
+
+
+## RuStore submission requirements review — 3 December 2026
+
+Current official RuStore publishing guidance has been checked and recorded in `docs/RUSTORE-METADATA-DRAFT.md`: app-name/description limits, optional search tags, 512×512 PNG/JPG icon, minimum phone screenshot count, optional tablet screenshot requirements, digital signing and update signature/package continuity, version progression, developer contact and data-safety/sensitive-permission declarations. Age rating and game content labels remain owner-controlled. Recheck the Console at submission because platform requirements can change.
