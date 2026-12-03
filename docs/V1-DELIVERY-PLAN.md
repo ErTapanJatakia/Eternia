@@ -181,3 +181,16 @@ Run #95 (`47057987158`) completed successfully against candidate `734bdda435e7f7
 Artifact: `eternia-gate0-debug-apk`, ID `15696355626`, size 28,095,408 bytes, SHA-256 `00fce33bb92dbedc38abe642c4efc05af0f2d1eb7c854c060d24bdef79eaad3a`, expires 10 December 2026.
 
 After Run #95, save-write validation was tightened further: invalid shard identifiers and duplicate shard entries are rejected before touching the temporary or primary save; serialized payloads larger than 256 KiB are rejected before writing. Regression cases verify that invalid shard input and oversized gameplay payloads leave the existing primary save byte-for-byte unchanged. These follow-up commits are `ec6bfd3eda74f8183f3780857308a6c5d61cd1b8` and `1790c4d3858e632286351be7ec3a3d7bcfc4d88b`. A new workflow run for these latest writes has not yet been observed; these additions are implemented but not yet CI-validated.
+
+
+## Engineering continuation — 3 December 2026 (current candidate)
+
+The follow-up save-write safeguards are now CI-validated. Run #97 (`47063275108`) completed successfully on commit `1790c4d3858e632286351be7ec3a3d7bcfc4d88b`: all workflow steps passed, including Godot import/startup, save-manager recovery and invalid-write preservation tests, gameplay-state validation, English/Russian localization, offline/privacy policy, Android debug APK export and artifact upload. Artifact ID `15697966631`, size 28,096,048 bytes, SHA-256 `013403b4d947c56f358b71e23248aa3681d5b18f20f0ff5801bca6c2e8bd0d47`, expires 10 December 2026.
+
+The gameplay candidate then gained a 10-second active-play autosave interval and save requests on Android application pause, window close and scene exit. Existing event-triggered saves remain in place. The security/privacy review now documents the autosave behaviour and the residual possibility of losing progress created after the last successful save if the process or device terminates unexpectedly.
+
+A new headless main-UI regression harness checks right-side joystick/control separation, viewport bounds, inventory and journal modal pause/resume, and joystick input suppression while a modal is open. The joystick direction handler explicitly rejects input when gameplay is inactive, paused or an overlay is visible. The Android workflow now includes this test as a separate step.
+
+Runs #100–#102 were cancelled by newer commits under the branch's concurrency policy; they are not test failures. Run #103 (`47083078539`) is the current validation attempt on commit `75a9441a3dba3fbca63d154ce893ae5e22a437fb`. Its workflow includes the new main-UI test and the full Android export sequence. Do not treat this candidate as CI-passed until Run #103 completes successfully.
+
+The PR remains open and unmerged. The owner's one comprehensive phone/tablet acceptance remains scheduled for 24:00 IST; no interim physical acceptance is requested.
