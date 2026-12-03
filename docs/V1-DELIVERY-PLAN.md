@@ -495,7 +495,7 @@ Artifact `15750960785`, size 28,362,696 bytes; archive SHA-256 `04745009bf46123d
 
 | # | Milestone | Status |
 |---:|---|---|
-| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Implemented; Run #174 exposed a test-harness type-inference error; corrected in commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`; Run #175 pending |
+| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Passed — Run #175 completed all 17 substantive workflow stages; compact-layout assertions passed |
 
 Source commit `3a0c7e88a225c4ab689cf6d39cd42714610b0f48` now adapts title-menu vertical spacing to viewport height and shifts the top utility-control cluster away from a left-side joystick on compact landscape layouts. Regression commit `4a0679fb4292eb24cc119f43a7c219e6085e18e6` exercises a 915×412 viewport, all four title-menu controls, both joystick sides, utility-control intersections and viewport containment. Run #174 (`47153735964`) is in progress; no pass is claimed yet.
 
@@ -503,3 +503,17 @@ Source commit `3a0c7e88a225c4ab689cf6d39cd42714610b0f48` now adapts title-menu v
 ## Run #174 — compact-layout test harness correction — 3 December 2026
 
 Run #174 (`47153735964`) passed project import/startup, save recovery, gameplay validation and bounds, then stopped at the responsive UI test because GDScript could not infer the type of `original_viewport_size` from the root viewport property. This was a test-harness parse error; the new layout assertions did not execute and no compact-layout pass is claimed. Corrected by explicitly declaring the saved viewport dimensions as `Vector2i` in test commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`. Run #175 (`47154033879`) is the fresh full Android workflow for this correction.
+
+
+## Run #175 — compact landscape UI regression passed — 3 December 2026
+
+Run #175 (`47154033879`) completed successfully on test commit `257bdb2cfc2ef12ba9bb52bac3f13b489533ca51`. All 17 substantive Android workflow stages passed. The responsive UI suite now includes a 915×412 compact landscape viewport, verifies all four title-menu controls remain within the viewport, and checks top utility-control separation from both left- and right-side joystick hit areas. Save recovery, gameplay/bounds, modal UI, English/Russian localization, offline/privacy, Android debug export and packaged manifest audit also passed.
+
+Artifact `15751331161`, size 28,364,407 bytes; archive SHA-256 `a588c8b1816983d2a2cd35b2bf5d5d050ed361e3be8a103d624d74c3f7af695f`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Integration tracker update — milestone 104 — compact viewport fixture precision — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 104 | Assert that the automated compact-layout fixture actually applies 915×412 dimensions and verify utility-control containment for both joystick sides | Follow-up strengthening planned; Run #175 passed current layout regression |
