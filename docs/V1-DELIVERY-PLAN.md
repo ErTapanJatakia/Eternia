@@ -48,7 +48,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-024 | Menus, settings and accessibility | In progress | Inventory and journal navigation/overlays passed phone/tablet responsive acceptance; broader accessibility and settings work remains |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | In progress; envelope validation hardened on PR #8 candidate | Primary/backup payload validation and gameplay-state bounds are implemented; Runs #70, #71 and #74 passed; both save and gameplay-state regression harnesses are green |
-| E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
+| E-027 | Security and privacy review | In progress; offline/privacy guard and review document added | Android Internet permission disabled; runtime API/SDK policy test is in Run #76; final manifest, dependency and store disclosure review remain |
 | E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted | PR #8 comprehensive phone/tablet regression remains scheduled for 24:00 IST; full final v1 regression remains |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Pending + owner input | Create original assets/screenshots; owner confirms final branding and store requirements |
@@ -98,9 +98,9 @@ The following are intentionally held rather than fabricated:
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
 | PR #6 regional-environments PR | Closed as superseded by consolidated PR #8; its Run #59 source build passed |
-| Consolidated PR #8 | Open against main; Run #70 passed for commit `5c43fa0`; save and gameplay-state hardening expanded; Run #74 validating; physical acceptance scheduled for 24:00 IST |
+| Consolidated PR #8 | Open against main; Runs #70, #71 and #74 passed; offline/privacy guard and review document added; Run #76 validating; physical acceptance scheduled for 24:00 IST |
 | Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #8 consolidated candidate |
-| Automated v1 regression | PR #8 Run #70 passed all 12 substantive steps; Run #74 passed gameplay-state field bounds and malformed-data fallback; final v1 regression pending |
+| Automated v1 regression | PR #8 Runs #70, #71 and #74 passed; Run #76 adds offline/privacy policy validation; final v1 regression pending |
 | Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; consolidated PR #8 regional environments, guide narrative and save hardening queued for the owner's single device acceptance tonight |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
@@ -137,3 +137,8 @@ Branch `v1/regional-world-environments` consolidates PR #6's five procedural reg
 ### Save integrity hardening (PR #8 candidate)
 
 The save manager validates primary and backup envelopes consistently before returning data to gameplay. It rejects unsupported envelope versions, malformed player coordinates, invalid shard arrays and non-dictionary gameplay payloads; invalid primary saves fall back only to a valid backup. Legacy envelope v1 continues to initialize an empty gameplay state. Run #70 passed the initial expanded suite. Run #71 passed repeated backup-rotation and malformed-coordinate/shard/gameplay-payload recovery cases. A second headless harness now exercises malformed gameplay-state fields, numeric bounds and valid-state preservation; Run #74 is validating it. The implementation does not rewrite or delete existing user data.
+
+
+## Offline security and privacy baseline (PR #8 candidate)
+
+A first engineering security/privacy review is documented in `docs/SECURITY-PRIVACY-REVIEW.md`. It records the offline runtime boundary, local data inventory, save validation controls, known residual risks and release gates. A headless offline/privacy policy test checks the Android Internet permission, package identity, landscape/arm64 export settings, absence of autoload services, and prohibited network/analytics/advertising API markers in runtime scripts. Run #76 is validating this guard with the full Android export pipeline; final release-manifest and dependency review remain open.
