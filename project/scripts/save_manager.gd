@@ -167,13 +167,61 @@ static func _is_number(value: Variant) -> bool:
 static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 	if state.is_empty():
 		return true
+	if not _is_json_safe(state):
+		return false
 	var version_value: Variant = state.get("schema_version", null)
-	if not _is_number(version_value):
+	if not _is_integer_in_range(version_value, 2, 4):
 		return false
-	var version_number := float(version_value)
-	if version_number != floorf(version_number) or version_number < 2 or version_number > 4:
+	var region_index := int(state.get("region_index", 0))
+	if not _is_integer_in_range(state.get("region_index", 0), 0, 4):
 		return false
-	return _is_json_safe(state)
+	var integer_ranges := {
+		"level": Vector2i(1, 99),
+		"xp": Vector2i(0, 100000),
+		"xp_to_next": Vector2i(100, 10000),
+		"player_health": Vector2i(1, 100),
+		"quest_stage": Vector2i(0, 2),
+		"defeated_total": Vector2i(0, 100000),
+		"weapon_tier": Vector2i(0, 3),
+		"armor_tier": Vector2i(0, 3)
+	}
+	for field in integer_ranges:
+		if state.has(field):
+			var limits: Vector2i = integer_ranges[field]
+			if not _is_integer_in_range(state[field], limits.x, limits.y):
+				return false
+	if state.has("inventory"):
+		var inventory_value: Variant = state.inventory
+		if not (inventory_value is Dictionary):
+			return false
+		for item_id in ["continuum_dust", "field_ration", "shard_fragment"]:
+			if inventory_value.has(item_id) and not _is_integer_in_range(inventory_value[item_id], 0, 999999):
+				return false
+	if state.has("enemies"):
+		var enemies_value: Variant = state.enemies
+		if not (enemies_value is Array) or enemies_value.size() > 3:
+			return false
+		var region_enemy_health := 2 + region_index
+		for enemy_value in enemies_value:
+			if not (enemy_value is Dictionary):
+				return false
+			if enemy_value.has("health") and not _is_integer_in_range(enemy_value.health, 0, region_enemy_health):
+				return false
+			if enemy_value.has("alive") and typeof(enemy_value.alive) != TYPE_BOOL:
+				return false
+			if version_value >= 3:
+				if enemy_value.has("x") and (not _is_number(enemy_value.x) or float(enemy_value.x) < 28.0 or float(enemy_value.x) > 1252.0):
+					return false
+				if enemy_value.has("y") and (not _is_number(enemy_value.y) or float(enemy_value.y) < 155.0 or float(enemy_value.y) > 692.0):
+					return false
+	return true
+
+
+static func _is_integer_in_range(value: Variant, minimum: int, maximum: int) -> bool:
+	if not _is_number(value):
+		return false
+	var numeric_value := float(value)
+	return numeric_value == floorf(numeric_value) and numeric_value >= minimum and numeric_value <= maximum
 
 
 static func _is_json_safe(value: Variant) -> bool:
