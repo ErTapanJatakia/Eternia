@@ -348,3 +348,8 @@ Created `docs/RUSTORE-METADATA-DRAFT.md` with English and Russian short/full des
 Run #188 (`47157636000`) passed all 17 substantive workflow stages on test commit `ebcb7a4471cb7f43c6ea36760d5de3d8de98a825`. The deterministic failure-injection UI test confirmed that a failed pause save/Save & Return displays a localized retry message and leaves the active journey paused/open; after restoring the original primary save byte-for-byte, a successful retry returns to title with a recoverable save. English/Russian localization checks passed.
 
 Artifact `15752305997`, 28,368,066 bytes; archive SHA-256 `d97a1c0d1e9ea9c5ca88830a423dcef6faf353e1c8ae0b7ffa5f92353b371096`; expires 10 December 2026. Offline policy and packaged manifest audit passed; no INTERNET permission.
+
+
+## Active-play save failure feedback — 3 December 2026
+
+Save failures are now surfaced consistently: during active play the HUD notice displays the localized retry message; while paused the pause title displays it and Save & Return leaves the journey open. Runtime commit `c495c3b1ad179ff2f7363000f87d517b48c31485`; regression commit `77a4de3170112cb141bcf48c9aee21454da9f5b1`. Run #190 (`47158207436`) is queued; automated validation pending.
