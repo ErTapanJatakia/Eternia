@@ -24,6 +24,8 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 	var absolute_save := ProjectSettings.globalize_path(SAVE_PATH)
 	if FileAccess.file_exists(SAVE_PATH):
 		var backup_path := SAVE_PATH + ".bak"
+		if FileAccess.file_exists(backup_path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(backup_path))
 		DirAccess.copy_absolute(absolute_save, ProjectSettings.globalize_path(backup_path))
 	var rename_error := DirAccess.rename_absolute(absolute_temp, absolute_save)
 	if rename_error != OK:
