@@ -52,7 +52,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #178, including the exact compact 915×412 SubViewport fixture | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172 and #175; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
-| E-031 | Privacy policy and store documentation | Owner input | Draft technical disclosures; owner supplies publisher/legal contact and approves legal statements |
+| E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
 | E-032 | RuStore submission and compliance | Owner input | Owner account, declarations, metadata, age rating, content rights and submission |
 | E-033 | Final release build and publication | Owner input | Release signing, store review, owner publication action |
 | E-034 | GitVerse downstream mirror | Owner input | Owner supplies/authorizes destination and access; then configure one-way mirror |
@@ -550,3 +550,8 @@ Artifact `15749858757`, size 28,364,870 bytes; archive SHA-256 `2ba5169c3b058507
 | 105 | Size title, utility and action controls to localized minimum widths in English/Russian for both joystick placements | Implemented; Run #180 pending |
 
 Runtime commit `a1627883bea07bcf7dc9eef09c2c3d6db6304803` measures localized minimum widths for title-menu, utility and action controls on both joystick sides. The left-joystick action row is now right-anchored with explicit spacing; the right-joystick action column remains separated from the joystick hit area. Test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d` checks English/Russian label fit, viewport containment and control/joystick non-overlap in the exact 915×412 SubViewport. Run #180 (`47156039222`) is pending; no pass is claimed yet.
+
+
+## E-031 — bilingual privacy policy engineering draft prepared — 3 December 2026
+
+Created `docs/PRIVACY-POLICY-DRAFT.md` with English and Russian drafts describing the current offline-only architecture, local gameplay/preferences data, absence of accounts/analytics/advertising/cloud sync, local retention/deletion controls and save-integrity safeguards. It cites the Run #178 debug APK's no-INTERNET-permission manifest evidence while explicitly requiring a final production APK re-audit. Publisher legal identity, privacy contact, postal address if required, effective date, target audience and applicable legal review remain unresolved placeholders. This draft is not approved for publication or RuStore submission. Commit `55d4915fb7b03dc091019fab5cbc817847a4ec40`.
