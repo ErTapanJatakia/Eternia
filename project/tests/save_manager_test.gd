@@ -35,6 +35,25 @@ func _run_tests() -> void:
 	_expect(legacy_state is Dictionary, "legacy envelope initializes gameplay state")
 	if legacy_state is Dictionary:
 		_expect(legacy_state.is_empty(), "legacy gameplay state defaults empty")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 55.0, "y": 66.0},
+		"collected_shards": ["shard_03"],
+		"gameplay_state": {"schema_version": 4}
+	})), "valid primary fixture written")
+	_expect(_write_text(BACKUP_PATH, "{invalid backup"), "malformed backup fixture written")
+	var primary_preferred := SAVE_MANAGER.load_game()
+	var primary_position: Dictionary = primary_preferred.get("player_position", {})
+	_expect(float(primary_position.get("x", -1.0)) == 55.0, "valid primary takes precedence over malformed backup")
+	_expect(_write_text(SAVE_PATH, "{invalid primary"), "malformed primary fixture written")
+	_expect(SAVE_MANAGER.load_game().is_empty(), "malformed primary and backup fail closed")
+	_expect(_write_text(BACKUP_PATH, JSON.stringify({
+		"schema_version": 99,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": [],
+		"gameplay_state": {}
+	})), "future-schema backup fixture written")
+	_expect(SAVE_MANAGER.load_game().is_empty(), "unsupported future schema backup is rejected")
 	_cleanup()
 	print("ETERNIA save-manager recovery tests completed.")
 	quit(1 if failed else 0)
