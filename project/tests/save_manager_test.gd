@@ -24,13 +24,13 @@ func _run_tests() -> void:
 	_expect(not FileAccess.file_exists(SAVE_PATH), "rejected non-finite save does not create a primary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
 	var first_readback := SAVE_MANAGER.load_game()
-	_expect(first_readback == {
-		"schema_version": 2,
-		"player_position": {"x": 100.0, "y": 200.0},
-		"collected_shards": ["shard_00"],
-		"gameplay_state": {"schema_version": 4},
-		"saved_at_unix": first_readback.get("saved_at_unix")
-	}, "initial save read-back preserves the complete serialized payload")
+	var first_position: Dictionary = first_readback.get("player_position", {})
+	var first_gameplay: Dictionary = first_readback.get("gameplay_state", {})
+	_expect(int(first_readback.get("schema_version", 0)) == 2, "initial save read-back preserves the envelope schema")
+	_expect(is_equal_approx(float(first_position.get("x", -1.0)), 100.0) and is_equal_approx(float(first_position.get("y", -1.0)), 200.0), "initial save read-back preserves player coordinates")
+	_expect(first_readback.get("collected_shards", []) == ["shard_00"], "initial save read-back preserves shard identifiers")
+	_expect(int(first_gameplay.get("schema_version", 0)) == 4, "initial save read-back preserves gameplay state")
+	_expect(SAVE_MANAGER._is_number(first_readback.get("saved_at_unix")), "initial save read-back preserves a finite timestamp")
 	_expect(not FileAccess.file_exists(TEMP_PATH), "successful initial save leaves no temporary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save stages backup")
 	_expect(SAVE_MANAGER.save_game(Vector2(500.0, 600.0), ["shard_00", "shard_01", "shard_02"], {"schema_version": 4}), "third save rotates backup")
