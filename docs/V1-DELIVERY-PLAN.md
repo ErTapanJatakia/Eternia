@@ -23,7 +23,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; latest full pass Run #175; Run #176 pending test-strengthening | Run #175 (`47154033879`) passed all 17 substantive stages including Android debug export and packaged manifest audit; Run #176 checks exact compact viewport fixture dimensions |
+| E-002 | Godot Android export pipeline | Operational; Run #175 passed all 17 stages; Run #176 exposed compact viewport fixture issue; Run #177 pending | Run #175 Android debug export and manifest audit passed; Run #177 reruns the corrected root-window resize fixture |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -49,7 +49,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation and recovery integrated; automated passes through Run #172 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; no existing save rewrite/migration |
 | E-027 | Security and privacy review | Baseline review documented; Run #175 offline/manifest gates passed; final release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #175; Run #176 pending | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172 and #175; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #175; Run #176 exposed viewport test-fixture issue; Run #177 pending | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172 and #175; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Owner input | Draft technical disclosures; owner supplies publisher/legal contact and approves legal statements |
