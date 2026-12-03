@@ -166,6 +166,16 @@ func _run_tests() -> void:
 	var gameplay_recovery := SAVE_MANAGER.load_game()
 	_expect(float(gameplay_recovery.get("player_position", {}).get("x", -1.0)) == 99.0, "non-dictionary gameplay payload is rejected and valid backup is used")
 
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(100.0, ["shard_03"]))), "valid backup for unsupported gameplay schema fixture written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": [],
+		"gameplay_state": {"schema_version": 99}
+	})), "unsupported gameplay schema primary fixture written")
+	var unsupported_gameplay_recovery := SAVE_MANAGER.load_game()
+	_expect(float(unsupported_gameplay_recovery.get("player_position", {}).get("x", -1.0)) == 100.0, "unsupported gameplay schema primary is rejected and valid backup is recovered")
+
 	_expect(_write_text(SAVE_PATH, "{invalid primary"), "malformed primary fixture written")
 	_expect(_write_text(BACKUP_PATH, "{invalid backup"), "malformed backup fixture written")
 	_expect(SAVE_MANAGER.load_game().is_empty(), "malformed primary and backup fail closed")
