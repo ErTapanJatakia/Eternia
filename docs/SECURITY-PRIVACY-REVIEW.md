@@ -424,3 +424,12 @@ Artifact `15756205407`, 28,371,985 bytes; archive SHA-256 `3a1acdad5d7b90bd8b959
 Run #208 (`47165434939`) passed all 17 substantive workflow stages and cleanup. Regression coverage verifies valid-backup fallback for malformed inventory shape, non-boolean enemy alive state, region-inconsistent enemy health, out-of-bounds enemy coordinates and inconsistent level/XP threshold. Save writes reject progression values where the threshold does not match the level formula or XP is not below the threshold, preserving the existing primary bytes. Full gameplay, save, UI, localization, offline/privacy and Android export/manifest checks passed.
 
 Artifact `15755422169`, 28,373,147 bytes; archive SHA-256 `23612da27c09a178ff95609ed7c9379394ef1004ed93af86f598c92fb3dbf09e`. Debug validation APK only; not production-signed.
+
+
+## Run #210 — enemy health/alive consistency and full Android gate passed — 3 December 2026
+
+Run #210 (`47166264570`) passed all 17 substantive Android workflow stages and cleanup. Enemy save records are now required to keep `health > 0` consistent with `alive=true`; contradictory states are rejected on write and on primary-save load, allowing recovery of a valid backup. Regression tests verify byte-for-byte preservation of the primary on rejected writes and backup fallback on malformed primary records.
+
+All previous save/gameplay/UI/localization/offline/privacy and Android manifest checks passed. Manifest confirms `com.eternia.game`, `ETERNIA`, min SDK 24, target SDK 36, game category, `isGame=true`, landscape orientation, launcher alias/icon and no INTERNET permission.
+
+Artifact `15756586821`, 28,373,436 bytes; archive SHA-256 `6b7aaea350983453f389c8dbbf80ea98a066ab418c2ef966ecc5849257025997`; APK SHA-256 `1f023c862b99fcd38b929443e94c349487d257d2250eee91d3b768226c17b5f7`. Debug validation APK only; not production-signed.
