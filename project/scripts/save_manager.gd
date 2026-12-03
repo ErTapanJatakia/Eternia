@@ -100,9 +100,8 @@ static func _read_valid_payload(path: String) -> Dictionary:
 		return {}
 	if not _is_number(position_data.get("x")) or not _is_number(position_data.get("y")):
 		return {}
-	for shard_id in shard_data:
-		if not (shard_id is String):
-			return {}
+	if not _is_valid_shard_list(shard_data):
+		return {}
 	var gameplay_data: Variant = payload.get("gameplay_state", {})
 	if version == 1:
 		payload["gameplay_state"] = {}
@@ -115,3 +114,16 @@ static func _is_number(value: Variant) -> bool:
 	if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
 		return false
 	return is_finite(float(value))
+
+
+
+static func _is_valid_shard_list(shards: Array) -> bool:
+	if shards.size() > 5:
+		return false
+	var allowed_ids := ["shard_00", "shard_01", "shard_02", "shard_03", "shard_04"]
+	var seen: Dictionary = {}
+	for shard_id in shards:
+		if not (shard_id is String) or not allowed_ids.has(shard_id) or seen.has(shard_id):
+			return false
+		seen[shard_id] = true
+	return true
