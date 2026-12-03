@@ -38,7 +38,7 @@ The current design does not require player identity, email address, phone number
 
 The current gameplay candidate writes progress automatically every 10 seconds while the world is active. It also requests a save when Android reports application pause, when the window close request is received, and when the main scene exits. Existing event-driven saves remain in place for meaningful state changes such as shard collection, combat, interaction, upgrades, healing and pause.
 
-This reduces routine progress loss without introducing a backend, network permission, account, analytics or third-party service. A sudden process kill, operating-system crash or power loss between autosave intervals can still lose the most recent unsaved interval; this is a residual limitation, not a guarantee of zero data loss. The autosave/lifecycle code is included in the current Android workflow run and remains subject to the scheduled phone/tablet acceptance.
+This reduces routine progress loss without introducing a backend, network permission, account, analytics or third-party service. A sudden process kill, operating-system crash or power loss between autosave intervals can still lose the most recent unsaved interval; this is a residual limitation, not a guarantee of zero data loss. The autosave/lifecycle code passed the complete Android workflow in Run #117 (47111399113), including the automated mobile input and stale-pointer regression; physical phone/tablet acceptance remains scheduled for 24:00 IST.
 
 ## 5. Known limitations and residual risks
 
@@ -57,9 +57,9 @@ This reduces routine progress loss without introducing a backend, network permis
 
 ## 7. Current assessment
 
-The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The automated offline/privacy policy test passed in earlier Android gate runs, including Run #95. The latest autosave/lifecycle code is under validation in Run #100. This document is an engineering review, not a formal security certification or legal privacy opinion.
+The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The offline/privacy policy, autosave and mobile lifecycle checks passed in Run #117 (47111399113) on commit 006700133f5665997eee68058f78d41121a18d23. This document is an engineering review, not a formal security certification or legal privacy opinion.
 
 
 ## Mobile input lifecycle
 
-When Android pauses the application or the desktop window loses focus, the joystick resets its held touch/mouse pointer and visual offset. The main scene also clears the player's virtual movement direction on application pause and resume. This prevents a held pointer from leaving movement latched after an interruption. The automated UI regression exercises stale-pointer cleanup; the latest lifecycle follow-up still requires a fresh CI run and the scheduled physical acceptance.
+When Android pauses the application or the desktop window loses focus, the joystick resets its held touch/mouse pointer and visual offset. The main scene also clears the player's virtual movement direction on application pause and resume. This prevents a held pointer from leaving movement latched after an interruption. The automated UI regression and lifecycle follow-up passed in Run #117; the scheduled physical acceptance remains outstanding.
