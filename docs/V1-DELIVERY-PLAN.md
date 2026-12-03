@@ -27,7 +27,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
-| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; PR #8 compact landscape automation passed in Run #175; final phone/tablet acceptance pending | 915×412 responsive layout regression covers title-menu visibility and joystick/utility-control separation; one comprehensive physical acceptance remains scheduled for 24:00 IST |
+| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact layout implementation committed; actual 915×412 automation pending Run #177; final phone/tablet acceptance pending | 915×412 responsive layout regression covers title-menu visibility and joystick/utility-control separation; one comprehensive physical acceptance remains scheduled for 24:00 IST |
 | E-007 | English (India) localization | Integrated; automated parity passed through Run #175 | English/Russian key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-008 | Russian localization | Integrated; automated parity passed through Run #175 | Russian/English key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-009 | Offline-only verification | Automated and baseline physical checks passed; final artifact recheck pending | Run #175 passed offline/privacy policy and packaged manifest audit; INTERNET permission absent |
@@ -45,7 +45,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-021 | Items, resources and economy | Core resource and upgrade economy integrated; broader economy pending | Continuum Dust, Shard Fragments, Field Rations, XP rewards and tiered upgrades implemented; trading/crafting breadth remains |
 | E-022 | Audio, music and sound effects | Pending | Original/procedural audio, settings and mute controls |
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
-| E-024 | Menus, settings and accessibility | Core menus/settings, modal navigation, focus restoration and responsive controls integrated; physical PR #8 acceptance pending | Escape/Android Back, focus return, pause isolation, settings persistence and compact 915×412 layout regression passed in Run #175; exact viewport fixture check is Run #176 |
+| E-024 | Menus, settings and accessibility | Core menus/settings, modal navigation, focus restoration and responsive controls integrated; physical PR #8 acceptance pending | Escape/Android Back, focus return, pause isolation and settings persistence passed; Run #175 compact-layout checks used the default viewport, Run #176 exposed this fixture defect, and Run #177 validates the corrected root-window resize |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation and recovery integrated; automated passes through Run #172 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; no existing save rewrite/migration |
 | E-027 | Security and privacy review | Baseline review documented; Run #175 offline/manifest gates passed; final release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
@@ -495,7 +495,7 @@ Artifact `15750960785`, size 28,362,696 bytes; archive SHA-256 `04745009bf46123d
 
 | # | Milestone | Status |
 |---:|---|---|
-| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Passed — Run #175 completed all 17 substantive workflow stages; compact-layout assertions passed |
+| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Implementation committed; Run #175's viewport fixture was not actually resized; corrected in test commit `5cd33c8b1f8651d2014e010c588147f6ab7953e4`; Run #177 pending |
 
 Source commit `3a0c7e88a225c4ab689cf6d39cd42714610b0f48` now adapts title-menu vertical spacing to viewport height and shifts the top utility-control cluster away from a left-side joystick on compact landscape layouts. Regression commit `4a0679fb4292eb24cc119f43a7c219e6085e18e6` exercises a 915×412 viewport, all four title-menu controls, both joystick sides, utility-control intersections and viewport containment. Run #174 (`47153735964`) is in progress; no pass is claimed yet.
 
@@ -516,9 +516,14 @@ Artifact `15751331161`, size 28,364,407 bytes; archive SHA-256 `a588c8b1816983d2
 
 | # | Milestone | Status |
 |---:|---|---|
-| 104 | Assert that the automated compact-layout fixture actually applies 915×412 dimensions and verify utility-control containment for both joystick sides | Implemented exact viewport-dimension assertion, title-menu mutual non-overlap and right-side utility viewport containment; Run #176 pending |
+| 104 | Assert that the automated compact-layout fixture actually applies 915×412 dimensions and verify utility-control containment for both joystick sides | Run #176 proved Viewport.size did not resize root window; test now resizes root Window.size; Run #177 pending |
 
 
 ## Integration tracker update — milestone 104 — compact viewport fixture precision — 3 December 2026
 
 The compact landscape test now asserts the root viewport actually reports exactly 915×412 after resize, checks all title-menu controls against one another for overlap, and verifies right-side utility controls remain horizontally inside the viewport. Test commit `5ea15a13905394238b4b4cc3530d671ed0a7a04f`. Fresh Android workflow Run #176 (`47154491771`) is pending; no pass is claimed yet.
+
+
+## Run #176 — compact viewport fixture correction — 3 December 2026
+
+Run #176 (`47154491771`) passed import/startup, save recovery, gameplay validation and bounds, then failed the new exact 915×412 assertion. The headless test environment did not apply the requested size change through the root `Viewport.size` property. This exposed a false-positive risk in Run #175: its earlier layout assertions passed, but the viewport remained at its default dimensions, so Run #175 does not validate the compact-phone geometry. The test now resizes the root `Window.size` directly and checks the resulting visible viewport. Test commit `5cd33c8b1f8651d2014e010c588147f6ab7953e4`; Run #177 (`47154938210`) is the fresh full Android workflow. No 915×412 pass is claimed until Run #177 succeeds.
