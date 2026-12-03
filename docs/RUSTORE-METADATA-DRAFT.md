@@ -23,7 +23,7 @@
 
 Explore five fractured realms in an offline action RPG.
 
-<text>Character count: 56 / 80 maximum.</text>
+Character count: 55 / 80 maximum.
 
 **Full description**
 
