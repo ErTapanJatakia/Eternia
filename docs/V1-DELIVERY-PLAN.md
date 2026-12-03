@@ -871,3 +871,10 @@ Artifact `15756586821`, size 28,373,436 bytes; archive SHA-256 `6b7aaea350983453
 | 128 | Recover known-good backup for invalid inventory/enemy subfields and reject internally inconsistent level/XP progression values | Passed in Run #208 |
 | 129 | Reject enemy records where health and alive state contradict each other; verify valid-backup fallback and byte-preserving write rejection | Runtime `43506ec077cd25494abe3028033f4d19fc634727`; tests `d7e287ae5d77a2e5aaf71a7a1e74dccca93af672`; passed in Run #210 |
 | 130 | Latest full Android gate, packaged manifest audit and artifact integrity evidence | Passed in Run #210; artifact `15756586821`; APK SHA-256 `1f023c862b99fcd38b929443e94c349487d257d2250eee91d3b768226c17b5f7` |
+
+
+## Integration tracker update — milestone 131 — positive semantic-save acceptance — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 131 | Confirm semantic validation accepts a canonical level-12 progression state with formula-consistent XP threshold and valid live/defeated enemy records | Positive regression committed in `78391825d2fac9afbd2a3f19ff1a256eb612558f`; Run #211 (`47167108741`) in progress |
