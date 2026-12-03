@@ -564,3 +564,12 @@ Run #180 (`47156039222`) completed successfully on test commit `2268a44d97fbf09d
 Save recovery/legacy compatibility, gameplay validation/bounds, responsive/modal controls, localization parity, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload all passed.
 
 Artifact `15751677609`, size 28,365,928 bytes; archive SHA-256 `389f094c4cad027c3eba21149b2c9490f1de6dac088c6976c24043b1adc4a723`; expires 10 December 2026. Manifest checks verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
+
+
+## Integration tracker update — milestone 106 — bilingual privacy policy engineering draft — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 106 | Prepare technical privacy policy in English and Russian, grounded in current offline implementation | Draft prepared at `docs/PRIVACY-POLICY-DRAFT.md`; publisher/legal review, contact details and production artifact re-audit pending |
+
+The draft is deliberately not publication-ready and retains placeholders for the legal publisher identity, privacy contact, effective date and any required postal address. No legal claim or publisher identity has been invented.
