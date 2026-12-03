@@ -128,3 +128,8 @@ The UI test suite now covers the Android Back key separately from Escape, includ
 ## 13. Android Back-key regression validation — 3 December 2026
 
 Run #135 (`47118608936`) passed all 17 substantive workflow stages on test commit `cc7157224c3c74fcb967484e1b7f81741af589ea`. This validates Android Back dismissal of the inventory overlay, pause-menu entry/resume, and focus restoration, alongside save recovery, gameplay bounds, responsive/modal UI, localization, offline/privacy, Android export and APK manifest audit. Artifact `15728030576` (28,113,131 bytes), archive digest `sha256:63b8265383b1dd655c712f7b0e3b5ceff95cd071cbd9144154639ec3d85a634c`, expires 10 December 2026. A subsequent test-only commit `8ec5ae2f1312137d88da62b0b54bafb4d8deb63d` adds Android Back handling for the quest journal and verifies key-release and key-echo events do not dismiss it; fresh CI validation is pending.
+
+
+## 14. Android Back journal and key-event edge-case validation — 3 December 2026
+
+Run #136 (`47120647641`) passed all 17 substantive workflow stages on test commit `8ec5ae2f1312137d88da62b0b54bafb4d8deb63d`. The UI regression now verifies Android Back dismisses the quest journal, resumes the game tree and restores focus to the journal HUD control; Back key-release and key-echo events leave the journal open. The same run revalidated startup, save recovery/legacy compatibility, gameplay validation and bounds, responsive/modal UI, localization parity, offline/privacy checks, Android debug export, manifest audit and artifact upload. Artifact `15730245909`, 28,113,619 bytes; archive digest `sha256:c8b041dc0b6f28a69411fa7665d169b19027d2e68f9aa4a597e44f03a10cd098`; expires 10 December 2026. This is a debug validation artifact, not the production-signed release build.
