@@ -15,9 +15,9 @@
 
 ## Local persistence
 - Save path: `user://eternia_save.json`.
-- Base save manager envelope remains versioned; gameplay progression schema is version 3.
+- Outer save-manager envelope schema is version 2; gameplay progression schema is version 4.
 - Stored data includes player position, collected shard identifiers, timestamp, RPG progression, health, inventory and encounter state.
-- Loading validates JSON shape and schema before applying data. Invalid or incompatible files are ignored rather than executed.
+- Primary and backup files share structural validation for schema version, finite numeric player coordinates, string shard identifiers and dictionary gameplay state. Invalid primary data falls back only to a valid backup; malformed or unsupported payloads fail closed.
 - No personal data is collected; save data remains on-device.
 
 ## Localization
@@ -36,7 +36,7 @@ All progress must remain local and versioned. No online services, tracking, adve
 - Five named regions are defined: Verdant Reach, Frostveil, Ashen Dominion, Drowned Expanse and Celestial Divide.
 - Combat and progression are offline and deterministic. Defeated enemies grant XP, Continuum Dust and Shard Fragments; level-ups grant a Field Ration.
 - Save schema v2 persists region, player position, shards, quest stage, level/XP, inventory and enemy state.
-- Save writes use a temporary file and replacement, retaining a backup for recovery. Schema v1 saves remain readable and initialize the new RPG state at its safe default.
+- Save writes use a temporary file and verified backup staging before replacing the primary. Schema v1 outer-envelope saves remain readable and initialize the new RPG state at its safe default. Gameplay-state fields are type-checked and bounded before application; malformed inventory/enemy values use safe defaults or clamped limits.
 - English (India) and Russian resources now include region names, quest objectives, interaction/combat feedback and guide dialogue.
 
 This remains a first integrated RPG slice: region content uses placeholder geometry and shared enemy archetypes. It is not yet a content-complete RPG. Original region art, character animation, distinct enemy behaviours, dialogue branching, full quest journal, equipment UI, balanced progression, audio and broad device performance work remain in the v1 register.
@@ -86,11 +86,13 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - The feature remains offline and uses the existing region catalog and localization files.
 
 
-## Save payload validation hardening (PR #8 candidate)
+## Save payload and gameplay-state validation hardening (PR #8 candidate)
 
 - Primary and backup save files now pass through the same structural validation before gameplay state is applied.
 - The envelope schema version, player-position numeric coordinates, collected-shard array element types and gameplay-state dictionary are validated.
 - Invalid primary payloads fall back to a structurally valid backup; invalid backups are rejected safely.
 - Backup rotation stages a fresh backup before replacing the previous backup and refuses to replace the primary save if backup staging or rotation fails.
 - Legacy envelope schema v1 still initializes gameplay state to an empty dictionary. The outer save envelope remains schema v2 and gameplay state remains schema v4.
+- Gameplay-state loading validates numeric schema/version fields, clamps progression and resource values, checks enemy health/alive fields and bounds persisted enemy coordinates. Invalid field types fall back to deterministic regional defaults.
+- Headless regression harnesses cover backup recovery/rotation, legacy envelope compatibility, malformed primary/backup payloads, unsupported future schemas, gameplay-state bounds and valid-state preservation.
 - Validation is local and does not rewrite, migrate or delete existing save data.
