@@ -1,8 +1,7 @@
 extends RefCounted
-## Data-driven, fully local RPG state for the five regions of the Shattered Continuum.
-## Rendering and input are owned by main.gd; this object owns progression and validation.
+## Offline RPG state, encounters and progression. All simulation remains local.
 
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const REGIONS := [
 	{"id":"verdant","name_key":"region_verdant","description_key":"region_verdant_desc","npc_key":"npc_lyra","npc_position":Vector2(340, 330),"enemy_positions":[Vector2(560, 300),Vector2(780, 470),Vector2(930, 280)]},
 	{"id":"frostveil","name_key":"region_frostveil","description_key":"region_frostveil_desc","npc_key":"npc_kael","npc_position":Vector2(300, 300),"enemy_positions":[Vector2(520, 270),Vector2(760, 440),Vector2(980, 300)]},
@@ -11,10 +10,17 @@ const REGIONS := [
 	{"id":"celestial","name_key":"region_celestial","description_key":"region_celestial_desc","npc_key":"npc_orin","npc_position":Vector2(300, 330),"enemy_positions":[Vector2(540, 300),Vector2(770, 460),Vector2(980, 300)]}
 ]
 
+const PLAYER_MAX_HEALTH := 100
+const ENEMY_AGGRO_RANGE := 290.0
+const ENEMY_ATTACK_RANGE := 46.0
+const PLAYER_ATTACK_RANGE := 96.0
+
 var region_index := 0
 var level := 1
 var xp := 0
 var xp_to_next := 100
+var player_health := PLAYER_MAX_HEALTH
+var attack_cooldown := 0.0
 var inventory: Dictionary = {"continuum_dust": 0, "field_ration": 2, "shard_fragment": 0}
 var quest_stage := 0
 var enemies: Array[Dictionary] = []
@@ -33,6 +39,8 @@ func start_new_journey() -> void:
 	level = 1
 	xp = 0
 	xp_to_next = 100
+	player_health = PLAYER_MAX_HEALTH
+	attack_cooldown = 0.0
 	inventory = {"continuum_dust": 0, "field_ration": 2, "shard_fragment": 0}
 	quest_stage = 0
 	defeated_total = 0
@@ -43,12 +51,42 @@ func _spawn_enemies() -> void:
 	enemies.clear()
 	var positions: Array = REGIONS[region_index].enemy_positions
 	for i in range(positions.size()):
-		enemies.append({"position": positions[i], "health": 2 + region_index, "max_health": 2 + region_index, "alive": true, "kind": "riftling"})
+		var health := 2 + region_index
+		enemies.append({
+			"position": positions[i],
+			"health": health,
+			"max_health": health,
+			"alive": true,
+			"kind": "riftling",
+			"attack_timer": 0.0
+		})
 
 
-func update_world(_player_position: Vector2, _delta: float) -> void:
-	# Reserved for deterministic, offline world simulation; no background timers or network calls.
-	pass
+func update_world(player_position: Vector2, delta: float) -> bool:
+	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	var defeated_player := false
+	for i in range(enemies.size()):
+		var enemy: Dictionary = enemies[i]
+		if not bool(enemy.get("alive", false)):
+			continue
+		var enemy_position: Vector2 = enemy.get("position", Vector2.ZERO)
+		var distance := enemy_position.distance_to(player_position)
+		var attack_timer := maxf(0.0, float(enemy.get("attack_timer", 0.0)) - delta)
+		if distance <= ENEMY_AGGRO_RANGE and distance > ENEMY_ATTACK_RANGE:
+			var direction := (player_position - enemy_position).normalized()
+			enemy_position += direction * (42.0 + region_index * 5.0) * delta
+			enemy["position"] = enemy_position
+		elif distance <= ENEMY_ATTACK_RANGE and attack_timer <= 0.0:
+			player_health = maxi(0, player_health - (7 + region_index * 2))
+			attack_timer = 1.25
+			if player_health <= 0:
+				player_health = 40
+				_spawn_enemies()
+				defeated_player = true
+				break
+		enemy["attack_timer"] = attack_timer
+		enemies[i] = enemy
+	return defeated_player
 
 
 func interact(player_position: Vector2) -> Dictionary:
@@ -76,12 +114,16 @@ func interact(player_position: Vector2) -> Dictionary:
 
 
 func attack(player_position: Vector2) -> Dictionary:
+	if attack_cooldown > 0.0:
+		return {"key":"attack_wait"}
+	attack_cooldown = 0.38
 	var nearest_index := -1
-	var nearest_distance := 88.0
+	var nearest_distance := PLAYER_ATTACK_RANGE
 	for i in range(enemies.size()):
-		if not enemies[i].alive:
+		if not bool(enemies[i].get("alive", false)):
 			continue
-		var distance: float = player_position.distance_to(enemies[i].position)
+		var enemy_position: Vector2 = enemies[i].position
+		var distance := player_position.distance_to(enemy_position)
 		if distance < nearest_distance:
 			nearest_distance = distance
 			nearest_index = i
@@ -101,10 +143,20 @@ func attack(player_position: Vector2) -> Dictionary:
 	return {"key":"enemy_hit", "health":enemies[nearest_index].health}
 
 
+func use_field_ration() -> Dictionary:
+	if int(inventory.get("field_ration", 0)) <= 0:
+		return {"key":"no_rations"}
+	if player_health >= PLAYER_MAX_HEALTH:
+		return {"key":"health_full"}
+	inventory.field_ration -= 1
+	player_health = mini(PLAYER_MAX_HEALTH, player_health + 40)
+	return {"key":"ration_used", "health":player_health}
+
+
 func _living_enemies() -> int:
 	var count := 0
 	for enemy in enemies:
-		if enemy.alive:
+		if bool(enemy.get("alive", false)):
 			count += 1
 	return count
 
@@ -121,9 +173,12 @@ func _add_xp(amount: int) -> void:
 func to_dict() -> Dictionary:
 	var enemy_data: Array[Dictionary] = []
 	for enemy in enemies:
+		var position: Vector2 = enemy.get("position", Vector2.ZERO)
 		enemy_data.append({
 			"health": int(enemy.health),
-			"alive": bool(enemy.alive)
+			"alive": bool(enemy.alive),
+			"x": position.x,
+			"y": position.y
 		})
 	return {
 		"schema_version": SAVE_VERSION,
@@ -131,6 +186,7 @@ func to_dict() -> Dictionary:
 		"level": level,
 		"xp": xp,
 		"xp_to_next": xp_to_next,
+		"player_health": player_health,
 		"inventory": inventory.duplicate(true),
 		"quest_stage": quest_stage,
 		"defeated_total": defeated_total,
@@ -139,16 +195,20 @@ func to_dict() -> Dictionary:
 
 
 func load_state(data: Dictionary) -> void:
-	if data.is_empty() or int(data.get("schema_version", 0)) != SAVE_VERSION:
+	var saved_version := int(data.get("schema_version", 0))
+	if data.is_empty() or saved_version < 2 or saved_version > SAVE_VERSION:
 		start_new_journey()
 		return
 	region_index = clampi(int(data.get("region_index", 0)), 0, REGIONS.size() - 1)
 	level = clampi(int(data.get("level", 1)), 1, 99)
 	xp = clampi(int(data.get("xp", 0)), 0, 100000)
 	xp_to_next = clampi(int(data.get("xp_to_next", 100)), 100, 10000)
+	player_health = clampi(int(data.get("player_health", PLAYER_MAX_HEALTH)), 1, PLAYER_MAX_HEALTH)
 	quest_stage = clampi(int(data.get("quest_stage", 0)), 0, 2)
 	defeated_total = clampi(int(data.get("defeated_total", 0)), 0, 100000)
+	attack_cooldown = 0.0
 	var saved_inventory: Variant = data.get("inventory", {})
+	inventory = {"continuum_dust":0, "field_ration":2, "shard_fragment":0}
 	if saved_inventory is Dictionary:
 		for item_id in inventory.keys():
 			inventory[item_id] = clampi(int(saved_inventory.get(item_id, inventory[item_id])), 0, 999999)
@@ -157,5 +217,10 @@ func load_state(data: Dictionary) -> void:
 	if saved_enemies is Array:
 		for i in range(mini(saved_enemies.size(), enemies.size())):
 			if saved_enemies[i] is Dictionary:
-				enemies[i].health = clampi(int(saved_enemies[i].get("health", enemies[i].health)), 0, int(enemies[i].max_health))
-				enemies[i].alive = bool(saved_enemies[i].get("alive", enemies[i].alive)) and enemies[i].health > 0
+				var saved_enemy: Dictionary = saved_enemies[i]
+				enemies[i].health = clampi(int(saved_enemy.get("health", enemies[i].health)), 0, int(enemies[i].max_health))
+				enemies[i].alive = bool(saved_enemy.get("alive", enemies[i].alive)) and enemies[i].health > 0
+				if saved_version >= 3:
+					var saved_x := clampf(float(saved_enemy.get("x", enemies[i].position.x)), 28.0, 1252.0)
+					var saved_y := clampf(float(saved_enemy.get("y", enemies[i].position.y)), 155.0, 692.0)
+					enemies[i].position = Vector2(saved_x, saved_y)
