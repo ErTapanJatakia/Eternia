@@ -278,3 +278,8 @@ Run #175 (`47154033879`) passed all 17 substantive Android workflow stages on te
 ## Compact viewport fixture precision — 3 December 2026
 
 The responsive UI regression has been strengthened to assert the test viewport reports exactly 915×412 after resizing, verify title-menu controls do not overlap one another, and check that right-side utility controls remain inside the viewport. Test commit `5ea15a13905394238b4b4cc3530d671ed0a7a04f`; fresh workflow Run #176 (`47154491771`) is pending.
+
+
+## Compact viewport test fixture correction — 3 December 2026
+
+Run #176 (`47154491771`) failed the exact 915×412 viewport assertion because setting the root `Viewport.size` did not resize the headless root window. This means Run #175's compact-layout assertions ran at the default viewport and must not be represented as phone-size validation. The test now resizes the root `Window.size` directly and asserts the visible viewport dimensions. Test commit `5cd33c8b1f8651d2014e010c588147f6ab7953e4`; Run #177 (`47154938210`) is pending. The compact-phone layout remains unvalidated until that run passes.
