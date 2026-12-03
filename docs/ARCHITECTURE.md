@@ -60,10 +60,19 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - A quest-journal data projection exposes current region, objective key, remaining enemies, total defeats and regional progress for the next UI iteration.
 
 
-## Inventory and quest journal interface (PR #5 candidate)
+## Inventory and quest journal interface (PR #5 merged)
 
 - The game HUD exposes dedicated Inventory and Quest Journal overlays without replacing the existing touch controls or upgrade actions.
 - Inventory view presents Continuum Dust, Shard Fragments, Field Rations, weapon/armour tiers, next upgrade costs and the gameplay effects of each upgrade. Existing upgrade controls remain available on the HUD.
 - Quest Journal view projects the current region, current objective, remaining enemies, total defeats, region count/progress and Continuum Shard recovery progress from the local gameplay state.
 - Both overlays are localized for en-IN and ru-RU, remain local/offline, and do not introduce new save fields or destructive data migrations.
 - Responsive overlay sizing is calculated from the current viewport; device acceptance remains required for this new UI.
+
+
+## Regional world environments (PR #6 candidate)
+
+- The five existing regions now have distinct procedural environment treatments drawn at runtime: woodland trail and canopy clusters, frozen river and ice spires, volcanic fissures and basalt vents, flooded causeways and sunken columns, and floating sky-isles with constellation paths.
+- Each region uses a distinct encounter placement pattern. NPCs, enemies, portals and existing collectible markers remain part of the same local gameplay scene.
+- Environment geometry is decorative and non-blocking in this slice; movement bounds and touch controls are unchanged. No external art, network requests, new dependencies or paid services are introduced.
+- Gameplay save schema remains v4. Existing saved enemy coordinates remain authoritative when loading schema v3/v4 saves; new default encounter placements apply to fresh journeys and safe defaults.
+- This is a procedural visual differentiation milestone, not final original art/animation or collision-aware level design. Physical review is required for contrast, touch-area clearance and readable gameplay on phone/tablet.
