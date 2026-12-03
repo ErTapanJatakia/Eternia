@@ -370,3 +370,10 @@ A successful save now clears the active-play HUD's previous localized save-failu
 ## RuStore submission requirements review — 3 December 2026
 
 Current official RuStore publishing guidance has been checked and recorded in `docs/RUSTORE-METADATA-DRAFT.md`: app-name/description limits, optional search tags, 512×512 PNG/JPG icon, minimum phone screenshot count, optional tablet screenshot requirements, digital signing and update signature/package continuity, version progression, developer contact and data-safety/sensitive-permission declarations. Age rating and game content labels remain owner-controlled. Recheck the Console at submission because platform requirements can change.
+
+
+## Run #192 — stale save-error reset and full Android gate passed — 3 December 2026
+
+Run #192 (`47158899537`) passed all 17 substantive workflow stages and both post-job cleanup steps on test commit `3d7a303982e247195f67a00d14f49e5e2737e239`. The test restored the blocked save destination, resumed gameplay, confirmed a successful save clears the stale localized HUD failure notice, then re-paused and completed Save & Return. Save recovery, gameplay, responsive/localized UI, localization, offline/privacy, Android export and manifest audit passed.
+
+Artifact `15753166252`, 28,368,895 bytes; archive SHA-256 `a43afc4ee0432b8658adfc5ded270257a7b83a65d6e555a257259bd5af6c1faf`; expires 10 December 2026. Debug validation APK only; not production-signed.
