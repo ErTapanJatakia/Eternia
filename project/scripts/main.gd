@@ -630,13 +630,145 @@ func _exit_tree() -> void:
 	_save_game()
 
 
+
+func _draw_region_environment(bounds: Vector2) -> void:
+	var region_index: int = int(gameplay.region_index)
+	var verdant := Color(0.035, 0.105, 0.075)
+	var frost := Color(0.055, 0.105, 0.17)
+	var ashen := Color(0.13, 0.055, 0.045)
+	var drowned := Color(0.025, 0.095, 0.12)
+	var celestial := Color(0.055, 0.045, 0.14)
+	var ground: Color = [verdant, frost, ashen, drowned, celestial][clampi(region_index, 0, 4)]
+	draw_rect(Rect2(Vector2.ZERO, bounds), ground, true)
+
+	match region_index:
+		0:
+			# Verdant Reach: winding woodland trail, clearings and clustered canopy.
+			var trail := PackedVector2Array([
+				Vector2(0, 515), Vector2(190, 455), Vector2(360, 475),
+				Vector2(520, 390), Vector2(700, 410), Vector2(860, 325),
+				Vector2(1050, 345), Vector2(bounds.x, 285),
+				Vector2(bounds.x, 385), Vector2(1060, 445), Vector2(880, 430),
+				Vector2(710, 515), Vector2(530, 490), Vector2(365, 565),
+				Vector2(170, 550), Vector2(0, 610)
+			])
+			draw_colored_polygon(trail, Color(0.22, 0.19, 0.11, 0.78))
+			draw_polyline(PackedVector2Array([Vector2(0, 515), Vector2(190, 455), Vector2(360, 475), Vector2(520, 390), Vector2(700, 410), Vector2(860, 325), Vector2(1050, 345), Vector2(bounds.x, 285)]), Color(0.48, 0.42, 0.25, 0.8), 5.0)
+			for point in [Vector2(90, 235), Vector2(205, 345), Vector2(430, 235), Vector2(620, 275), Vector2(830, 220), Vector2(1080, 220), Vector2(1160, 560), Vector2(930, 585), Vector2(420, 625), Vector2(180, 625)]:
+				_draw_tree_cluster(point, 1.0)
+			for point in [Vector2(460, 315), Vector2(740, 570), Vector2(1000, 505)]:
+				draw_circle(point, 36.0, Color(0.22, 0.38, 0.23, 0.22))
+		1:
+			# Frostveil: frozen river crossing, snow shelves and blue ice spires.
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(0, 360), Vector2(210, 300), Vector2(390, 350),
+				Vector2(570, 285), Vector2(760, 340), Vector2(930, 275),
+				Vector2(bounds.x, 320), Vector2(bounds.x, 410),
+				Vector2(930, 375), Vector2(760, 440), Vector2(570, 375),
+				Vector2(390, 445), Vector2(210, 390), Vector2(0, 445)
+			]), Color(0.18, 0.42, 0.55, 0.62))
+			draw_polyline(PackedVector2Array([Vector2(0, 360), Vector2(210, 300), Vector2(390, 350), Vector2(570, 285), Vector2(760, 340), Vector2(930, 275), Vector2(bounds.x, 320)]), Color(0.56, 0.78, 0.88, 0.75), 4.0)
+			draw_polyline(PackedVector2Array([Vector2(0, 445), Vector2(210, 390), Vector2(390, 445), Vector2(570, 375), Vector2(760, 440), Vector2(930, 375), Vector2(bounds.x, 410)]), Color(0.56, 0.78, 0.88, 0.55), 4.0)
+			for point in [Vector2(130, 235), Vector2(370, 560), Vector2(650, 220), Vector2(890, 555), Vector2(1120, 220)]:
+				_draw_crystal_cluster(point, 1.0)
+			for x in range(80, int(bounds.x), 190):
+				draw_arc(Vector2(x, 610), 42.0, PI, TAU, 32, Color(0.72, 0.85, 0.92, 0.28), 3.0)
+		2:
+			# Ashen Dominion: fractured lava seams, scorched ground and basalt vents.
+			for x in [170.0, 465.0, 760.0, 1060.0]:
+				var fissure := PackedVector2Array([
+					Vector2(x - 18, 145), Vector2(x + 12, 250), Vector2(x - 8, 345),
+					Vector2(x + 28, 445), Vector2(x - 2, 570), Vector2(x + 22, 720),
+					Vector2(x + 48, 720), Vector2(x + 22, 565), Vector2(x + 52, 445),
+					Vector2(x + 18, 345), Vector2(x + 42, 250), Vector2(x + 8, 145)
+				])
+				draw_colored_polygon(fissure, Color(0.68, 0.19, 0.055, 0.58))
+				draw_line(Vector2(x + 5, 155), Vector2(x + 25, 705), Color(1.0, 0.48, 0.12, 0.5), 3.0)
+			for point in [Vector2(300, 250), Vector2(590, 570), Vector2(900, 235), Vector2(1120, 560)]:
+				draw_circle(point, 54.0, Color(0.025, 0.025, 0.03, 0.42))
+				draw_arc(point, 52.0, 0.0, TAU, 64, Color(0.62, 0.24, 0.12, 0.72), 5.0)
+				draw_arc(point, 34.0, 0.0, TAU, 48, Color(0.95, 0.39, 0.09, 0.45), 3.0)
+			for point in [Vector2(120, 300), Vector2(390, 480), Vector2(690, 230), Vector2(980, 470)]:
+				_draw_basalt_vent(point, 1.0)
+		3:
+			# Drowned Expanse: flooded channels, stone causeways and sunken ruins.
+			draw_colored_polygon(PackedVector2Array([
+				Vector2(0, 265), Vector2(220, 225), Vector2(360, 285),
+				Vector2(520, 250), Vector2(680, 305), Vector2(850, 255),
+				Vector2(1030, 300), Vector2(bounds.x, 260), Vector2(bounds.x, 355),
+				Vector2(1030, 390), Vector2(850, 345), Vector2(680, 395),
+				Vector2(520, 340), Vector2(360, 380), Vector2(220, 325), Vector2(0, 360)
+			]), Color(0.08, 0.32, 0.39, 0.68))
+			draw_polyline(PackedVector2Array([Vector2(0, 265), Vector2(220, 225), Vector2(360, 285), Vector2(520, 250), Vector2(680, 305), Vector2(850, 255), Vector2(1030, 300), Vector2(bounds.x, 260)]), Color(0.28, 0.62, 0.66, 0.65), 4.0)
+			draw_polyline(PackedVector2Array([Vector2(0, 360), Vector2(220, 325), Vector2(360, 380), Vector2(520, 340), Vector2(680, 395), Vector2(850, 345), Vector2(1030, 390), Vector2(bounds.x, 355)]), Color(0.28, 0.62, 0.66, 0.5), 4.0)
+			for point in [Vector2(160, 520), Vector2(430, 205), Vector2(700, 555), Vector2(1010, 500)]:
+				_draw_ruin_column(point, 1.0)
+			for x in range(100, int(bounds.x), 220):
+				draw_arc(Vector2(x, 590), 48.0, 0.0, PI, 36, Color(0.32, 0.72, 0.75, 0.38), 2.0)
+		4:
+			# Celestial Divide: floating isles, starfield and fractured constellation paths.
+			for point in [Vector2(150, 240), Vector2(390, 510), Vector2(670, 235), Vector2(920, 505), Vector2(1130, 245)]:
+				draw_circle(point, 66.0, Color(0.19, 0.17, 0.39, 0.42))
+				draw_arc(point, 68.0, 0.0, TAU, 64, Color(0.55, 0.49, 0.84, 0.58), 3.0)
+				draw_colored_polygon(PackedVector2Array([
+					point + Vector2(-48, 24), point + Vector2(-28, 48),
+					point + Vector2(22, 55), point + Vector2(48, 24),
+					point + Vector2(15, 38), point + Vector2(-22, 36)
+				]), Color(0.28, 0.24, 0.48, 0.72))
+			var stars := [Vector2(90, 205), Vector2(260, 580), Vector2(500, 210), Vector2(600, 590), Vector2(820, 190), Vector2(1040, 590), Vector2(1190, 430), Vector2(330, 300), Vector2(760, 430)]
+			for star in stars:
+				draw_circle(star, 3.5, Color(0.85, 0.83, 1.0, 0.78))
+			draw_polyline(PackedVector2Array([Vector2(150, 240), Vector2(330, 300), Vector2(500, 210), Vector2(670, 235), Vector2(820, 190), Vector2(1130, 245)]), Color(0.56, 0.52, 0.88, 0.42), 2.0)
+			draw_polyline(PackedVector2Array([Vector2(330, 300), Vector2(390, 510), Vector2(600, 590), Vector2(920, 505), Vector2(1040, 590)]), Color(0.56, 0.52, 0.88, 0.32), 2.0)
+
+
+func _draw_tree_cluster(center: Vector2, scale: float) -> void:
+	draw_circle(center + Vector2(0, 12 * scale), 18.0 * scale, Color(0.025, 0.045, 0.035, 0.8))
+	draw_rect(Rect2(center + Vector2(-4, 3) * scale, Vector2(8, 24) * scale), Color(0.25, 0.16, 0.09))
+	draw_circle(center + Vector2(-10, -8) * scale, 18.0 * scale, Color(0.12, 0.29, 0.17))
+	draw_circle(center + Vector2(10, -12) * scale, 20.0 * scale, Color(0.17, 0.36, 0.2))
+	draw_circle(center + Vector2(0, -25) * scale, 19.0 * scale, Color(0.21, 0.42, 0.23))
+
+
+func _draw_crystal_cluster(center: Vector2, scale: float) -> void:
+	for offset in [Vector2(-16, 8), Vector2(0, -12), Vector2(16, 8)]:
+		var point: Vector2 = center + offset * scale
+		draw_colored_polygon(PackedVector2Array([
+			point + Vector2(0, -28) * scale,
+			point + Vector2(12, 8) * scale,
+			point + Vector2(0, 18) * scale,
+			point + Vector2(-10, 8) * scale
+		]), Color(0.48, 0.78, 0.91, 0.72))
+		draw_line(point + Vector2(0, -24) * scale, point + Vector2(0, 12) * scale, Color(0.85, 0.96, 1.0, 0.72), 2.0)
+
+
+func _draw_basalt_vent(center: Vector2, scale: float) -> void:
+	var points := PackedVector2Array([
+		center + Vector2(-28, 18) * scale,
+		center + Vector2(-18, -12) * scale,
+		center + Vector2(-4, -22) * scale,
+		center + Vector2(8, -4) * scale,
+		center + Vector2(24, -14) * scale,
+		center + Vector2(30, 20) * scale
+	])
+	draw_colored_polygon(points, Color(0.12, 0.09, 0.085, 0.95))
+	draw_polyline(points, Color(0.48, 0.25, 0.16, 0.8), 3.0)
+	draw_circle(center, 7.0 * scale, Color(0.95, 0.3, 0.06, 0.72))
+
+
+func _draw_ruin_column(center: Vector2, scale: float) -> void:
+	draw_rect(Rect2(center + Vector2(-18, -36) * scale, Vector2(36, 72) * scale), Color(0.28, 0.39, 0.39, 0.86))
+	draw_rect(Rect2(center + Vector2(-24, -40) * scale, Vector2(48, 10) * scale), Color(0.48, 0.57, 0.53, 0.9))
+	draw_rect(Rect2(center + Vector2(-22, 28) * scale, Vector2(44, 10) * scale), Color(0.18, 0.29, 0.31, 0.9))
+
+
 func _draw() -> void:
 	var bounds := get_viewport_rect().size
-	draw_rect(Rect2(Vector2.ZERO, bounds), Color(0.035, 0.055, 0.09), true)
+	_draw_region_environment(bounds)
 	for x in range(0, int(bounds.x), 80):
-		draw_line(Vector2(x, 145), Vector2(x, bounds.y), Color(0.12, 0.19, 0.23, 0.32), 1.0)
+		draw_line(Vector2(x, 145), Vector2(x, bounds.y), Color(0.12, 0.19, 0.23, 0.22), 1.0)
 	for y in range(160, int(bounds.y), 80):
-		draw_line(Vector2(0, y), Vector2(bounds.x, y), Color(0.12, 0.19, 0.23, 0.32), 1.0)
+		draw_line(Vector2(0, y), Vector2(bounds.x, y), Color(0.12, 0.19, 0.23, 0.22), 1.0)
 	for index in range(SHARD_POSITIONS.size()):
 		if not collected_shards.has("shard_%02d" % index):
 			var point: Vector2 = SHARD_POSITIONS[index]
@@ -650,12 +782,13 @@ func _draw() -> void:
 	var npc_position: Vector2 = gameplay.current_region.npc_position
 	draw_circle(npc_position, 24.0, Color(0.55, 0.72, 0.65))
 	draw_circle(npc_position + Vector2(0, -8), 11.0, Color(0.91, 0.78, 0.58))
-	draw_circle(Vector2(bounds.x - 55, bounds.y * 0.52), 30.0, Color(0.24, 0.55, 0.56, 0.38))
-	draw_arc(Vector2(bounds.x - 55, bounds.y * 0.52), 31.0, 0.0, TAU, 40, Color(0.55, 0.85, 0.78), 3.0)
+	var portal_color: Color = [Color(0.55, 0.85, 0.62), Color(0.55, 0.82, 0.96), Color(1.0, 0.42, 0.16), Color(0.28, 0.78, 0.82), Color(0.72, 0.62, 1.0)][clampi(int(gameplay.region_index), 0, 4)]
+	draw_circle(Vector2(bounds.x - 55, bounds.y * 0.52), 30.0, portal_color * Color(1, 1, 1, 0.38))
+	draw_arc(Vector2(bounds.x - 55, bounds.y * 0.52), 31.0, 0.0, TAU, 40, portal_color, 3.0)
 	for enemy in gameplay.enemies:
 		if enemy.alive:
 			var enemy_position: Vector2 = enemy.position
 			draw_circle(enemy_position, 20.0, Color(0.42, 0.14, 0.18))
 			draw_arc(enemy_position, 22.0, 0.0, TAU, 32, Color(0.91, 0.43, 0.32), 2.0)
-	draw_circle(Vector2(bounds.x * 0.72, bounds.y * 0.53), 110.0, Color(0.16, 0.24, 0.25, 0.22))
-	draw_arc(Vector2(bounds.x * 0.72, bounds.y * 0.53), 112.0, 0.0, TAU, 96, Color(0.49, 0.58, 0.43, 0.5), 2.0)
+	draw_circle(Vector2(bounds.x * 0.72, bounds.y * 0.53), 110.0, Color(0.16, 0.24, 0.25, 0.12))
+	draw_arc(Vector2(bounds.x * 0.72, bounds.y * 0.53), 112.0, 0.0, TAU, 96, Color(0.49, 0.58, 0.43, 0.32), 2.0)
