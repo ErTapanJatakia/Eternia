@@ -23,7 +23,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Done (debug) | Run #17 Android debug export passed; production export still E-029 |
+| E-002 | Godot Android export pipeline | In progress (post-merge regression) | Run #17 passed; post-merge Run #18 failed during Godot editor CSV reimport/crashed before export; failed job has been retried |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -89,7 +89,7 @@ The following are intentionally held rather than fabricated:
 | Stage | Status |
 |---|---|
 | GitHub source of truth | Operational |
-| Godot 4.7.2 Android debug export | Operational; Run #17 passed |
+| Godot 4.7.2 Android debug export | Regression under investigation; Run #17 passed, Run #18 failed during CSV reimport; failed job retry requested |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
 | Gate 0 local persistence | Physically passed |
