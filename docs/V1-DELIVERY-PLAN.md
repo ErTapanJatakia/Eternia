@@ -848,3 +848,26 @@ Artifact `15755422169`, size 28,373,147 bytes; archive SHA-256 `23612da27c09a178
 | # | Milestone | Status |
 |---:|---|---|
 | 129 | Reject enemy records where health and alive state contradict each other; verify valid-backup fallback and byte-preserving write rejection | Runtime `43506ec077cd25494abe3028033f4d19fc634727`; tests `d7e287ae5d77a2e5aaf71a7a1e74dccca93af672`; Run #209 pending |
+
+
+## Run #210 — enemy health/alive consistency and full Android gate passed — 3 December 2026
+
+Run #210 (`47166264570`) completed successfully: all 17 substantive Android workflow stages and post-job cleanup passed on source/test commit `d7e287ae5d77a2e5aaf71a7a1e74dccca93af672`.
+
+The new save-integrity regression verified:
+- Enemy records with health zero and alive=true are rejected.
+- Enemy records with positive health and alive=false are rejected.
+- Rejected writes preserve the existing primary save byte-for-byte.
+- Structurally valid primary envelopes with either contradictory enemy state are rejected and the known-good backup is recovered.
+
+All previous save recovery, semantic gameplay validation, gameplay/bounds, responsive/modal UI, English/Russian localization, offline/privacy, Android export and manifest suites passed.
+
+Manifest verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game category, `isGame=true`, landscape orientation, exported launcher alias, packaged icon and no INTERNET permission.
+
+Artifact `15756586821`, size 28,373,436 bytes; archive SHA-256 `6b7aaea350983453f389c8dbbf80ea98a066ab418c2ef966ecc5849257025997`; APK SHA-256 `1f023c862b99fcd38b929443e94c349487d257d2250eee91d3b768226c17b5f7`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+## Integration tracker update — milestone 130 — enemy health/alive consistency — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 130 | Reject impossible enemy alive/health combinations in writes and reads; recover a known-good backup and preserve existing primary bytes on rejected writes | Passed in Run #210 |
