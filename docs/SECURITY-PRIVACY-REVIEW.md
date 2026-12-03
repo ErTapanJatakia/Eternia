@@ -190,3 +190,15 @@ Run #151 (`47130637914`) completed successfully on source/test commit `eb6b273db
 The UI suite now verifies that right-side localized attack/interaction/ration controls are sized to their combined minimum width, do not intersect the joystick hit area, and remain inside viewport boundaries in both supported locales. It also verifies non-overlap between HUD language, Pause, progress and objective controls. Runtime changes: `d6830cb6eb08f532677e33400a38d4810333d8ca`, `6d04b0f64f14f804b86ee0262891b11fc30debef`; tests: `19aeec6301d885f38195e55fa8aa74abd13dc454`, `64de86b004b13f878d4e373c0c9c1edcfefb740c`, and SceneTree viewport helper correction `eb6b273dbd279489bd352d94c4920a41db409b4a`.
 
 Artifact `15733624167` (`eternia-gate0-debug-apk`), size 28,118,018 bytes, archive digest `sha256:e41356e172919d28bd2b70a69e18ad12c641b67c31685000b30a6b3b7a1a9d4c`; expires 10 December 2026. The packaged APK manifest audit passed: application ID `com.eternia.game` and label `ETERNIA` verified, `android.permission.INTERNET` absent. This is a debug validation APK, not a production-signed release. PR #8 remains open and unmerged pending the 24:00 IST comprehensive physical acceptance and final release gates.
+
+
+
+## Run #154 — backup-rotation I/O failure cleanup passed — 3 December 2026
+
+Run #154 (`47134881010`) completed successfully on current PR source/test commit `fb5eabae955b4ae671fa5c6568b73c3a7f7ef9af`. All 17 substantive Android workflow stages passed: toolchain setup, Godot import/startup, save recovery and legacy compatibility, gameplay-state validation, responsive/modal UI, English/Russian localization parity, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload.
+
+The save-manager follow-up closes a staged-file cleanup gap on backup-copy, staged-backup validation, backup-removal and backup-finalization failure paths. The new deterministic I/O-failure regression verified that an unreplaceable backup destination causes the save to fail safely, leaves the primary save byte-for-byte unchanged, and removes both staged primary and staged backup files. Existing backup recovery coverage continued to pass.
+
+Artifact: `15739956887` (`eternia-gate0-debug-apk`), 28,118,951 bytes; archive digest `sha256:db8765901d2f753c5ba86ac9303e0afb83a23ec0fd0dc6e37dc81f14c1df2dc5`; expires 10 December 2026. The packaged manifest audit passed with application ID `com.eternia.game`, application label `ETERNIA`, and no `android.permission.INTERNET`. This remains a debug validation APK, not a production-signed release.
+
+Runtime commit: `8a094ad61505889dcca8e822eb157a3d15a34355`. Test commits: `1a85cac480371fc20db0b3e2cb3fbfc2170e29a9` and `fb5eabae955b4ae671fa5c6568b73c3a7f7ef9af`. PR #8 remains open and unmerged pending the single 24:00 IST physical acceptance and remaining release gates.
