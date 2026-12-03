@@ -337,6 +337,11 @@ func _run_tests() -> void:
 		primary_restored = DirAccess.rename_absolute(ProjectSettings.globalize_path(PRESERVED_PATH), ProjectSettings.globalize_path(SAVE_PATH)) == OK
 	_expect(primary_restored, "original primary save is restored after save-failure injection")
 	_expect(_read_file_text(SAVE_PATH) == original_primary_text, "save-failure injection preserves the original primary bytes")
+	main.call("_toggle_pause")
+	_expect(not get_root().get_tree().paused, "player can resume after a failed save")
+	_expect(bool(main.call("_save_game")), "save succeeds after the blocked destination is restored")
+	_expect(main.get("notice_label").text != main.get("localization").text_for("save_failed"), "successful retry clears the stale active-play save error")
+	main.call("_toggle_pause")
 	main.call("_save_and_return")
 	_expect(not bool(main.get("world_active")) and not bool(main.get("paused")) and not get_root().get_tree().paused, "successful Save and Return retry returns safely to the title screen")
 	_expect(not SAVE_MANAGER.load_game().is_empty(), "successful Save and Return retry leaves a recoverable journey")
