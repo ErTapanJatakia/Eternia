@@ -381,4 +381,4 @@ Artifact `15753166252`, 28,368,895 bytes; archive SHA-256 `a43afc4ee0432b8658adf
 
 ## Android SDK level manifest gate — 3 December 2026
 
-Run #190's exported debug APK manifest reported minimum SDK 24 and target SDK 36. The Android workflow now asserts `sdkVersion:'24'` and `targetSdkVersion:'36'` in the exported APK's badging output. This prevents accidental minimum-SDK drift and records the compatibility level required by the store listing. Workflow change commit `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`; fresh full Run #194 pending.
+Run #190's exported debug APK manifest reported minimum SDK 24 and target SDK 36. The Android workflow now asserts `sdkVersion:'24'` and `targetSdkVersion:'36'` in the exported APK's badging output. This prevents accidental minimum-SDK drift and records the compatibility level required by the store listing. Workflow change commit `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`; fresh full Run #193 pending.
