@@ -282,3 +282,10 @@ The main UI regression now checks that diagonal virtual movement is normalized t
 ## Engineering checkpoint — 3 December 2026
 
 PR #8 remains the consolidated v1 candidate and is intentionally unmerged pending the single owner physical acceptance session at 24:00 IST. The most recent fully successful complete Android workflow remains Run #120 (47112742255); it validated the staged-save flush/read-back and cleanup work, but predates the exact staged-payload comparison and world-boundary regression additions. Run #126 (47115109160) failed at a whole-Dictionary read-back assertion after successful project import and startup; the assertion was corrected to validate the envelope schema, coordinates, shard identifiers, gameplay state and timestamp as separate fields in commit 40fc5fb778abf48f6a1efc2672f7cc2aefb14a98. A fresh full Android workflow is in progress for that correction. Do not treat Run #126 as a pass, and do not merge PR #8 until the fresh workflow and physical acceptance both pass.
+
+
+## Fresh CI and accessibility checkpoint — 3 December 2026
+
+Run #126 (47115759018) completed successfully on source commit 40fc5fb778abf48f6a1efc2672f7cc2aefb14a98. All 17 substantive workflow stages passed, including save recovery/legacy compatibility, gameplay validation and bounds, responsive UI/modal regression, localization parity, offline/privacy checks, Android APK export, manifest audit and artifact upload. Artifact ID 15725891110 (28,110,287 bytes), SHA-256 28a17129a68f1b1dac6405030bf045d1e09c83e52888a5c39736c7dc13535621, expires 10 December 2026.
+
+After that successful run, accessibility improvements were committed to PR #8: Escape/Back closes inventory/journal overlays, toggles the pause menu, and restores focus to the appropriate HUD/menu control; the main controller remains input-responsive while the scene tree is paused. The corresponding UI tests were added. Latest branch head is b3ef62f485a3cfef93bdad840891ab0e6c5c3cd8. No workflow run is currently associated with this head, so these latest changes remain unvalidated by CI. PR #8 remains open and unmerged pending fresh CI and the scheduled 24:00 IST physical acceptance.
