@@ -293,7 +293,10 @@ static func _is_finite_number(value: Variant) -> bool:
 static func _bounded_int(value: Variant, fallback: int, minimum: int, maximum: int) -> int:
 	if not _is_finite_number(value):
 		return fallback
-	return clampi(int(value), minimum, maximum)
+	var numeric_value := float(value)
+	if numeric_value != floorf(numeric_value):
+		return fallback
+	return clampi(int(numeric_value), minimum, maximum)
 
 
 static func _bounded_float(value: Variant, fallback: float, minimum: float, maximum: float) -> float:
