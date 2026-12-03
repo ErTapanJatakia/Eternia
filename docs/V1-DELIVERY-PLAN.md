@@ -33,8 +33,8 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-009 | Offline-only verification | Done for accepted integrated slice | Airplane-mode and offline behaviour physically confirmed; recheck final release candidate |
 | E-010 | Save/load and local persistence | Gameplay schema v4 physically accepted | PR #4 12/12 physical acceptance confirmed v3 migration defaults and v4 equipment tier persistence across force-stop/relaunch |
 | E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
-| E-012 | World map and exploration | In progress | Five-region route and eastern-gate transitions integrated; distinct layouts/biomes remain |
-| E-013 | Original world regions and environments | In progress | Five named regions and guide/enemy data integrated; original biome art and unique layouts remain |
+| E-012 | World map and exploration | In progress; procedural regional layout implemented on PR #6 candidate | Five distinct environment treatments and encounter placement patterns added; CI and device acceptance pending |
+| E-013 | Original world regions and environments | In progress; procedural regional environments implemented on PR #6 candidate | Woodland, ice, volcanic, drowned-ruin and celestial treatments added; final original art/animation remains |
 | E-014 | NPCs and interaction system | In progress | Per-region guide markers and proximity interaction integrated; richer NPC schedules/behaviours remain |
 | E-015 | Dialogue and narrative system | In progress | Localized guide dialogue and regional narrative prompts integrated; branching dialogue/journal remain |
 | E-016 | Combat mechanics | In progress | Range, cooldown, enemy health, pursuit and armour mitigation integrated; animation and balance polish remain |
@@ -97,9 +97,9 @@ The following are intentionally held rather than fabricated:
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
-| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory UI and quest journal UI merged |
-| Automated v1 regression | PR #5 Run #56 passed; main post-merge Run #57 in progress; final v1 regression pending |
-| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed by owner |
+| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory UI and quest journal UI merged; procedural regional environments on PR #6 candidate |
+| Automated v1 regression | PR #5 Run #56 and main Run #57 passed; PR #6 regional environment CI pending; final v1 regression pending |
+| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed by owner; PR #6 device acceptance pending |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
 
@@ -120,3 +120,8 @@ The branch `v1/equipment-crafting` added tiered weapon and armour upgrades funde
 ## Merged inventory and quest journal integration batch (PR #5)
 
 Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest Journal overlays. Inventory displays all current resource counts, Field Rations, weapon/armour tiers, next upgrade costs and upgrade effects. The journal displays current region/objective, living enemies, total defeats, regional progress and shard recovery. Existing gameplay save schema v4 is unchanged; the new interface reads the existing local state and quest-journal projection. Run #56 passed Android import, startup smoke test, APK export and artifact/checksum upload. The owner confirmed all nine physical acceptance checks on phone/tablet. PR #5 was squash-merged into `main` as `ee032e067fc0d4083cf768abf54e8ffe3969592f`. Main post-merge Android workflow Run #57 is in progress.
+
+
+## Regional world environments integration batch (PR #6 candidate)
+
+Branch `v1/regional-world-environments` adds five procedural regional treatments to the existing world renderer and gives each region a distinct three-enemy placement pattern. The environments are decorative/non-blocking in this milestone, preserve the existing controls and gameplay save schema v4, and use no external assets or services. The PR requires automated Android CI and owner physical acceptance before merge. Final original art, animation and collision-aware terrain remain broader v1 tasks.
