@@ -76,7 +76,7 @@ Perform one comprehensive phone/tablet session. Do not use a valuable existing s
 ## G. Offline and release candidate sanity
 
 - [ ] 49 — Enable airplane mode and verify the game remains fully playable without network access.
-- [ ] 50 — Confirm the tested APK is the same Run #180 artifact and reports package `com.eternia.game` / label `ETERNIA`.
+- [ ] 50 — Confirm the tested APK is the latest validated candidate and reports package `com.eternia.game`, label `ETERNIA`, minimum SDK 24 and target SDK 36.
 - [ ] 51 — Confirm no unexpected permission prompt or external account/login requirement appears.
 - [ ] 52 — Record any visual, performance, thermal, crash, save or usability issue for engineering follow-up.
 
