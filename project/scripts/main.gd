@@ -552,7 +552,6 @@ func _show_inventory() -> void:
 	_refresh_overlay_content()
 	_layout_interface()
 	overlay_close_button.grab_focus()
-	overlay_close_button.grab_focus()
 
 
 func _show_journal() -> void:
@@ -566,11 +565,18 @@ func _show_journal() -> void:
 	get_tree().paused = true
 	_refresh_overlay_content()
 	_layout_interface()
+	overlay_close_button.grab_focus()
 
 
-	if is_instance_valid(inventory_button):
-		inventory_button.grab_focus()
+func _close_overlay() -> void:
+	if not is_instance_valid(overlay_panel) or not overlay_panel.visible:
+		return
+	var return_focus: Control = journal_button if overlay_mode == "journal" else inventory_button
+	overlay_panel.visible = false
+	overlay_mode = ""
 	get_tree().paused = false
+	if is_instance_valid(return_focus):
+		return_focus.grab_focus()
 
 
 func _unhandled_input(event: InputEvent) -> void:
