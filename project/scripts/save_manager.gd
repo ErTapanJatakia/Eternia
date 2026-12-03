@@ -85,7 +85,13 @@ static func _read_valid_payload(path: String) -> Dictionary:
 	if parser.parse(file.get_as_text()) != OK or typeof(parser.data) != TYPE_DICTIONARY:
 		return {}
 	var payload: Dictionary = parser.data
-	var version := int(payload.get("schema_version", 0))
+	var version_value: Variant = payload.get("schema_version", 0)
+	if not _is_number(version_value):
+		return {}
+	var version_number := float(version_value)
+	if version_number != floorf(version_number):
+		return {}
+	var version := int(version_number)
 	if version < 1 or version > SAVE_VERSION:
 		return {}
 	var position_data: Variant = payload.get("player_position", {})
