@@ -665,9 +665,7 @@ func _process(_delta: float) -> void:
 		last_health = gameplay.player_health
 		_refresh_systems_text()
 		_save_game()
-	var bounds := get_viewport_rect().size
-	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
-	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
+	# PlayerController enforces world bounds immediately after movement.
 	for index in range(SHARD_POSITIONS.size()):
 		var shard_id := "shard_%02d" % index
 		if not collected_shards.has(shard_id) and player.position.distance_to(SHARD_POSITIONS[index]) < 42.0:
