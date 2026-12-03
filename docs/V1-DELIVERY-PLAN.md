@@ -250,3 +250,12 @@ Artifact ID `15720082924`, size 28,106,291 bytes, SHA-256 `fc86ef6842220ad2dbe37
 The validated economy assertions include XP threshold progression and level-up ration rewards, weapon/armour upgrade eligibility and material deductions, insufficient-material rejection, field-ration healing, full-health ration preservation and empty-ration rejection.
 
 A further test-only expansion now covers maximum equipment-tier rejection, armour material deductions, multiple level-ups from one XP grant, and enemy defeat rewards (XP, Continuum Dust, Shard Fragments and defeat counter). These additions are committed in `748e888d11eb97de31b0a61869754b423e57905f` and await a fresh workflow run.
+
+
+## Further economy and dual-side joystick regression expansion — 3 December 2026
+
+After Run #111 passed, additional gameplay assertions were added for maximum weapon/armour tier rejection, exact armour material deductions, multi-level XP awards, and enemy defeat rewards (XP, crafting materials and defeat count) in commit `748e888d11eb97de31b0a61869754b423e57905f`.
+
+The main UI regression now also checks the left-side joystick layout for viewport bounds and separation from attack, interaction and ration controls, then restores the right-side configuration for the remaining tests. This addition is committed in `081059083d67d8791e8807643b998b7214866335`.
+
+Both follow-up test expansions require fresh CI validation. No runtime gameplay changes were made in this test-only batch.
