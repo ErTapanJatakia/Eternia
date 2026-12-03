@@ -68,3 +68,19 @@ equipment_max,Equipment is already at its highest tier.
 upgrade_materials,Not enough Dust or Shard Fragments for this upgrade.
 weapon_upgraded,Weapon upgraded. Your strikes are stronger.
 armor_upgraded,Armour upgraded. Incoming damage is reduced.
+inventory,Inventory
+quest_journal,Quest Journal
+inventory_equipment,Inventory and Equipment
+close,Close
+weapon_next_cost,Next weapon upgrade: %d Dust and %d Fragments
+armor_next_cost,Next armour upgrade: %d Dust and %d Fragments
+weapon_maxed,Weapon is fully upgraded.
+armor_maxed,Armour is fully upgraded.
+weapon_effect,Weapon upgrades increase strike damage.
+armor_effect,Armour upgrades reduce incoming damage.
+journal_region,Current region
+journal_objective,Current objective
+journal_enemies,Enemies remaining
+journal_defeated,Total enemies defeated
+journal_region_progress,Regional progress
+journal_shards,Continuum Shards
