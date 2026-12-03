@@ -56,6 +56,9 @@ func interact(player_position: Vector2) -> Dictionary:
 	if player_position.distance_to(npc_position) <= 105.0:
 		if quest_stage == 0:
 			quest_stage = 1
+			if _living_enemies() == 0:
+				quest_stage = 2
+				return {"key":"encounter_complete", "quest_changed":true}
 			return {"key":"dialogue_intro", "quest_changed":true}
 		if quest_stage == 1:
 			return {"key":"dialogue_hunt"}
