@@ -215,3 +215,17 @@ PR #8 remains open and unmerged. The current code and UI harness remain subject 
 Run #106 (`47107311378`) completed successfully on commit `6f2eec92276041835738c187dd6b77fc3899b32c`. All 17 substantive workflow steps passed, including the expanded UI regression for active-play autosave and Android application-pause persistence, save recovery/write guards, gameplay validation, localization parity, offline/privacy policy and Android debug APK export. Artifact ID `15719692067`, size 28,103,755 bytes, SHA-256 `512f3af3cca116d8ff154c28e9c54885861ebe06e74bf8b2a4350458f7b03f28`, expires 10 December 2026.
 
 A further lifecycle edge case was addressed after Run #106: Android may suspend the app while a touch pointer remains active. The main scene now clears player movement on application pause and resume; the joystick clears its active touch/mouse pointer and recentres when the app pauses or the window loses focus. The UI regression now simulates stale pointer state and verifies that pause/resume cannot leave movement stuck. These follow-up changes are committed in `f52481709b9968513b932a23829f5058b4789c2c`, `6a847615578d4174e8d9b912b2d125503be40469` and `8fd68a635dc0cb171d3c8e4b71c7640f11ea737a`; a fresh workflow run is required to validate them.
+
+
+## Run #109 success — mobile lifecycle regression validated
+
+Run #109 (`47107624880`) completed successfully on code commit `8fd68a635dc0cb171d3c8e4b71c7640f11ea737a`. All 17 substantive workflow steps passed, including the new tests for:
+- 10-second active-play autosave and recovery of the saved state.
+- Android application-pause save of the latest player coordinates.
+- Clearing player movement on application pause and resume.
+- Clearing stale joystick touch/mouse pointer state and recentering the stick on pause.
+- Existing responsive control separation, modal pause/resume and joystick suppression.
+
+Localization parity, offline/privacy policy, Android debug export and artifact upload also passed. Artifact ID `15720247176`, size 28,104,695 bytes, SHA-256 `d46e5e401e6d3324ade6d10af4db103a73c2336d887648c7f0516f3be8f60506`, expires 10 December 2026.
+
+This validates the mobile lifecycle follow-up code candidate. The subsequent documentation-only updates do not alter runtime code. PR #8 remains open and unmerged pending tonight's comprehensive physical acceptance.
