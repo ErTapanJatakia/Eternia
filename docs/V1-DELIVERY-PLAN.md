@@ -25,7 +25,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Run #208 passed all 17 substantive Android stages plus cleanup | Run #208 validated import/startup, save/gameplay/UI/localization/offline regression suites, APK export, package/launcher/icon/permission audit, min SDK 24, target SDK 36, Android game category and landscape orientation |
+| E-002 | Godot Android export pipeline | Operational; Run #210 passed all 17 substantive Android stages plus cleanup | Run #210 validated import/startup, save/gameplay/UI/localization/offline regression suites, APK export, package/launcher/icon/permission audit, min SDK 24, target SDK 36, Android game category and landscape orientation |
 | E-003 | Landscape orientation | Explicit game category and landscape orientation verified in exported APK by Run #196 | Workflow confirms Android `appCategory=game`, `isGame=true` and `screenOrientation=landscape`; physical tablet orientation acceptance pending |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -50,7 +50,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and active-play/pause save-failure feedback passed through Run #196 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Run #208 passed semantic validation; Run #209 validates enemy alive/health consistency and backup fallback | Run #200 recovery repair; Run #205 semantic field checks; Run #208 malformed inventory/enemy and XP invariants; Run #209 rejects contradictory alive/health pairs |
-| E-027 | Security and privacy review | Run #208 offline/manifest gates passed; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; save semantic validation/recovery and backup preservation covered by regression; bilingual privacy draft prepared |
+| E-027 | Security and privacy review | Run #210 offline/manifest gates passed; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; save semantic validation/recovery, backup preservation and enemy-state consistency covered by regression; bilingual privacy draft prepared |
 | E-028 | Full regression and device testing | Full Android regression passed Run #208; Run #209 validating enemy-state consistency; 52-point physical acceptance pending | Run #208 full Android gate; Run #209 adds contradictory enemy alive/health rejection and recovery fixtures |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #208 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
@@ -847,7 +847,7 @@ Artifact `15755422169`, size 28,373,147 bytes; archive SHA-256 `23612da27c09a178
 
 | # | Milestone | Status |
 |---:|---|---|
-| 129 | Reject enemy records where health and alive state contradict each other; verify valid-backup fallback and byte-preserving write rejection | Runtime `43506ec077cd25494abe3028033f4d19fc634727`; tests `d7e287ae5d77a2e5aaf71a7a1e74dccca93af672`; Run #209 pending |
+| 129 | Reject enemy records where health and alive state contradict each other; verify valid-backup fallback and byte-preserving write rejection | Runtime `43506ec077cd25494abe3028033f4d19fc634727`; tests `d7e287ae5d77a2e5aaf71a7a1e74dccca93af672`; passed in Run #210 |
 
 
 ## Run #210 — enemy health/alive consistency and full Android gate passed — 3 December 2026
