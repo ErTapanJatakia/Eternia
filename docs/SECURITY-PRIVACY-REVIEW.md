@@ -26,12 +26,12 @@ The current design does not require player identity, email address, phone number
 
 - JSON is parsed as data; save contents are not evaluated as executable code.
 - Primary and backup payloads use the same structural validation.
-- The outer envelope version, finite numeric player coordinates, shard identifier array and gameplay-state dictionary are checked.
+- The outer envelope version, finite numeric player coordinates, shard identifier array and gameplay-state dictionary are checked. Non-finite player coordinates (NaN and positive/negative infinity) are rejected both when saving and when validating persisted payloads.
 - Invalid primary data falls back only to a valid backup. Invalid or unsupported backup data fails closed.
 - Backup staging is verified before the primary save is replaced.
 - Gameplay-state fields are type-checked and bounded before application. Region, progression, health, quest stage, inventory and equipment values are constrained to supported ranges.
 - Legacy outer-envelope v1 remains supported and initializes gameplay state safely.
-- Regression tests cover repeated backup rotation, corrupt/malformed primary and backup files, unsupported future schemas, malformed gameplay fields, safe bounds and valid-state preservation.
+- Regression tests cover repeated backup rotation, corrupt/malformed primary and backup files, unsupported future schemas, malformed gameplay fields, safe bounds, valid-state preservation and rejection of non-finite save coordinates.
 
 ## 4. Known limitations and residual risks
 
@@ -50,4 +50,4 @@ The current design does not require player identity, email address, phone number
 
 ## 6. Current assessment
 
-The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The automated offline/privacy policy test is included in the Android gate; its latest run must pass before this review can be treated as validated for the candidate. This document is an engineering review, not a formal security certification or legal privacy opinion.
+The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The automated offline/privacy policy test passed in Android gate Run #76. Additional save-coordinate hardening and localization parity checks are being validated in Run #80. This document is an engineering review, not a formal security certification or legal privacy opinion.
