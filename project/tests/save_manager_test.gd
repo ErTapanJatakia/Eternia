@@ -43,6 +43,19 @@ func _run_tests() -> void:
 	var oversized_state := {"schema_version": 4, "padding": "x".repeat(270000)}
 	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], oversized_state), "save rejects oversized serialized payload before writing")
 	_expect(_read_text(SAVE_PATH) == preserved_primary, "oversized gameplay state leaves existing primary save untouched")
+
+	# Force backup finalization to fail with a directory occupying the backup path.
+	# A rejected rotation must preserve the primary and clean both staged files.
+	if FileAccess.file_exists(BACKUP_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(BACKUP_PATH))
+	var backup_blocker_created := DirAccess.make_dir_absolute(ProjectSettings.globalize_path(BACKUP_PATH)) == OK
+	_expect(backup_blocker_created, "backup-path blocker directory is created for I/O failure injection")
+	_expect(not SAVE_MANAGER.save_game(Vector2(650.0, 675.0), ["shard_00"], {"schema_version": 4}), "save rejects backup finalization when backup path cannot be replaced")
+	_expect(_read_text(SAVE_PATH) == preserved_primary, "backup finalization failure leaves existing primary byte-for-byte unchanged")
+	_expect(not FileAccess.file_exists(TEMP_PATH), "backup finalization failure removes staged primary temporary file")
+	_expect(not FileAccess.file_exists(BACKUP_TEMP_PATH), "backup finalization failure removes staged backup temporary file")
+	if backup_blocker_created:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(BACKUP_PATH))
 	_expect(_write_text(SAVE_PATH, "{broken"), "corrupt primary fixture written")
 	var recovered := SAVE_MANAGER.load_game()
 	var recovered_position: Dictionary = recovered.get("player_position", {})
