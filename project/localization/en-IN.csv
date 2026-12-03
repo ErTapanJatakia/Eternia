@@ -1,5 +1,16 @@
 key,en-IN
 game_title,ETERNIA
 game_subtitle,The Chronicles of a Living World
-movement,MOVE
-explore_hint,Explore at your own pace
+menu_new,Begin a New Journey
+menu_continue,Continue Journey
+menu_language,Language
+hud_shards,Continuum Shards: %d / %d
+objective,Explore the realm and recover the five Continuum Shards
+objective_complete,The five shards are reunited. Your chronicle continues…
+shard_found,Continuum Shard recovered
+pause,Journey Paused
+resume,Resume Journey
+save_return,Save and Return to Title
+control_label,MOVE
+saved,Journey saved locally
+no_save,No journey found. Begin a new one.

@@ -68,7 +68,7 @@ jobs:
             -o "$RUNNER_TEMP/godot/templates.tpz"
           unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
           cp -a "$RUNNER_TEMP/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/"
-          printf '%s\n' "$GODOT_VERSION.stable" > "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/version.txt"
+          printf '%s\\n' "$GODOT_VERSION.stable" > "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/version.txt"
           godot --version
 
       - name: Configure Godot Android SDK paths
@@ -81,11 +81,22 @@ jobs:
           export/android/java_sdk_path = "$JAVA_HOME"
           EOF
 
-      - name: Validate project and export APK
+      - name: Import and validate project
         working-directory: project
         run: |
           set -euo pipefail
           godot --headless --editor --path . --quit
+
+      - name: Smoke-test startup scene
+        working-directory: project
+        run: |
+          set -euo pipefail
+          godot --headless --path . --quit-after 5
+
+      - name: Export Android debug APK
+        working-directory: project
+        run: |
+          set -euo pipefail
           mkdir -p ../build
           godot --headless --path . --export-debug "Android" ../build/eternia-gate0-debug.apk
           test -s ../build/eternia-gate0-debug.apk

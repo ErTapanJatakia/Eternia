@@ -1,31 +1,23 @@
 # Gate 0 — Android Technical Proof of Concept
 
 ## Objective
-Prove the smallest end-to-end path from source to an installable, offline Android APK before investing in RPG content.
+Prove the end-to-end path from source to an installable, offline Android APK, then use the first playable slice for one consolidated device acceptance pass.
 
 ## Included
-- Godot 4.7.2 stable, GDScript, 2D Compatibility renderer
-- Landscape Android application; phone/tablet responsive viewport
-- Placeholder character with touch movement controls
-- Runtime locale selection for English (India) and Russian (Russia)
-- No account, server, multiplayer, analytics, ads, or network requirement
-- One manually triggered cloud APK build
+- Godot 4.7.2 stable, GDScript, 2D Compatibility renderer.
+- Landscape Android application; responsive landscape viewport.
+- Title screen, new/continue journey, and session language switching.
+- Placeholder player with four touch movement controls.
+- Five collectible Continuum Shards and a simple exploration objective.
+- Versioned local save/load for player position and collected shard IDs.
+- Runtime locale selection for English (India) and Russian (Russia).
+- No account, server, multiplayer, analytics, ads, or network requirement.
 
 ## Excluded
-Combat, enemies, quests, inventory, save systems, procedural generation, monetisation, online features, final art/audio, and store release packaging.
+Combat, enemies, quests beyond the introductory objective, inventory, equipment, progression, procedural generation, final art/audio, and store release packaging.
 
-## Acceptance checklist
-- [ ] Headless Godot project validation succeeds.
-- [ ] Manual GitHub Actions run produces a non-empty debug APK.
-- [ ] APK package ID is `com.eternia.game`.
-- [ ] APK installs on the owner's physical Android device.
-- [ ] App launches in landscape and renders the scene.
-- [ ] Placeholder character moves in response to touch controls.
-- [ ] English and Russian UI strings render correctly.
-- [ ] Airplane-mode test confirms no network dependency.
-- [ ] App closes and relaunches without startup failure.
-- [ ] Build report and SHA-256 checksum are retained.
-- [ ] GitVerse downstream mirror is configured and verified.
+## Acceptance
+The headless CI build and startup smoke test must pass. The owner then performs the consolidated physical-device checklist in [BUILD-AND-TEST.md](BUILD-AND-TEST.md). Gate 0 is not physically accepted by CI alone.
 
 ## Exit decision
-Gate 0 is complete only when the APK has been installed and the acceptance checks have been performed on the physical device. A green CI run alone is not sufficient.
+Gate 0 is complete only after the current APK has been installed and the consolidated acceptance checks have been performed on the physical device.

@@ -1,25 +1,48 @@
-# Build and Device Test
+# Build and Comprehensive Device Test
 
 ## Cloud build
 1. Open the repository's **Actions** tab.
 2. Select **ETERNIA — Gate 0 Android APK**.
-3. Choose **Run workflow** on the `main` branch.
-4. Wait for the manually dispatched run to finish.
+3. Run the workflow on the `main` branch.
+4. Wait for headless project import, scene startup smoke test, and Android debug export to finish.
 5. Download the `eternia-gate0-debug-apk` artifact.
-6. Verify the workflow's SHA-256 output against the downloaded APK.
+6. Verify the SHA-256 checksum shown by the workflow against the APK.
 
-The workflow is intentionally manual. It does not run on pushes, pull requests, or a schedule.
+## Consolidated physical-device acceptance
+Please complete this checklist once against the same APK and send one consolidated report. Record device model, Android version, and APK SHA-256.
 
-## Physical-device test
-On the owner's Android phone:
-1. Install the downloaded debug APK.
-2. Launch ETERNIA and confirm landscape orientation.
-3. Verify the title and introductory text.
-4. Use all four on-screen directional controls; confirm the character moves and remains within the visible play area.
-5. Change the Android system language to Russian and relaunch; verify Russian strings.
-6. Restore English (India) and verify the English fallback.
-7. Enable airplane mode and relaunch; verify the game remains usable.
-8. Close the app fully and relaunch it.
-9. Record device model, Android version, APK SHA-256, and pass/fail results.
+### Installation and presentation
+- [ ] APK installs without an error.
+- [ ] App opens in landscape and remains landscape after relaunch.
+- [ ] Title screen displays correctly without clipped text or controls.
+- [ ] New Journey opens the exploration area.
 
-Do not publish a debug APK as a store release. Release signing, versioning, target API compliance, store assets, privacy disclosures, and final compatibility checks are separate release gates.
+### Controls and exploration
+- [ ] All four touch controls move the character in the expected direction.
+- [ ] Diagonal movement is not faster than straight movement.
+- [ ] Character stays within the visible play area.
+- [ ] Five glowing Continuum Shards are visible in the world.
+- [ ] Walking close to a shard collects it and updates the counter.
+- [ ] The completion message appears after all five shards are collected.
+- [ ] Pause, Resume, and Save and Return to Title work.
+
+### Save and resume
+- [ ] Collect at least one shard and move away from the starting point.
+- [ ] Use Save and Return to Title, then Continue Journey.
+- [ ] Player position and collected shard count are restored.
+- [ ] Force-close the app, relaunch, and Continue Journey; progress remains.
+- [ ] Starting a New Journey resets the shard collection.
+
+### Localization
+- [ ] English (India) text is readable and correctly placed.
+- [ ] Use the language control to switch to Russian.
+- [ ] Russian text is readable and correctly placed.
+- [ ] Switching language does not reset the current journey.
+
+### Offline and lifecycle
+- [ ] Enable airplane mode and launch the app.
+- [ ] New Journey, movement, collection, save, and continue all work offline.
+- [ ] Close and relaunch the app without a startup error.
+- [ ] App remains usable after rotating/reopening only if the device permits rotation; landscape is the intended orientation.
+
+Do not publish a debug APK as a store release. Production signing, final art/audio, full content, performance, privacy/store documentation, and RuStore compliance remain separate release gates.

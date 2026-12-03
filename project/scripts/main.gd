@@ -1,31 +1,47 @@
 extends Node2D
 
 const PLAYER_SCRIPT := preload("res://scripts/player.gd")
-const EN_TEXT := {
-	"title": "ETERNIA",
-	"subtitle": "The Chronicles of a Living World",
-	"hint": "Explore at your own pace",
-	"controls": "MOVE"
-}
-const RU_TEXT := {
-	"title": "ЭТЕРНИЯ",
-	"subtitle": "Хроники живого мира",
-	"hint": "Исследуйте в своём ритме",
-	"controls": "ДВИЖЕНИЕ"
-}
+const LOCALIZATION := preload("res://scripts/localization.gd")
+const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
+const SHARD_POSITIONS := [
+	Vector2(280, 265),
+	Vector2(510, 520),
+	Vector2(850, 255),
+	Vector2(1030, 485),
+	Vector2(690, 365)
+]
+const WORLD_MARGIN := 28.0
 
 var player: Node2D
-var labels: Dictionary = {}
-var active_text: Dictionary
+var collected_shards: Array[String] = []
+var world_active := false
+var paused := false
+var ui: CanvasLayer
+var title_label: Label
+var subtitle_label: Label
+var progress_label: Label
+var objective_label: Label
+var notice_label: Label
+var title_panel: Control
+var game_hud: Control
+var pause_panel: Control
+var new_game_button: Button
+var continue_button: Button
+var language_button: Button
+var pause_button: Button
+var resume_button: Button
+var save_return_button: Button
+var direction_buttons: Dictionary = {}
 
 
 func _ready() -> void:
+	LOCALIZATION.load_locale()
 	_register_input_actions()
-	var language := OS.get_locale().to_lower()
-	active_text = RU_TEXT if language.begins_with("ru") else EN_TEXT
 	_build_world()
-	_build_hud()
-	get_viewport().size_changed.connect(_layout_hud)
+	_build_interface()
+	_refresh_text()
+	_show_title()
+	get_viewport().size_changed.connect(_layout_interface)
 	queue_redraw()
 
 
@@ -53,82 +69,257 @@ func _build_world() -> void:
 	add_child(player)
 
 
-func _build_hud() -> void:
-	var layer := CanvasLayer.new()
-	layer.name = "HUD"
-	add_child(layer)
+func _build_interface() -> void:
+	ui = CanvasLayer.new()
+	ui.name = "Interface"
+	add_child(ui)
 
-	var title := Label.new()
-	title.text = active_text.title
-	title.add_theme_font_size_override("font_size", 42)
-	title.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
-	title.position = Vector2(42, 28)
-	layer.add_child(title)
+	title_panel = Control.new()
+	title_panel.name = "TitleScreen"
+	title_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.add_child(title_panel)
 
-	var subtitle := Label.new()
-	subtitle.text = active_text.subtitle
-	subtitle.add_theme_font_size_override("font_size", 20)
-	subtitle.add_theme_color_override("font_color", Color(0.72, 0.79, 0.86))
-	subtitle.position = Vector2(46, 82)
-	layer.add_child(subtitle)
+	title_label = Label.new()
+	title_label.add_theme_font_size_override("font_size", 48)
+	title_label.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
+	title_panel.add_child(title_label)
 
-	var hint := Label.new()
-	hint.text = active_text.hint
-	hint.add_theme_font_size_override("font_size", 18)
-	hint.add_theme_color_override("font_color", Color(0.75, 0.82, 0.77))
-	hint.anchor_left = 1.0
-	hint.anchor_right = 1.0
-	hint.offset_left = -340
-	hint.offset_right = -32
-	hint.offset_top = 38
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	layer.add_child(hint)
+	subtitle_label = Label.new()
+	subtitle_label.add_theme_font_size_override("font_size", 21)
+	subtitle_label.add_theme_color_override("font_color", Color(0.72, 0.79, 0.86))
+	title_panel.add_child(subtitle_label)
 
-	var control_label := Label.new()
-	control_label.text = active_text.controls
-	control_label.add_theme_font_size_override("font_size", 14)
-	control_label.add_theme_color_override("font_color", Color(0.8, 0.84, 0.9))
-	layer.add_child(control_label)
-	labels["controls"] = control_label
+	new_game_button = _make_button(title_panel)
+	new_game_button.pressed.connect(_start_new_game)
+	continue_button = _make_button(title_panel)
+	continue_button.pressed.connect(_continue_game)
+	language_button = _make_button(title_panel)
+	language_button.pressed.connect(_change_language)
 
-	_add_direction_button(layer, "◀", "move_left")
-	_add_direction_button(layer, "▶", "move_right")
-	_add_direction_button(layer, "▲", "move_up")
-	_add_direction_button(layer, "▼", "move_down")
-	_layout_hud()
+	game_hud = Control.new()
+	game_hud.name = "GameHUD"
+	game_hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.add_child(game_hud)
+
+	progress_label = Label.new()
+	progress_label.add_theme_font_size_override("font_size", 22)
+	progress_label.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
+	game_hud.add_child(progress_label)
+
+	objective_label = Label.new()
+	objective_label.add_theme_font_size_override("font_size", 18)
+	objective_label.add_theme_color_override("font_color", Color(0.77, 0.84, 0.8))
+	game_hud.add_child(objective_label)
+
+	notice_label = Label.new()
+	notice_label.add_theme_font_size_override("font_size", 18)
+	notice_label.add_theme_color_override("font_color", Color(0.96, 0.83, 0.52))
+	notice_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	game_hud.add_child(notice_label)
+
+	pause_button = _make_button(game_hud)
+	pause_button.pressed.connect(_toggle_pause)
+
+	_add_direction_button("◀", "move_left")
+	_add_direction_button("▶", "move_right")
+	_add_direction_button("▲", "move_up")
+	_add_direction_button("▼", "move_down")
+
+	pause_panel = Control.new()
+	pause_panel.name = "PausePanel"
+	pause_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.add_child(pause_panel)
+	var shade := ColorRect.new()
+	shade.color = Color(0.01, 0.02, 0.04, 0.78)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pause_panel.add_child(shade)
+	var pause_title := Label.new()
+	pause_title.name = "PauseTitle"
+	pause_title.add_theme_font_size_override("font_size", 34)
+	pause_title.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
+	pause_panel.add_child(pause_title)
+	resume_button = _make_button(pause_panel)
+	resume_button.pressed.connect(_toggle_pause)
+	save_return_button = _make_button(pause_panel)
+	save_return_button.pressed.connect(_save_and_return)
+	pause_panel.set_meta("pause_title", pause_title)
+	pause_panel.visible = false
 
 
-func _add_direction_button(parent: Node, caption: String, action: String) -> void:
+func _make_button(parent: Node) -> Button:
 	var button := Button.new()
+	button.custom_minimum_size = Vector2(210, 54)
+	button.add_theme_font_size_override("font_size", 18)
+	button.focus_mode = Control.FOCUS_ALL
+	parent.add_child(button)
+	return button
+
+
+func _add_direction_button(caption: String, action: String) -> void:
+	var button := _make_button(game_hud)
 	button.text = caption
 	button.custom_minimum_size = Vector2(68, 62)
 	button.add_theme_font_size_override("font_size", 26)
-	button.modulate = Color(0.82, 0.9, 1.0, 0.92)
-	button.button_down.connect(func() -> void: Input.action_press(action))
-	button.button_up.connect(func() -> void: Input.action_release(action))
-	button.tree_exiting.connect(func() -> void: Input.action_release(action))
-	parent.add_child(button)
-	labels[action] = button
+	button.modulate = Color(0.84, 0.91, 1.0, 0.94)
+	button.button_down.connect(_press_movement.bind(action))
+	button.button_up.connect(_release_movement.bind(action))
+	button.tree_exiting.connect(_release_movement.bind(action))
+	direction_buttons[action] = button
 
 
-func _layout_hud() -> void:
-	if not labels.has("controls"):
+func _press_movement(action: String) -> void:
+	Input.action_press(action)
+
+
+func _release_movement(action: String) -> void:
+	Input.action_release(action)
+
+
+func _refresh_text() -> void:
+	title_label.text = LOCALIZATION.tr("game_title")
+	subtitle_label.text = LOCALIZATION.tr("game_subtitle")
+	new_game_button.text = LOCALIZATION.tr("menu_new")
+	continue_button.text = LOCALIZATION.tr("menu_continue")
+	language_button.text = "%s: %s" % [LOCALIZATION.tr("menu_language"), LOCALIZATION.current_locale]
+	pause_button.text = LOCALIZATION.tr("pause")
+	resume_button.text = LOCALIZATION.tr("resume")
+	save_return_button.text = LOCALIZATION.tr("save_return")
+	pause_panel.get_meta("pause_title").text = LOCALIZATION.tr("pause")
+	objective_label.text = LOCALIZATION.tr("objective")
+	_update_progress()
+
+
+func _layout_interface() -> void:
+	if not is_instance_valid(ui):
 		return
-	var viewport_size := get_viewport_rect().size
+	var size := get_viewport_rect().size
+	title_label.position = Vector2(48, 54)
+	subtitle_label.position = Vector2(54, 116)
+	new_game_button.position = Vector2(54, 220)
+	continue_button.position = Vector2(54, 286)
+	language_button.position = Vector2(54, 352)
+	progress_label.position = Vector2(size.x - 300, 34)
+	objective_label.position = Vector2(size.x - 360, 72)
+	notice_label.position = Vector2(size.x * 0.35, 128)
+	notice_label.size = Vector2(size.x * 0.3, 34)
+	pause_button.position = Vector2(size.x - 230, size.y - 82)
 	var base_x := 34.0
-	var base_y := viewport_size.y - 190.0
-	labels["controls"].position = Vector2(base_x, base_y - 30.0)
-	labels["move_left"].position = Vector2(base_x, base_y + 64.0)
-	labels["move_right"].position = Vector2(base_x + 142.0, base_y + 64.0)
-	labels["move_up"].position = Vector2(base_x + 71.0, base_y)
-	labels["move_down"].position = Vector2(base_x + 71.0, base_y + 128.0)
+	var base_y := size.y - 190.0
+	direction_buttons["move_left"].position = Vector2(base_x, base_y + 64.0)
+	direction_buttons["move_right"].position = Vector2(base_x + 142.0, base_y + 64.0)
+	direction_buttons["move_up"].position = Vector2(base_x + 71.0, base_y)
+	direction_buttons["move_down"].position = Vector2(base_x + 71.0, base_y + 128.0)
+	pause_panel.get_meta("pause_title").position = Vector2(size.x * 0.5 - 90, size.y * 0.5 - 120)
+	resume_button.position = Vector2(size.x * 0.5 - 105, size.y * 0.5 - 48)
+	save_return_button.position = Vector2(size.x * 0.5 - 105, size.y * 0.5 + 18)
+
+
+func _show_title() -> void:
+	world_active = false
+	paused = false
+	title_panel.visible = true
+	game_hud.visible = false
+	pause_panel.visible = false
+	player.visible = false
+	_layout_interface()
+
+
+func _show_game() -> void:
+	world_active = true
+	paused = false
+	title_panel.visible = false
+	game_hud.visible = true
+	pause_panel.visible = false
+	player.visible = true
+	notice_label.text = ""
+	_update_progress()
+	_layout_interface()
+
+
+func _start_new_game() -> void:
+	collected_shards.clear()
+	player.position = Vector2(640.0, 390.0)
+	_save_game()
+	_show_game()
+
+
+func _continue_game() -> void:
+	var data := SAVE_MANAGER.load_game()
+	if data.is_empty():
+		_start_new_game()
+		return
+	var position_data: Dictionary = data.get("player_position", {})
+	player.position = Vector2(
+		float(position_data.get("x", 640.0)),
+		float(position_data.get("y", 390.0))
+	)
+	collected_shards.clear()
+	for shard_id in data.get("collected_shards", []):
+		if typeof(shard_id) == TYPE_STRING and not collected_shards.has(shard_id):
+			collected_shards.append(shard_id)
+	_show_game()
+
+
+func _change_language() -> void:
+	LOCALIZATION.toggle_locale()
+	_refresh_text()
+	_layout_interface()
+
+
+func _toggle_pause() -> void:
+	if not world_active:
+		return
+	paused = not paused
+	pause_panel.visible = paused
+	if paused:
+		_save_game()
+		for action in direction_buttons:
+			Input.action_release(action)
+	get_tree().paused = paused
+	pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+
+
+func _save_and_return() -> void:
+	_save_game()
+	get_tree().paused = false
+	_show_title()
+
+
+func _save_game() -> void:
+	if is_instance_valid(player):
+		SAVE_MANAGER.save_game(player.position, collected_shards)
+
+
+func _update_progress() -> void:
+	if not is_instance_valid(progress_label):
+		return
+	progress_label.text = LOCALIZATION.tr("hud_shards") % [collected_shards.size(), SHARD_POSITIONS.size()]
+	objective_label.text = LOCALIZATION.tr("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else LOCALIZATION.tr("objective")
 
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(player):
-		var bounds := get_viewport_rect().size
-		player.position.x = clampf(player.position.x, 24.0, bounds.x - 24.0)
-		player.position.y = clampf(player.position.y, 150.0, bounds.y - 24.0)
+	if not world_active or paused:
+		return
+	var bounds := get_viewport_rect().size
+	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
+	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
+	for index in range(SHARD_POSITIONS.size()):
+		var shard_id := "shard_%02d" % index
+		if not collected_shards.has(shard_id) and player.position.distance_to(SHARD_POSITIONS[index]) < 42.0:
+			collected_shards.append(shard_id)
+			notice_label.text = LOCALIZATION.tr("shard_found")
+			_update_progress()
+			_save_game()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save_game()
+		get_tree().quit()
+
+
+func _exit_tree() -> void:
+	_save_game()
 
 
 func _draw() -> void:
@@ -138,5 +329,15 @@ func _draw() -> void:
 		draw_line(Vector2(x, 145), Vector2(x, bounds.y), Color(0.12, 0.19, 0.23, 0.32), 1.0)
 	for y in range(160, int(bounds.y), 80):
 		draw_line(Vector2(0, y), Vector2(bounds.x, y), Color(0.12, 0.19, 0.23, 0.32), 1.0)
+	for index in range(SHARD_POSITIONS.size()):
+		if not collected_shards.has("shard_%02d" % index):
+			var point: Vector2 = SHARD_POSITIONS[index]
+			draw_circle(point, 15.0, Color(0.83, 0.68, 0.35, 0.18))
+			draw_colored_polygon(PackedVector2Array([
+				point + Vector2(0, -13),
+				point + Vector2(9, 0),
+				point + Vector2(0, 13),
+				point + Vector2(-9, 0)
+			]), Color(0.92, 0.78, 0.46))
 	draw_circle(Vector2(bounds.x * 0.72, bounds.y * 0.53), 110.0, Color(0.16, 0.24, 0.25, 0.22))
 	draw_arc(Vector2(bounds.x * 0.72, bounds.y * 0.53), 112.0, 0.0, TAU, 96, Color(0.49, 0.58, 0.43, 0.5), 2.0)

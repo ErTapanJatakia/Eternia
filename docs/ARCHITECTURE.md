@@ -1,21 +1,29 @@
-# Architecture — Gate 0
+# Architecture — First Playable Slice
 
 ## Runtime
-- Engine: Godot 4.7.2 stable (pinned for reproducibility)
-- Language: GDScript
-- Renderer: Compatibility
-- Platform: Android only
-- Orientation: landscape
-- Rendering: 2D scene graph; no 3D pipeline
+- Engine: Godot 4.7.2 stable; GDScript; 2D Compatibility renderer.
+- Platform: Android; landscape; arm64-v8a.
+- Runtime network permission is disabled. No backend, analytics, ads, multiplayer, cloud account, or paid API.
+- Input supports on-screen directional controls and keyboard actions for development.
 
-## Offline-first boundary
-The application has no backend and no runtime network dependency. Gate 0 must not request Android's INTERNET permission. Game state remains transient in this proof of concept; local persistence is a later milestone.
+## Gameplay slice
+- The opening scene presents a title screen with New Journey, Continue Journey, and language switching.
+- The first exploration space is a bounded landscape area with five collectible Continuum Shards.
+- Player movement is normalized diagonally and clamped to the visible play area.
+- The HUD tracks shard recovery and displays completion feedback.
+- Pause/resume and Save and Return to Title are available.
 
-## Input
-A small on-screen directional pad emits the same movement actions as keyboard input. Keyboard input exists only to simplify future editor-side validation; Android acceptance is touch-first.
+## Local persistence
+- Save path: `user://eternia_save.json`.
+- Schema version: 1.
+- Stored data: player position, collected shard identifiers, and save timestamp.
+- Loading validates JSON shape and schema before applying data. Invalid or incompatible files are ignored rather than executed.
+- No personal data is collected; save data remains on-device.
 
-## Localisation
-Supported locale identifiers are `en-IN` and `ru-RU`. The system locale selects Russian when the device language is Russian; all other languages fall back to English (India). User-facing strings are centralised so future screens can use the same locale map.
+## Localization
+- Runtime locale resources are loaded from `res://localization/en-IN.csv` and `ru-RU.csv`.
+- Device Russian locale selects ru-RU; all other device locales default to en-IN.
+- The title screen language control switches between the two supported locales for the current session.
 
 ## Future architecture constraints
-Any future save data must remain local and versioned. No cloud account, remote database, analytics, advertising, multiplayer, or paid API may be introduced without a separate scope and cost review.
+All progress must remain local and versioned. No online services, tracking, advertising, or paid infrastructure may be introduced without a separate scope and cost review.
