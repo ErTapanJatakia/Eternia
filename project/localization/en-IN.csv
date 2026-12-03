@@ -17,3 +17,38 @@ no_save,No journey found. Begin a new one.
 control_side,Joystick position
 control_side_left,Bottom left
 control_side_right,Bottom right
+interact,Interact
+attack,Attack
+level,Level
+xp,XP
+no_interaction,Nothing responds nearby
+dialogue_intro,"Lyra: The riftlings are feeding on the Continuum. Defeat the three nearby creatures, then open the eastern gate."
+dialogue_hunt,The region is still threatened. Defeat every riftling before travelling east.
+dialogue_thanks,The region is safe for now. The eastern gate is open.
+attack_miss,No enemy is within striking distance.
+enemy_hit,Strike landed. The enemy is wounded.
+enemy_defeated,Riftling defeated. You gained experience and materials.
+encounter_complete,The riftlings are defeated. The eastern gate is now open.
+portal_sealed,The gate is sealed. Speak to the region guide and complete the hunt.
+chronicle_complete,The five regions are reunited. The Shattered Continuum awaits its next chapter.
+region_arrival,You have entered %s.
+region_verdant,Verdant Reach
+region_verdant_desc,A living woodland where the first fracture took root.
+region_frostveil,Frostveil
+region_frostveil_desc,A frozen frontier of echoing glaciers.
+region_ashen,Ashen Dominion
+region_ashen_desc,A volcanic realm shaped by the old cataclysm.
+region_drowned,Drowned Expanse
+region_drowned_desc,An ancient sea of sunken towers and forgotten roads.
+region_celestial,Celestial Divide
+region_celestial_desc,A fractured skyland at the edge of the Continuum.
+npc_lyra,Lyra
+npc_kael,Kael
+npc_sorin,Sorin
+npc_mira,Mira
+npc_orin,Orin
+quest_speak,Find and speak with the guide marked in the woodland.
+quest_hunt,Defeat all three riftlings, then return to the eastern gate.
+quest_gate,The eastern gate is open. Travel onward to the next region.
+dust,Dust
+fragments,Fragments

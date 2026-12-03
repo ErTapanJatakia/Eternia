@@ -4,6 +4,7 @@ const PLAYER_SCRIPT := preload("res://scripts/player.gd")
 const LOCALIZATION_SCRIPT := preload("res://scripts/localization.gd")
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
 const JOYSTICK_SCRIPT := preload("res://scripts/joystick.gd")
+const GAMEPLAY_SCRIPT := preload("res://scripts/gameplay_systems.gd")
 const SETTINGS_PATH := "user://eternia_settings.cfg"
 const SHARD_POSITIONS := [
 	Vector2(280, 265),
@@ -39,10 +40,15 @@ var joystick_direction := Vector2.ZERO
 var joystick_side := "left"
 var joystick_side_button: Button
 var hud_language_button: Button
+var gameplay
+var systems_label: Label
+var interact_button: Button
+var attack_button: Button
 
 
 func _ready() -> void:
 	localization = LOCALIZATION_SCRIPT.new()
+	gameplay = GAMEPLAY_SCRIPT.new()
 	_load_settings()
 	localization.load_locale(localization.current_locale)
 	_register_input_actions()
@@ -140,6 +146,20 @@ func _build_interface() -> void:
 	hud_language_button.pressed.connect(_change_language)
 	pause_button = _make_button(game_hud)
 	pause_button.pressed.connect(_toggle_pause)
+	interact_button = _make_button(game_hud)
+	interact_button.custom_minimum_size = Vector2(170, 48)
+	interact_button.size = interact_button.custom_minimum_size
+	interact_button.pressed.connect(_interact)
+	attack_button = _make_button(game_hud)
+	attack_button.custom_minimum_size = Vector2(150, 48)
+	attack_button.size = attack_button.custom_minimum_size
+	attack_button.pressed.connect(_attack)
+	systems_label = Label.new()
+	systems_label.add_theme_font_size_override("font_size", 16)
+	systems_label.add_theme_color_override("font_color", Color(0.82, 0.88, 0.83))
+	systems_label.size = Vector2(420, 54)
+	systems_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	game_hud.add_child(systems_label)
 
 	joystick = Control.new()
 	joystick.name = "VirtualJoystick"
@@ -224,6 +244,9 @@ func _refresh_text() -> void:
 	hud_language_button.text = "%s: %s" % [localization.text_for("menu_language"), localization.current_locale]
 	joystick_side_button.text = "%s: %s" % [localization.text_for("control_side"), localization.text_for("control_side_" + joystick_side)]
 	pause_button.text = localization.text_for("pause")
+	interact_button.text = localization.text_for("interact")
+	attack_button.text = localization.text_for("attack")
+	_refresh_systems_text()
 	resume_button.text = localization.text_for("resume")
 	save_return_button.text = localization.text_for("save_return")
 	pause_panel.get_meta("pause_title").text = localization.text_for("pause")
@@ -246,6 +269,9 @@ func _layout_interface() -> void:
 	objective_label.position = Vector2(size.x - 360, 72)
 	notice_label.position = Vector2(size.x * 0.5 - 220, 128)
 	pause_button.position = Vector2(size.x - 230, 34)
+	interact_button.position = Vector2(size.x - 390, size.y - 82)
+	attack_button.position = Vector2(size.x - 210, size.y - 82)
+	systems_label.position = Vector2(34, 88)
 	joystick.position = Vector2(34, size.y - 210) if joystick_side == "left" else Vector2(size.x - 210, size.y - 210)
 	pause_panel.get_meta("pause_title").position = Vector2(size.x * 0.5 - 90, size.y * 0.5 - 120)
 	resume_button.position = Vector2(size.x * 0.5 - 105, size.y * 0.5 - 48)
@@ -278,12 +304,14 @@ func _show_game() -> void:
 	player.visible = true
 	player.set_process(true)
 	notice_label.text = ""
+	_refresh_systems_text()
 	_update_progress()
 	_layout_interface()
 
 
 func _start_new_game() -> void:
 	collected_shards.clear()
+	gameplay.start_new_journey()
 	player.position = Vector2(640.0, 390.0)
 	queue_redraw()
 	_save_game()
@@ -295,6 +323,7 @@ func _continue_game() -> void:
 	if data.is_empty():
 		_start_new_game()
 		return
+	gameplay.load_state(data.get("gameplay_state", {}))
 	var position_data: Dictionary = data.get("player_position", {})
 	player.position = Vector2(
 		float(position_data.get("x", 640.0)),
@@ -342,22 +371,62 @@ func _save_and_return() -> void:
 
 func _save_game() -> void:
 	if is_instance_valid(player):
-		SAVE_MANAGER.save_game(player.position, collected_shards)
+		SAVE_MANAGER.save_game(player.position, collected_shards, gameplay.to_dict())
+
+
+func _interact() -> void:
+	if not world_active or paused:
+		return
+	var result: Dictionary = gameplay.interact(player.position)
+	if result.has("region_changed"):
+		notice_label.text = localization.text_for("region_arrival") % localization.text_for(str(result.region_changed))
+	else:
+		notice_label.text = localization.text_for(str(result.get("key", "no_interaction")))
+	_refresh_systems_text()
+	_save_game()
+	queue_redraw()
+
+
+func _attack() -> void:
+	if not world_active or paused:
+		return
+	var result: Dictionary = gameplay.attack(player.position)
+	notice_label.text = localization.text_for(str(result.get("key", "attack_miss")))
+	_refresh_systems_text()
+	_save_game()
+	queue_redraw()
+
+
+func _refresh_systems_text() -> void:
+	if not is_instance_valid(systems_label) or gameplay == null:
+		return
+	var region_name: String = localization.text_for(str(gameplay.current_region.get("name_key", "region_verdant")))
+	systems_label.text = "%s  |  %s %d  |  %s %d  |  %s %d  |  %s %d  |  %s %d" % [region_name, localization.text_for("level"), gameplay.level, localization.text_for("xp"), gameplay.xp, localization.text_for("dust"), gameplay.inventory.continuum_dust, localization.text_for("fragments"), gameplay.inventory.shard_fragment]
+	if gameplay.quest_stage == 0:
+		objective_label.text = localization.text_for("quest_speak")
+	elif gameplay.quest_stage == 1:
+		objective_label.text = localization.text_for("quest_hunt")
+	else:
+		objective_label.text = localization.text_for("quest_gate")
+	_update_progress()
 
 
 func _update_progress() -> void:
 	if not is_instance_valid(progress_label):
 		return
 	progress_label.text = localization.text_for("hud_shards") % [collected_shards.size(), SHARD_POSITIONS.size()]
-	var complete := collected_shards.size() == SHARD_POSITIONS.size()
-	objective_label.text = localization.text_for("objective_complete") if complete else localization.text_for("objective")
-	if complete:
-		notice_label.text = localization.text_for("objective_complete")
+	if gameplay.quest_stage == 0:
+		objective_label.text = localization.text_for("quest_speak")
+	elif gameplay.quest_stage == 1:
+		objective_label.text = localization.text_for("quest_hunt")
+	else:
+		objective_label.text = localization.text_for("quest_gate")
 
 
 func _process(_delta: float) -> void:
 	if not world_active or paused:
 		return
+	gameplay.update_world(player.position, _delta)
 	var bounds := get_viewport_rect().size
 	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
 	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
@@ -398,5 +467,15 @@ func _draw() -> void:
 				point + Vector2(0, 13),
 				point + Vector2(-9, 0)
 			]), Color(0.92, 0.78, 0.46))
+	var npc_position: Vector2 = gameplay.current_region.npc_position
+	draw_circle(npc_position, 24.0, Color(0.55, 0.72, 0.65))
+	draw_circle(npc_position + Vector2(0, -8), 11.0, Color(0.91, 0.78, 0.58))
+	draw_circle(Vector2(bounds.x - 55, bounds.y * 0.52), 30.0, Color(0.24, 0.55, 0.56, 0.38))
+	draw_arc(Vector2(bounds.x - 55, bounds.y * 0.52), 31.0, 0.0, TAU, 40, Color(0.55, 0.85, 0.78), 3.0)
+	for enemy in gameplay.enemies:
+		if enemy.alive:
+			var enemy_position: Vector2 = enemy.position
+			draw_circle(enemy_position, 20.0, Color(0.42, 0.14, 0.18))
+			draw_arc(enemy_position, 22.0, 0.0, TAU, 32, Color(0.91, 0.43, 0.32), 2.0)
 	draw_circle(Vector2(bounds.x * 0.72, bounds.y * 0.53), 110.0, Color(0.16, 0.24, 0.25, 0.22))
 	draw_arc(Vector2(bounds.x * 0.72, bounds.y * 0.53), 112.0, 0.0, TAU, 96, Color(0.49, 0.58, 0.43, 0.5), 2.0)
