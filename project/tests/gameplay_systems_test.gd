@@ -274,6 +274,27 @@ func _run_tests() -> void:
 	_expect(str(empty_ration_result.get("key", "")) == "no_rations", "healing is blocked when no field rations remain")
 	_expect(ration_systems.player_health == 70, "failed healing does not alter player health")
 
+
+	# Contact damage cadence: a nearby enemy must respect its cooldown and then
+	# become capable of attacking again after the cooldown has fully elapsed.
+	var cadence_systems = GAMEPLAY.new()
+	var cadence_player := Vector2(500.0, 300.0)
+	cadence_systems.enemies[0].position = cadence_player + Vector2(18.0, 0.0)
+	cadence_systems.update_world(cadence_player, 0.1)
+	_expect(cadence_systems.player_health == 93, "enemy applies its first contact hit")
+	cadence_systems.update_world(cadence_player, 1.0)
+	_expect(cadence_systems.player_health == 93, "enemy does not attack before its cooldown expires")
+	cadence_systems.update_world(cadence_player, 0.3)
+	_expect(cadence_systems.player_health == 86, "enemy can apply a new hit after its cooldown expires")
+
+	# Enemies outside aggro range must remain stationary and deal no damage.
+	var idle_systems = GAMEPLAY.new()
+	var idle_player := Vector2(500.0, 300.0)
+	var idle_start: Vector2 = idle_systems.enemies[0].position
+	idle_systems.update_world(idle_player, 2.0)
+	_expect(idle_systems.enemies[0].position == idle_start, "enemy outside aggro range remains idle")
+	_expect(idle_systems.player_health == GAMEPLAY.PLAYER_MAX_HEALTH, "enemy outside aggro range causes no damage")
+
 	print("ETERNIA gameplay-state validation tests completed.")
 	quit(1 if failed else 0)
 
