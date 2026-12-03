@@ -1,6 +1,6 @@
 # ETERNIA v1 — Delivery Register
 
-**Baseline:** `main` at `ee032e067fc0d4083cf768abf54e8ffe3969592f` (PR #5 inventory and quest journal merged; physical acceptance 9/9)  
+**Baseline:** `main` at `fa07a13ee297b9ac05d9c7be56acdcb61493b736` (PR #5 inventory and quest journal merged; physical acceptance 9/9)  
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (all merged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
@@ -23,13 +23,13 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; PR #8 Run #70 passed | Android import, startup smoke test, save regression suite, APK export and artifact upload all passed on PR #8 commit `5c43fa0` |
+| E-002 | Godot Android export pipeline | Operational; PR #8 Run #76 passed; Run #80 validating latest test additions | Android import, startup smoke test, save/gameplay/offline-policy suites and APK export passed in Run #76; latest non-finite-save and localization-parity additions are under Run #80 |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
 | E-006 | Device compatibility and tablet layouts | Current PR #5 phone/tablet acceptance passed | Owner confirmed all nine PR #5 checks, including responsive layout; future feature changes require regression |
-| E-007 | English (India) localization | Current integrated slice accepted through PR #5 | English inventory/journal strings physically accepted in PR #5 9/9 |
-| E-008 | Russian localization | Current integrated slice accepted through PR #5 | Russian inventory/journal strings physically accepted in PR #5 9/9 |
+| E-007 | English (India) localization | Current integrated slice accepted through PR #5; automated parity test added | English inventory/journal strings physically accepted in PR #5 9/9; Run #80 validates key parity and placeholders |
+| E-008 | Russian localization | Current integrated slice accepted through PR #5; automated parity test added | Russian inventory/journal strings physically accepted in PR #5 9/9; Run #80 validates key parity and placeholders |
 | E-009 | Offline-only verification | Done for accepted integrated slice | Airplane-mode and offline behaviour physically confirmed; recheck final release candidate |
 | E-010 | Save/load and local persistence | Gameplay schema v4 physically accepted | PR #4 12/12 physical acceptance confirmed v3 migration defaults and v4 equipment tier persistence across force-stop/relaunch |
 | E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
@@ -47,9 +47,9 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Inventory and journal navigation/overlays passed phone/tablet responsive acceptance; broader accessibility and settings work remains |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress; envelope validation hardened on PR #8 candidate | Primary/backup payload validation and gameplay-state bounds are implemented; Runs #70, #71 and #74 passed; both save and gameplay-state regression harnesses are green |
-| E-027 | Security and privacy review | In progress; offline/privacy guard and review document added | Android Internet permission disabled; runtime API/SDK policy test is in Run #76; final manifest, dependency and store disclosure review remain |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted | PR #8 comprehensive phone/tablet regression remains scheduled for 24:00 IST; full final v1 regression remains |
+| E-026 | Crash handling and save integrity | In progress; finite-coordinate save validation added | Primary/backup payload validation, gameplay-state bounds and rejection of NaN/Infinity save coordinates implemented; Runs #70, #71 and #74 passed; Run #80 validates new finite-coordinate tests |
+| E-027 | Security and privacy review | Offline/privacy CI guard passed; final review remains open | Run #76 passed Android Internet permission, export identity/orientation/architecture, autoload and runtime API/SDK marker checks; final merged manifest, dependency and store disclosure review remain |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated suites | PR #8 save/gameplay/offline suites passed through Run #76; latest save/localization tests in Run #80; comprehensive phone/tablet regression scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Pending + owner input | Create original assets/screenshots; owner confirms final branding and store requirements |
 | E-031 | Privacy policy and store documentation | Owner input | Draft technical disclosures; owner supplies publisher/legal contact and approves legal statements |
@@ -98,9 +98,9 @@ The following are intentionally held rather than fabricated:
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
 | PR #6 regional-environments PR | Closed as superseded by consolidated PR #8; its Run #59 source build passed |
-| Consolidated PR #8 | Open against main; Runs #70, #71 and #74 passed; offline/privacy guard and review document added; Run #76 validating; physical acceptance scheduled for 24:00 IST |
+| Consolidated PR #8 | Open against main; Runs #70, #71, #74 and #76 passed; finite-coordinate save guard and localization parity test added; Run #80 validating; physical acceptance scheduled for 24:00 IST |
 | Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #8 consolidated candidate |
-| Automated v1 regression | PR #8 Runs #70, #71 and #74 passed; Run #76 adds offline/privacy policy validation; final v1 regression pending |
+| Automated v1 regression | PR #8 Runs #70, #71, #74 and #76 passed; Run #80 validates non-finite save rejection and English/Russian localization parity; final v1 regression pending |
 | Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; consolidated PR #8 regional environments, guide narrative and save hardening queued for the owner's single device acceptance tonight |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
@@ -141,4 +141,9 @@ The save manager validates primary and backup envelopes consistently before retu
 
 ## Offline security and privacy baseline (PR #8 candidate)
 
-A first engineering security/privacy review is documented in `docs/SECURITY-PRIVACY-REVIEW.md`. It records the offline runtime boundary, local data inventory, save validation controls, known residual risks and release gates. A headless offline/privacy policy test checks the Android Internet permission, package identity, landscape/arm64 export settings, absence of autoload services, and prohibited network/analytics/advertising API markers in runtime scripts. Run #76 is validating this guard with the full Android export pipeline; final release-manifest and dependency review remain open.
+A first engineering security/privacy review is documented in `docs/SECURITY-PRIVACY-REVIEW.md`. It records the offline runtime boundary, local data inventory, save validation controls, known residual risks and release gates. A headless offline/privacy policy test checks the Android Internet permission, package identity, landscape/arm64 export settings, absence of autoload services, and prohibited network/analytics/advertising API markers in runtime scripts. Run #76 passed this guard with the full Android export pipeline. A follow-up hardening change now rejects non-finite player coordinates before saving; Run #80 is validating the new regression tests and English/Russian localization parity. Final release-manifest and dependency review remain open.
+
+
+## Additional save and localization regression coverage (PR #8 candidate)
+
+The save manager now refuses to persist player coordinates containing positive/negative infinity or NaN, and its shared numeric validator rejects non-finite values when reading primary/backup envelopes. The save regression harness covers finite-number acceptance, non-finite rejection and verifies rejected input does not create a save file. A localization harness now verifies both supported CSV headers, unique keys, matching English/Russian key sets, non-empty translations and matching format-placeholder counts. Run #80 is validating these additions together with the complete Android export pipeline.
