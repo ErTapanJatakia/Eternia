@@ -69,7 +69,7 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - Responsive overlay sizing is calculated from the current viewport; device acceptance remains required for this new UI.
 
 
-## Regional world environments (PR #6 candidate)
+## Regional world environments (consolidated PR #7 candidate)
 
 - The five existing regions now have distinct procedural environment treatments drawn at runtime: woodland trail and canopy clusters, frozen river and ice spires, volcanic fissures and basalt vents, flooded causeways and sunken columns, and floating sky-isles with constellation paths.
 - Each region uses a distinct encounter placement pattern. NPCs, enemies, portals and existing collectible markers remain part of the same local gameplay scene.
@@ -77,10 +77,10 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - Gameplay save schema remains v4. Existing saved enemy coordinates remain authoritative when loading schema v3/v4 saves; new default encounter placements apply to fresh journeys and safe defaults.
 - This is a procedural visual differentiation milestone, not final original art/animation or collision-aware level design. Physical review is required for contrast, touch-area clearance and readable gameplay on phone/tablet.
 
-## Regional guide narrative (PR #7 candidate)
+## Regional guide narrative (consolidated PR #7 candidate)
 
 - Each of the five regional guides now has a localized display name and a distinct three-stage dialogue sequence: first meeting, active hunt reminder and post-hunt acknowledgement.
 - Dialogue keys are selected from the current region identity, keeping the shared quest state machine while giving each region its own narrative voice.
 - The guide name is rendered above the guide marker using the active en-IN or ru-RU locale.
-- This is a linear narrative layer; it does not add branching choices, new quest state, inventory changes or save-schema migrations.
+- This is a linear narrative layer; it does not add branching choices, new quest state, inventory changes or save-schema migrations. The regional environments and narrative are being validated together in consolidated PR #7.
 - The feature remains offline and uses the existing region catalog and localization files.
