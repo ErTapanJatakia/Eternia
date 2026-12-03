@@ -45,6 +45,8 @@ var systems_label: Label
 var interact_button: Button
 var attack_button: Button
 var ration_button: Button
+var weapon_upgrade_button: Button
+var armor_upgrade_button: Button
 var last_health := 100
 
 
@@ -160,6 +162,14 @@ func _build_interface() -> void:
 	ration_button.custom_minimum_size = Vector2(170, 48)
 	ration_button.size = ration_button.custom_minimum_size
 	ration_button.pressed.connect(_use_ration)
+	weapon_upgrade_button = _make_button(game_hud)
+	weapon_upgrade_button.custom_minimum_size = Vector2(196, 44)
+	weapon_upgrade_button.size = weapon_upgrade_button.custom_minimum_size
+	weapon_upgrade_button.pressed.connect(_upgrade_weapon)
+	armor_upgrade_button = _make_button(game_hud)
+	armor_upgrade_button.custom_minimum_size = Vector2(196, 44)
+	armor_upgrade_button.size = armor_upgrade_button.custom_minimum_size
+	armor_upgrade_button.pressed.connect(_upgrade_armor)
 	systems_label = Label.new()
 	systems_label.add_theme_font_size_override("font_size", 16)
 	systems_label.add_theme_color_override("font_color", Color(0.82, 0.88, 0.83))
@@ -253,6 +263,8 @@ func _refresh_text() -> void:
 	interact_button.text = localization.text_for("interact")
 	attack_button.text = localization.text_for("attack")
 	ration_button.text = localization.text_for("use_ration")
+	weapon_upgrade_button.text = localization.text_for("upgrade_weapon")
+	armor_upgrade_button.text = localization.text_for("upgrade_armor")
 	_refresh_systems_text()
 	resume_button.text = localization.text_for("resume")
 	save_return_button.text = localization.text_for("save_return")
@@ -279,6 +291,8 @@ func _layout_interface() -> void:
 	interact_button.position = Vector2(size.x - 390, size.y - 82)
 	attack_button.position = Vector2(size.x - 210, size.y - 82)
 	ration_button.position = Vector2(size.x - 390, size.y - 142)
+	weapon_upgrade_button.position = Vector2(34, 166)
+	armor_upgrade_button.position = Vector2(240, 166)
 	systems_label.position = Vector2(34, 88)
 	joystick.position = Vector2(34, size.y - 210) if joystick_side == "left" else Vector2(size.x - 210, size.y - 210)
 	pause_panel.get_meta("pause_title").position = Vector2(size.x * 0.5 - 90, size.y * 0.5 - 120)
@@ -407,6 +421,24 @@ func _attack() -> void:
 	queue_redraw()
 
 
+func _upgrade_weapon() -> void:
+	if not world_active or paused:
+		return
+	var result: Dictionary = gameplay.upgrade_weapon()
+	notice_label.text = localization.text_for(str(result.get("key", "upgrade_materials")))
+	_refresh_systems_text()
+	_save_game()
+
+
+func _upgrade_armor() -> void:
+	if not world_active or paused:
+		return
+	var result: Dictionary = gameplay.upgrade_armor()
+	notice_label.text = localization.text_for(str(result.get("key", "upgrade_materials")))
+	_refresh_systems_text()
+	_save_game()
+
+
 func _use_ration() -> void:
 	if not world_active or paused:
 		return
@@ -420,7 +452,7 @@ func _refresh_systems_text() -> void:
 	if not is_instance_valid(systems_label) or gameplay == null:
 		return
 	var region_name: String = localization.text_for(str(gameplay.current_region.get("name_key", "region_verdant")))
-	systems_label.text = "%s  |  %s %d  |  %s %d/%d  |  %s %d  |  %s %d  |  %s %d" % [region_name, localization.text_for("level"), gameplay.level, localization.text_for("health"), gameplay.player_health, gameplay.PLAYER_MAX_HEALTH, localization.text_for("xp"), gameplay.xp, localization.text_for("dust"), gameplay.inventory.continuum_dust, localization.text_for("fragments"), gameplay.inventory.shard_fragment] + "  |  " + localization.text_for("rations") + " " + str(gameplay.inventory.field_ration)
+	systems_label.text = "%s  |  %s %d  |  %s %d/%d  |  %s %d  |  %s %d  |  %s %d" % [region_name, localization.text_for("level"), gameplay.level, localization.text_for("health"), gameplay.player_health, gameplay.PLAYER_MAX_HEALTH, localization.text_for("xp"), gameplay.xp, localization.text_for("dust"), gameplay.inventory.continuum_dust, localization.text_for("fragments"), gameplay.inventory.shard_fragment] + "  |  " + localization.text_for("rations") + " " + str(gameplay.inventory.field_ration) + "  |  " + localization.text_for("weapon_tier") + " " + str(gameplay.weapon_tier) + "  |  " + localization.text_for("armor_tier") + " " + str(gameplay.armor_tier)
 	if gameplay.quest_stage == 0:
 		objective_label.text = localization.text_for("quest_speak")
 	elif gameplay.quest_stage == 1:

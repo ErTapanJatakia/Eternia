@@ -1,7 +1,7 @@
 extends RefCounted
 ## Offline RPG state, encounters and progression. All simulation remains local.
 
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const REGIONS := [
 	{"id":"verdant","name_key":"region_verdant","description_key":"region_verdant_desc","npc_key":"npc_lyra","npc_position":Vector2(340, 330),"enemy_positions":[Vector2(560, 300),Vector2(780, 470),Vector2(930, 280)]},
 	{"id":"frostveil","name_key":"region_frostveil","description_key":"region_frostveil_desc","npc_key":"npc_kael","npc_position":Vector2(300, 300),"enemy_positions":[Vector2(520, 270),Vector2(760, 440),Vector2(980, 300)]},
@@ -25,6 +25,8 @@ var inventory: Dictionary = {"continuum_dust": 0, "field_ration": 2, "shard_frag
 var quest_stage := 0
 var enemies: Array[Dictionary] = []
 var defeated_total := 0
+var weapon_tier := 0
+var armor_tier := 0
 var current_region: Dictionary:
 	get:
 		return REGIONS[region_index]
@@ -44,6 +46,8 @@ func start_new_journey() -> void:
 	inventory = {"continuum_dust": 0, "field_ration": 2, "shard_fragment": 0}
 	quest_stage = 0
 	defeated_total = 0
+	weapon_tier = 0
+	armor_tier = 0
 	_spawn_enemies()
 
 
@@ -77,7 +81,7 @@ func update_world(player_position: Vector2, delta: float) -> bool:
 			enemy_position += direction * (42.0 + region_index * 5.0) * delta
 			enemy["position"] = enemy_position
 		elif distance <= ENEMY_ATTACK_RANGE and attack_timer <= 0.0:
-			player_health = maxi(0, player_health - (7 + region_index * 2))
+			player_health = maxi(0, player_health - maxi(1, 7 + region_index * 2 - armor_tier * 2))
 			attack_timer = 1.25
 			if player_health <= 0:
 				player_health = 40
@@ -129,7 +133,7 @@ func attack(player_position: Vector2) -> Dictionary:
 			nearest_index = i
 	if nearest_index < 0:
 		return {"key":"attack_miss"}
-	enemies[nearest_index].health -= 1
+	enemies[nearest_index].health -= 1 + weapon_tier
 	if enemies[nearest_index].health <= 0:
 		enemies[nearest_index].alive = false
 		defeated_total += 1
@@ -141,6 +145,45 @@ func attack(player_position: Vector2) -> Dictionary:
 			return {"key":"encounter_complete", "defeated":true, "quest_complete":true}
 		return {"key":"enemy_defeated", "defeated":true}
 	return {"key":"enemy_hit", "health":enemies[nearest_index].health}
+
+
+
+func upgrade_weapon() -> Dictionary:
+	if weapon_tier >= 3:
+		return {"key":"equipment_max"}
+	var dust_cost := 10 + weapon_tier * 10
+	var fragment_cost := 2 + weapon_tier
+	if int(inventory.get("continuum_dust", 0)) < dust_cost or int(inventory.get("shard_fragment", 0)) < fragment_cost:
+		return {"key":"upgrade_materials", "dust":dust_cost, "fragments":fragment_cost}
+	inventory.continuum_dust -= dust_cost
+	inventory.shard_fragment -= fragment_cost
+	weapon_tier += 1
+	return {"key":"weapon_upgraded", "tier":weapon_tier}
+
+
+func upgrade_armor() -> Dictionary:
+	if armor_tier >= 3:
+		return {"key":"equipment_max"}
+	var dust_cost := 10 + armor_tier * 10
+	var fragment_cost := 2 + armor_tier
+	if int(inventory.get("continuum_dust", 0)) < dust_cost or int(inventory.get("shard_fragment", 0)) < fragment_cost:
+		return {"key":"upgrade_materials", "dust":dust_cost, "fragments":fragment_cost}
+	inventory.continuum_dust -= dust_cost
+	inventory.shard_fragment -= fragment_cost
+	armor_tier += 1
+	return {"key":"armor_upgraded", "tier":armor_tier}
+
+
+func quest_journal() -> Dictionary:
+	var stage_key := "quest_speak" if quest_stage == 0 else "quest_hunt" if quest_stage == 1 else "quest_gate"
+	return {
+		"region_key":str(current_region.get("name_key", "region_verdant")),
+		"objective_key":stage_key,
+		"living_enemies":_living_enemies(),
+		"defeated_total":defeated_total,
+		"region_number":region_index + 1,
+		"region_count":REGIONS.size()
+	}
 
 
 func use_field_ration() -> Dictionary:
@@ -190,6 +233,8 @@ func to_dict() -> Dictionary:
 		"inventory": inventory.duplicate(true),
 		"quest_stage": quest_stage,
 		"defeated_total": defeated_total,
+		"weapon_tier": weapon_tier,
+		"armor_tier": armor_tier,
 		"enemies": enemy_data
 	}
 
@@ -206,6 +251,8 @@ func load_state(data: Dictionary) -> void:
 	player_health = clampi(int(data.get("player_health", PLAYER_MAX_HEALTH)), 1, PLAYER_MAX_HEALTH)
 	quest_stage = clampi(int(data.get("quest_stage", 0)), 0, 2)
 	defeated_total = clampi(int(data.get("defeated_total", 0)), 0, 100000)
+	weapon_tier = clampi(int(data.get("weapon_tier", 0)), 0, 3)
+	armor_tier = clampi(int(data.get("armor_tier", 0)), 0, 3)
 	attack_cooldown = 0.0
 	var saved_inventory: Variant = data.get("inventory", {})
 	inventory = {"continuum_dust":0, "field_ration":2, "shard_fragment":0}

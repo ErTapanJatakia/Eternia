@@ -1,7 +1,7 @@
 # ETERNIA v1 — Delivery Register
 
-**Baseline:** `main` at `f9520ecac1908f4dd8d61b0b7df47ddc5ce0f92d` (PR #2 RPG slice merged)  
-**Delivery branches:** `v1/full-delivery` (merged); `v1/survival-combat-loop` (active)  
+**Baseline:** `main` at `65d9869b110bdcf57645e6bbd8ad7736ff4529d2` (PR #3 survival/combat slice merged)  
+**Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop` (merged); `v1/equipment-crafting` (active PR #4 candidate)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
@@ -23,31 +23,31 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | In progress | Run #39 passed full import/startup/debug APK export on PR #2 head; post-merge main Run #40 is pending |
+| E-002 | Godot Android export pipeline | In progress | PR #3 Run #44 passed all build/export steps; post-merge main Run #46 is in progress |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
 | E-006 | Device compatibility and tablet layouts | Physical acceptance passed; further responsive polish in progress | Owner confirms all current physical acceptance checks completed; future feature changes require regression |
-| E-007 | English (India) localization | Current slice physically accepted | New RPG strings validated on device; new survival strings in PR #3 require regression |
-| E-008 | Russian localization | Current slice physically accepted | New RPG strings validated on device; new survival strings in PR #3 require regression |
+| E-007 | English (India) localization | Current integrated slice physically accepted | Gate 0, RPG and survival/combat strings physically accepted; equipment strings await regression |
+| E-008 | Russian localization | Current integrated slice physically accepted | Gate 0, RPG and survival/combat strings physically accepted; equipment strings await regression |
 | E-009 | Offline-only verification | Done for accepted integrated slice | Airplane-mode and offline behaviour physically confirmed; recheck final release candidate |
-| E-010 | Save/load and local persistence | Schema v2 physically accepted; schema v3 pending | Current PR #2 save/load and force-stop recovery accepted; new health/AI state migration requires validation |
+| E-010 | Save/load and local persistence | Schema v3 physically accepted; schema v4 pending | PR #3 health/enemy-state persistence accepted; equipment tier persistence awaits CI and physical regression |
 | E-011 | Core game loop and player controller | In progress | Five-region progression and encounter loop integrated; full gameplay polish remains |
 | E-012 | World map and exploration | In progress | Five-region route and eastern-gate transitions integrated; distinct layouts/biomes remain |
 | E-013 | Original world regions and environments | In progress | Five named regions and guide/enemy data integrated; original biome art and unique layouts remain |
 | E-014 | NPCs and interaction system | In progress | Per-region guide markers and proximity interaction integrated; richer NPC schedules/behaviours remain |
 | E-015 | Dialogue and narrative system | In progress | Localized guide dialogue and regional narrative prompts integrated; branching dialogue/journal remain |
-| E-016 | Combat mechanics | In progress | Touch attack action, range checks, enemy health and defeat feedback integrated; animation/cooldowns/balance remain |
-| E-017 | Enemy behaviours and encounters | In progress | Three-enemy regional encounter and reward loop integrated; distinct AI/archetypes remain |
+| E-016 | Combat mechanics | In progress | Range, cooldown, enemy health, pursuit and armour mitigation integrated; animation and balance polish remain |
+| E-017 | Enemy behaviours and encounters | In progress | Three-enemy regional encounter with bounded pursuit/contact damage integrated; distinct AI/archetypes remain |
 | E-018 | Character progression and abilities | In progress | XP, levels, thresholds and level-up ration rewards integrated; ability unlocks remain |
-| E-019 | Inventory and equipment | In progress | Local resource inventory and rewards integrated; inventory screen, equipment and item use remain |
+| E-019 | Inventory and equipment | In progress | Dust, fragments, rations and weapon/armour upgrade tiers with crafting controls; full inventory/equipment screen remains |
 | E-020 | Quests and objectives | In progress | Regional guide/hunt/gate quest loop and localized objectives integrated; quest journal and richer chains remain |
-| E-021 | Items, resources and economy | In progress | Continuum Dust, Shard Fragments and Field Rations with enemy/level rewards; crafting/trading/economy remain |
+| E-021 | Items, resources and economy | In progress | Continuum Dust and Shard Fragments now fund tiered weapon/armour upgrades; broader economy/trading remains |
 | E-022 | Audio, music and sound effects | Pending | Original/procedural audio, settings and mute controls |
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings and accessibility | In progress | Existing menus/settings; expand navigation, scaling, contrast, text, input and accessibility checks |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | In progress | Schema v2 and backup recovery physically accepted; schema v3 adds health and enemy positions with v1/v2 compatibility |
+| E-026 | Crash handling and save integrity | In progress | Outer save envelope v2 plus gameplay schema v3 accepted; gameplay schema v4 adds persisted equipment tiers and awaits validation |
 | E-027 | Security and privacy review | In progress | Offline/no-network baseline; complete permissions, dependency, storage and privacy review |
 | E-028 | Full regression and device testing | Current integrated slice physically accepted | Owner confirms all physical acceptance checks completed; each future integrated release candidate still needs regression |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
@@ -89,17 +89,17 @@ The following are intentionally held rather than fabricated:
 | Stage | Status |
 |---|---|
 | GitHub source of truth | Operational |
-| Godot 4.7.2 Android debug export | Run #39 passed import, startup, APK export and artifact upload; post-merge Run #40 pending |
+| Godot 4.7.2 Android debug export | PR #3 Run #44 passed; post-merge main Run #46 in progress |
 | Gate 0 gameplay slice | Integrated |
 | English/Russian Gate 0 localization | Physically passed |
-| Local persistence | Gate 0 and RPG schema v2 physically accepted; schema v3 compatibility/regression pending |
+| Local persistence | Gate 0 and gameplay schema v3 physically accepted; schema v4 compatibility/regression pending |
 | Gate 0 offline behaviour | Physically passed |
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
-| Full v1 systems implementation | In progress; first RPG vertical slice integrated |
+| Full v1 systems implementation | In progress; RPG, survival/combat merged; equipment crafting on PR #4 candidate |
 | Automated v1 regression | Pending |
-| Integrated RPG slice physical acceptance | Completed and confirmed by owner |
+| Integrated RPG and survival/combat physical acceptance | Completed and confirmed by owner |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
 
@@ -107,6 +107,11 @@ The following are intentionally held rather than fabricated:
 
 The v1 release state remains **Not ready** until all implementation tasks are evidenced, automated checks pass, final physical regression is accepted, and owner-controlled store/signing/legal gates are complete.
 
-## Latest survival/combat integration batch (PR #3)
+## Merged survival/combat integration batch (PR #3)
 
-The active branch `v1/survival-combat-loop` adds local enemy pursuit and contact attacks, player health, a recovery point after defeat, attack cadence, Field Ration healing, and persistence schema v3. Schema v3 accepts schema v2 saves and initializes health safely; schema v1 compatibility remains handled by the existing save manager. This batch is not validated until Android CI and physical regression pass.
+The merged branch `v1/survival-combat-loop` added local enemy pursuit and contact attacks, player health, a recovery point after defeat, attack cadence, Field Ration healing, and persistence schema v3. The owner confirmed all physical acceptance checks; PR #3 was squash-merged as `65d9869b110bdcf57645e6bbd8ad7736ff4529d2`.
+
+
+## Next equipment-crafting integration batch (PR #4 candidate)
+
+The branch `v1/equipment-crafting` adds tiered weapon and armour upgrades funded by Continuum Dust and Shard Fragments. Weapon tiers increase damage; armour tiers reduce incoming damage. Both cap at tier 3 with escalating costs and localized feedback. Gameplay save schema v4 persists equipment tiers while retaining schema v2/v3 loading defaults. A quest-journal data projection is exposed for a future journal UI. Automated CI and physical regression are pending; this branch is not merged.

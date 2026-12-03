@@ -60,3 +60,11 @@ no_rations,You have no Field Rations.
 health_full,Your health is already full.
 ration_used,Field Ration used. You feel stronger.
 player_recovered,You were overwhelmed and recovered at the safe point.
+upgrade_weapon,Forge Weapon
+upgrade_armor,Forge Armour
+weapon_tier,Weapon
+armor_tier,Armour
+equipment_max,Equipment is already at its highest tier.
+upgrade_materials,Not enough Dust or Shard Fragments for this upgrade.
+weapon_upgraded,Weapon upgraded. Your strikes are stronger.
+armor_upgraded,Armour upgraded. Incoming damage is reduced.
