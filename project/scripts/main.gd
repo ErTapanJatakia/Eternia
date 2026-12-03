@@ -3,6 +3,8 @@ extends Node2D
 const PLAYER_SCRIPT := preload("res://scripts/player.gd")
 const LOCALIZATION_SCRIPT := preload("res://scripts/localization.gd")
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
+const JOYSTICK_SCRIPT := preload("res://scripts/joystick.gd")
+const SETTINGS_PATH := "user://eternia_settings.cfg"
 const SHARD_POSITIONS := [
 	Vector2(280, 265),
 	Vector2(510, 520),
@@ -32,12 +34,17 @@ var language_button: Button
 var pause_button: Button
 var resume_button: Button
 var save_return_button: Button
-var direction_buttons: Dictionary = {}
+var joystick: Control
+var joystick_direction := Vector2.ZERO
+var joystick_side := "left"
+var joystick_side_button: Button
+var hud_language_button: Button
 
 
 func _ready() -> void:
 	localization = LOCALIZATION_SCRIPT.new()
-	localization.load_locale()
+	_load_settings()
+	localization.load_locale(localization.current_locale)
 	_register_input_actions()
 	_build_world()
 	_build_interface()
@@ -99,6 +106,8 @@ func _build_interface() -> void:
 	continue_button.pressed.connect(_continue_game)
 	language_button = _make_button(title_panel)
 	language_button.pressed.connect(_change_language)
+	joystick_side_button = _make_button(title_panel)
+	joystick_side_button.pressed.connect(_toggle_joystick_side)
 
 	game_hud = Control.new()
 	game_hud.name = "GameHUD"
@@ -125,13 +134,20 @@ func _build_interface() -> void:
 	notice_label.size = Vector2(440, 40)
 	game_hud.add_child(notice_label)
 
+	hud_language_button = _make_button(game_hud)
+	hud_language_button.custom_minimum_size = Vector2(170, 44)
+	hud_language_button.size = hud_language_button.custom_minimum_size
+	hud_language_button.pressed.connect(_change_language)
 	pause_button = _make_button(game_hud)
 	pause_button.pressed.connect(_toggle_pause)
 
-	_add_direction_button("◀", "move_left")
-	_add_direction_button("▶", "move_right")
-	_add_direction_button("▲", "move_up")
-	_add_direction_button("▼", "move_down")
+	joystick = Control.new()
+	joystick.name = "VirtualJoystick"
+	joystick.set_script(JOYSTICK_SCRIPT)
+	joystick.custom_minimum_size = Vector2(176, 176)
+	joystick.size = joystick.custom_minimum_size
+	joystick.direction_changed.connect(_set_joystick_direction)
+	game_hud.add_child(joystick)
 
 	pause_panel = Control.new()
 	pause_panel.name = "PausePanel"
@@ -166,25 +182,35 @@ func _make_button(parent: Node) -> Button:
 	return button
 
 
-func _add_direction_button(caption: String, action: String) -> void:
-	var button := _make_button(game_hud)
-	button.text = caption
-	button.custom_minimum_size = Vector2(68, 62)
-	button.size = button.custom_minimum_size
-	button.add_theme_font_size_override("font_size", 26)
-	button.modulate = Color(0.84, 0.91, 1.0, 0.94)
-	button.button_down.connect(_press_movement.bind(action))
-	button.button_up.connect(_release_movement.bind(action))
-	button.tree_exiting.connect(_release_movement.bind(action))
-	direction_buttons[action] = button
+func _set_joystick_direction(direction: Vector2) -> void:
+	joystick_direction = direction
+	if is_instance_valid(player):
+		player.virtual_direction = direction
 
 
-func _press_movement(action: String) -> void:
-	Input.action_press(action)
+func _load_settings() -> void:
+	var settings := ConfigFile.new()
+	if settings.load(SETTINGS_PATH) == OK:
+		localization.current_locale = str(settings.get_value("localization", "locale", "en-IN"))
+		joystick_side = str(settings.get_value("controls", "joystick_side", "left"))
+	if joystick_side != "right":
+		joystick_side = "left"
 
 
-func _release_movement(action: String) -> void:
-	Input.action_release(action)
+func _save_settings() -> void:
+	var settings := ConfigFile.new()
+	settings.set_value("localization", "locale", localization.current_locale)
+	settings.set_value("controls", "joystick_side", joystick_side)
+	var result := settings.save(SETTINGS_PATH)
+	if result != OK:
+		push_warning("Unable to save local ETERNIA settings.")
+
+
+func _toggle_joystick_side() -> void:
+	joystick_side = "right" if joystick_side == "left" else "left"
+	_save_settings()
+	_refresh_text()
+	_layout_interface()
 
 
 func _refresh_text() -> void:
@@ -193,6 +219,8 @@ func _refresh_text() -> void:
 	new_game_button.text = localization.text_for("menu_new")
 	continue_button.text = localization.text_for("menu_continue")
 	language_button.text = "%s: %s" % [localization.text_for("menu_language"), localization.current_locale]
+	hud_language_button.text = "%s: %s" % [localization.text_for("menu_language"), localization.current_locale]
+	joystick_side_button.text = "%s: %s" % [localization.text_for("control_side"), localization.text_for("control_side_" + joystick_side)]
 	pause_button.text = localization.text_for("pause")
 	resume_button.text = localization.text_for("resume")
 	save_return_button.text = localization.text_for("save_return")
@@ -210,16 +238,13 @@ func _layout_interface() -> void:
 	new_game_button.position = Vector2(54, 220)
 	continue_button.position = Vector2(54, 286)
 	language_button.position = Vector2(54, 352)
+	joystick_side_button.position = Vector2(54, 418)
+	hud_language_button.position = Vector2(34, 34)
 	progress_label.position = Vector2(size.x - 300, 34)
 	objective_label.position = Vector2(size.x - 360, 72)
 	notice_label.position = Vector2(size.x * 0.5 - 220, 128)
-	pause_button.position = Vector2(size.x - 230, size.y - 82)
-	var base_x := 34.0
-	var base_y := size.y - 190.0
-	direction_buttons["move_left"].position = Vector2(base_x, base_y + 64.0)
-	direction_buttons["move_right"].position = Vector2(base_x + 142.0, base_y + 64.0)
-	direction_buttons["move_up"].position = Vector2(base_x + 71.0, base_y)
-	direction_buttons["move_down"].position = Vector2(base_x + 71.0, base_y + 128.0)
+	pause_button.position = Vector2(size.x - 230, 34)
+	joystick.position = Vector2(34, size.y - 210) if joystick_side == "left" else Vector2(size.x - 210, size.y - 210)
 	pause_panel.get_meta("pause_title").position = Vector2(size.x * 0.5 - 90, size.y * 0.5 - 120)
 	resume_button.position = Vector2(size.x * 0.5 - 105, size.y * 0.5 - 48)
 	save_return_button.position = Vector2(size.x * 0.5 - 105, size.y * 0.5 + 18)
@@ -228,6 +253,9 @@ func _layout_interface() -> void:
 func _show_title() -> void:
 	world_active = false
 	paused = false
+	joystick_direction = Vector2.ZERO
+	if is_instance_valid(joystick):
+		joystick.reset_stick()
 	title_panel.visible = true
 	game_hud.visible = false
 	pause_panel.visible = false
@@ -240,6 +268,8 @@ func _show_title() -> void:
 func _show_game() -> void:
 	world_active = true
 	paused = false
+	joystick_direction = Vector2.ZERO
+	player.virtual_direction = Vector2.ZERO
 	title_panel.visible = false
 	game_hud.visible = true
 	pause_panel.visible = false
@@ -283,6 +313,7 @@ func _continue_game() -> void:
 
 func _change_language() -> void:
 	localization.toggle_locale()
+	_save_settings()
 	_refresh_text()
 	_layout_interface()
 
@@ -294,8 +325,9 @@ func _toggle_pause() -> void:
 	pause_panel.visible = paused
 	if paused:
 		_save_game()
-		for action in direction_buttons:
-			Input.action_release(action)
+		joystick_direction = Vector2.ZERO
+		player.virtual_direction = Vector2.ZERO
+		joystick.reset_stick()
 	get_tree().paused = paused
 	pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 
@@ -315,7 +347,10 @@ func _update_progress() -> void:
 	if not is_instance_valid(progress_label):
 		return
 	progress_label.text = localization.text_for("hud_shards") % [collected_shards.size(), SHARD_POSITIONS.size()]
-	objective_label.text = localization.text_for("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else localization.text_for("objective")
+	var complete := collected_shards.size() == SHARD_POSITIONS.size()
+	objective_label.text = localization.text_for("objective_complete") if complete else localization.text_for("objective")
+	if complete:
+		notice_label.text = localization.text_for("objective_complete")
 
 
 func _process(_delta: float) -> void:
@@ -328,8 +363,8 @@ func _process(_delta: float) -> void:
 		var shard_id := "shard_%02d" % index
 		if not collected_shards.has(shard_id) and player.position.distance_to(SHARD_POSITIONS[index]) < 42.0:
 			collected_shards.append(shard_id)
-			notice_label.text = localization.text_for("shard_found")
 			_update_progress()
+			notice_label.text = localization.text_for("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else localization.text_for("shard_found")
 			_save_game()
 			queue_redraw()
 
