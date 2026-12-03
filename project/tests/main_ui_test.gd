@@ -85,6 +85,24 @@ func _run_tests() -> void:
 	_expect(not bool(main.get("overlay_panel").visible), "Android Back closes the inventory overlay")
 	_expect(not paused, "Android Back from inventory resumes the game tree")
 	_expect(get_root().gui_get_focus_owner() == main.get("inventory_button"), "Android Back from inventory restores focus to its opening HUD control")
+
+	main.call("_show_journal")
+	var android_back_release := InputEventKey.new()
+	android_back_release.keycode = KEY_BACK
+	android_back_release.pressed = false
+	main.call("_unhandled_input", android_back_release)
+	_expect(bool(main.get("overlay_panel").visible), "Android Back key release does not dismiss the journal")
+	var android_back_echo := InputEventKey.new()
+	android_back_echo.keycode = KEY_BACK
+	android_back_echo.pressed = true
+	android_back_echo.echo = true
+	main.call("_unhandled_input", android_back_echo)
+	_expect(bool(main.get("overlay_panel").visible), "Android Back key echo does not dismiss the journal")
+	main.call("_unhandled_input", android_back)
+	_expect(not bool(main.get("overlay_panel").visible), "Android Back closes the quest journal")
+	_expect(not paused, "Android Back from journal resumes the game tree")
+	_expect(get_root().gui_get_focus_owner() == main.get("journal_button"), "Android Back from journal restores focus to its opening HUD control")
+
 	main.call("_unhandled_input", android_back)
 	_expect(bool(main.get("paused")) and paused, "Android Back during gameplay opens the pause menu")
 	_expect(get_root().gui_get_focus_owner() == main.get("resume_button"), "Android Back pause menu focuses Resume")
