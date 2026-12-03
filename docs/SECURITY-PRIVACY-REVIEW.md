@@ -51,3 +51,8 @@ The current design does not require player identity, email address, phone number
 ## 6. Current assessment
 
 The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The automated offline/privacy policy test passed in Android gate Run #76. Additional save-coordinate hardening and localization parity checks are being validated in Run #80. This document is an engineering review, not a formal security certification or legal privacy opinion.
+
+
+## Additional local save input bounds
+
+The local save reader rejects files larger than 256 KiB before JSON parsing. The current five-shard game schema is enforced as a unique allowlist (`shard_00` through `shard_04`); unknown, duplicate, non-string and excess shard entries invalidate the primary payload and permit recovery only from a valid backup. Gameplay integer fields reject fractional values rather than truncating them. These are defensive local-data integrity controls, not a claim that a modified local save can be prevented from being edited by the device owner. Automated validation is pending in Run #95.
