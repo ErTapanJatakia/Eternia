@@ -27,3 +27,16 @@
 
 ## Future architecture constraints
 All progress must remain local and versioned. No online services, tracking, advertising, or paid infrastructure may be introduced without a separate scope and cost review.
+
+
+## Integrated RPG slice (v1/full-delivery)
+
+- `scripts/gameplay_systems.gd` owns deterministic local progression state, the five-region catalog, NPC guide locations, enemy encounter state, XP/levels, resource inventory, quest stages and region unlocks.
+- The current vertical slice uses a region-guide interaction, a three-enemy encounter and an eastern gate. Completing a regional hunt unlocks the next region.
+- Five named regions are defined: Verdant Reach, Frostveil, Ashen Dominion, Drowned Expanse and Celestial Divide.
+- Combat and progression are offline and deterministic. Defeated enemies grant XP, Continuum Dust and Shard Fragments; level-ups grant a Field Ration.
+- Save schema v2 persists region, player position, shards, quest stage, level/XP, inventory and enemy state.
+- Save writes use a temporary file and replacement, retaining a backup for recovery. Schema v1 saves remain readable and initialize the new RPG state at its safe default.
+- English (India) and Russian resources now include region names, quest objectives, interaction/combat feedback and guide dialogue.
+
+This remains a first integrated RPG slice: region content uses placeholder geometry and shared enemy archetypes. It is not yet a content-complete RPG. Original region art, character animation, distinct enemy behaviours, dialogue branching, full quest journal, equipment UI, balanced progression, audio and broad device performance work remain in the v1 register.
