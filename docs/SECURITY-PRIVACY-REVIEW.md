@@ -113,3 +113,8 @@ The main scene now remains responsive to input while the scene tree is paused, w
 ## 10. Focus restoration regression coverage — 3 December 2026
 
 The main UI test now explicitly verifies the GUI focus owner at each accessibility transition: inventory and journal opening focus their close control; closing each overlay restores focus to its originating HUD button; Escape dismissal performs the same restoration; opening the pause menu focuses Resume; and Escape-resume restores focus to the pause HUD control. These are automated focus-owner assertions in commit `4f32ed9b6e7faa8c6d38a07c12fc60c243bb3b0a`. They are implemented but remain pending a fresh GitHub Actions run. Existing Run #133 validates the preceding keyboard navigation and paused-simulation implementation, not these new assertions.
+
+
+## 11. Focus restoration assertions — CI evidence — 3 December 2026
+
+Run #134 (`47117354783`) passed on `4f32ed9b6e7faa8c6d38a07c12fc60c243bb3b0a`. The UI regression now verifies focus owner at overlay/pause transitions and on return to the originating HUD controls. The complete Android workflow also passed save recovery, gameplay validation, responsive/modal regression, localization, offline/privacy, APK export and manifest audit. Artifact `15727027153` SHA-256 `fcf42a54bbebc1c7efaa0ddca7666e5da62755a1fea5174bdbc266482155043b`. Two subsequent PR commits changed documentation only; the current PR head has no unvalidated runtime/test source changes. Physical phone/tablet acceptance remains pending at 24:00 IST.
