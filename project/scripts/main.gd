@@ -533,6 +533,8 @@ func _save_game() -> bool:
 			_show_save_failure()
 		elif is_instance_valid(notice_label):
 			notice_label.text = localization.text_for("save_failed")
+	elif is_instance_valid(notice_label) and notice_label.text == localization.text_for("save_failed"):
+		notice_label.text = ""
 	return saved
 
 
