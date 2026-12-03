@@ -203,6 +203,39 @@ func _run_tests() -> void:
 	_expect(str(armor_upgrade.get("key", "")) == "armor_upgraded", "armour upgrade succeeds when materials meet the cost")
 	_expect(crafting_armor_systems.armor_tier == 1, "successful armour upgrade advances its tier")
 
+	var max_weapon_systems = GAMEPLAY.new()
+	max_weapon_systems.weapon_tier = 3
+	_expect(str(max_weapon_systems.upgrade_weapon().get("key", "")) == "equipment_max", "weapon upgrade is blocked at the maximum tier")
+	_expect(max_weapon_systems.weapon_tier == 3, "maximum weapon tier remains unchanged")
+
+	var max_armor_systems = GAMEPLAY.new()
+	max_armor_systems.armor_tier = 3
+	_expect(str(max_armor_systems.upgrade_armor().get("key", "")) == "equipment_max", "armour upgrade is blocked at the maximum tier")
+	_expect(max_armor_systems.armor_tier == 3, "maximum armour tier remains unchanged")
+
+	var armor_cost_systems = GAMEPLAY.new()
+	armor_cost_systems.inventory.continuum_dust = 10
+	armor_cost_systems.inventory.shard_fragment = 2
+	armor_cost_systems.upgrade_armor()
+	_expect(armor_cost_systems.inventory.continuum_dust == 0 and armor_cost_systems.inventory.shard_fragment == 0, "armour upgrade deducts the exact material cost")
+
+	var multi_level_systems = GAMEPLAY.new()
+	multi_level_systems._add_xp(250)
+	_expect(multi_level_systems.level == 3, "large XP reward processes multiple level thresholds")
+	_expect(multi_level_systems.xp == 0 and multi_level_systems.xp_to_next == 200, "multiple level-ups preserve the remaining XP and next threshold")
+	_expect(multi_level_systems.inventory.field_ration == 4, "each level-up grants exactly one field ration")
+
+	var reward_systems = GAMEPLAY.new()
+	reward_systems.enemies[0].position = Vector2(500.0, 300.0)
+	reward_systems.enemies[0].health = 2
+	reward_systems.attack(Vector2(500.0, 300.0))
+	reward_systems.attack_cooldown = 0.0
+	var kill_reward: Dictionary = reward_systems.attack(Vector2(500.0, 300.0))
+	_expect(str(kill_reward.get("key", "")) == "enemy_defeated", "defeating an enemy returns the defeat event")
+	_expect(reward_systems.defeated_total == 1, "enemy defeat increments the total defeat count")
+	_expect(reward_systems.xp == 35, "enemy defeat grants the expected XP reward")
+	_expect(reward_systems.inventory.continuum_dust == 2 and reward_systems.inventory.shard_fragment == 1, "enemy defeat grants the expected crafting materials")
+
 	var ration_systems = GAMEPLAY.new()
 	ration_systems.player_health = 60
 	ration_systems.inventory.field_ration = 1
