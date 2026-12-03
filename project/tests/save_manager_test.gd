@@ -1,0 +1,64 @@
+extends SceneTree
+
+const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
+const SAVE_PATH := "user://eternia_save.json"
+const BACKUP_PATH := SAVE_PATH + ".bak"
+const TEMP_PATH := SAVE_PATH + ".tmp"
+const BACKUP_TEMP_PATH := SAVE_PATH + ".bak.tmp"
+
+
+func _initialize() -> void:
+	call_deferred("_run_tests")
+
+
+func _run_tests() -> void:
+	_cleanup()
+	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
+	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save succeeds and stages backup")
+	_expect(_write_text(SAVE_PATH, "{broken"), "corrupt primary fixture written")
+	var recovered := SAVE_MANAGER.load_game()
+	var recovered_position: Dictionary = recovered.get("player_position", {})
+	_expect(not recovered.is_empty(), "valid backup recovers after primary corruption")
+	_expect(float(recovered_position.get("x", -1.0)) == 100.0, "backup retains previous player position")
+	_expect(recovered.get("collected_shards", []) == ["shard_00"], "backup retains previous shard progress")
+	_expect(not SAVE_MANAGER.save_game(Vector2(500.0, 600.0), [], {"schema_version": 4}), "invalid primary is not rotated into backup")
+	_expect(_read_text(SAVE_PATH) == "{broken", "failed save leaves invalid primary untouched")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 1,
+		"player_position": {"x": 12.0, "y": 34.0},
+		"collected_shards": ["shard_02"]
+	})), "legacy envelope fixture written")
+	var legacy := SAVE_MANAGER.load_game()
+	_expect(legacy.get("gameplay_state", null) is Dictionary, "legacy envelope initializes gameplay state")
+	_expect((legacy.get("gameplay_state", {}) as Dictionary).is_empty(), "legacy gameplay state defaults empty")
+	_cleanup()
+	print("ETERNIA save-manager recovery tests passed.")
+	quit(0)
+
+
+func _expect(condition: bool, description: String) -> void:
+	if not condition:
+		push_error("Save-manager test failed: " + description)
+		quit(1)
+
+
+func _write_text(path: String, value: String) -> bool:
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(value)
+	file.flush()
+	return true
+
+
+func _read_text(path: String) -> String:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return ""
+	return file.get_as_text()
+
+
+func _cleanup() -> void:
+	for path in [SAVE_PATH, BACKUP_PATH, TEMP_PATH, BACKUP_TEMP_PATH]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
