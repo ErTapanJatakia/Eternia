@@ -776,3 +776,30 @@ Artifact `15754723039`, size 28,369,544 bytes; archive SHA-256 `8b956b0ed5dbf697
 | # | Milestone | Status |
 |---:|---|---|
 | 124 | Reject a structurally valid envelope whose gameplay fields are semantically invalid and recover the validated backup | Regression added in `9071228724b39d13fb92ffcf764ec0d640a7cb28`; full Android workflow Run #205 (`47164252764`) queued |
+
+
+## Run #205 — semantic gameplay-save validation and full Android gate passed — 3 December 2026
+
+Run #205 (`47164252764`) completed successfully: all 17 substantive Android workflow stages and post-job cleanup passed on source/test commit `9071228724b39d13fb92ffcf764ec0d640a7cb28`.
+
+The save validation regression verified:
+- Known gameplay fields are validated semantically, not only for JSON serializability.
+- Integer/range checks reject fractional or out-of-range region/progression/health/quest/equipment values.
+- Inventory payloads must be dictionaries with bounded integer item counts.
+- Enemy payloads must have a bounded array size, dictionary entries, valid health and boolean alive state.
+- Saved enemy coordinates are checked against world bounds for schema v3+.
+- String/array region-index values are rejected before numeric conversion.
+- A structurally valid primary envelope with semantically invalid gameplay fields is rejected and a valid backup is recovered.
+- Rejected writes preserve the existing primary bytes.
+
+Full project import/startup, save recovery/legacy compatibility, gameplay validation/bounds, responsive/modal UI, English/Russian localization, offline/privacy checks, Android debug export and manifest audit passed.
+
+Manifest verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game category, `isGame=true`, landscape orientation, exported launcher alias, packaged icon and no INTERNET permission.
+
+Artifact `15756205407`, size 28,371,985 bytes; archive SHA-256 `3a1acdad5d7b90bd8b959a032000da2d2298e00d51f1f1dd156539aeb8898213`; APK SHA-256 `6d70e2080f75bba184318bee1168268953b75a26523609e8152f26b19975a9cb`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+## Integration tracker update — milestone 125 — semantic gameplay-save validation — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 125 | Semantic gameplay-field validation, malformed region-index type rejection, and backup fallback from a structurally valid but semantically invalid primary | Passed in Run #205 |
