@@ -401,3 +401,10 @@ Source review identified that Android 16 may ignore orientation restrictions for
 Run #196 (`47160600784`) passed all 17 substantive workflow stages and cleanup. The packaged APK manifest confirms Android `appCategory=game`, `isGame=true`, and landscape `screenOrientation`, plus minimum SDK 24, target SDK 36, package/launcher/icon identity and no INTERNET permission. This implements the Android 16 large-screen game exception for the landscape-only app.
 
 Artifact `15754420295`, 28,368,950 bytes; archive SHA-256 `15634906f2f394a2bfe28b795c678017def355d95a7c767dd9230372eada0724`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Run #200 — save recovery repair and Android manifest audit passed — 3 December 2026
+
+Run #200 (`47162593317`) passed all 17 substantive stages and cleanup. Save tests now prove absent-primary recovery, corrupt-primary recovery, safe repair from a valid backup, preservation of that backup, and fail-closed behaviour when no valid backup exists. The APK manifest audit again verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game classification, landscape orientation, launcher alias/icon and no INTERNET permission.
+
+Artifact `15754723039`, 28,369,544 bytes; archive SHA-256 `8b956b0ed5dbf6971edd3b8ddd2188db7845b0dcf5a77593805bec8e6e35be85`; APK SHA-256 `e92d592dfc5225316abbbba4c58906ec8951d22f84e41fb1b256691ddd6246ba`. Debug validation APK only; not production-signed.
