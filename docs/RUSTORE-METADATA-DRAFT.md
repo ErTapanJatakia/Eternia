@@ -27,6 +27,8 @@ Character count: 55 / 80 maximum.
 
 **Full description**
 
+Character count: approximately 1,050 / 4,000 maximum (under the 2,000-character shortened view).
+
 ETERNIA is an offline single-player journey across five fractured realms. Meet regional guides, face the creatures of the rifts, gather the light of the Continuum and reopen the paths between worlds.
 
 Explore five distinct regions:
@@ -61,6 +63,8 @@ ETERNIA currently supports English and Russian. It is designed to play offline a
 Исследуйте пять расколотых миров в автономной ролевой игре.
 
 **Полное описание**
+
+Количество символов: примерно 1 093 / 4 000 максимум (меньше сокращённого представления в 2 000 символов).
 
 ETERNIA — это автономное одиночное приключение в пяти расколотых мирах. Встречайте региональных проводников, сражайтесь с существами разломов, собирайте свет Континуума и открывайте пути между мирами.
 
