@@ -331,3 +331,8 @@ The player controller now exposes a shared world-boundary clamp method, and Cont
 Run #184 (`47157146617`) passed all 17 substantive workflow stages on test commit `a7b5b925eb230eb70579d2f8a3367e2a2e444893`. The new Continue Journey regression confirms that a finite but out-of-world saved coordinate is clamped immediately to the playable bounds before gameplay resumes. Save recovery, gameplay validation, compact/localized UI, localization, offline/privacy, Android debug export and manifest audit all passed.
 
 Artifact `15750979019`, 28,366,285 bytes; archive SHA-256 `a1ee1818423fad3b04f45128f11867dee9fef524c3c23b97162d3505a71773c1`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Save failure user feedback and retry-safe pause flow — 3 December 2026
+
+The main scene now propagates the save manager's boolean result. If the automatic pause save or Save & Return fails, the pause panel displays a localized retry message and leaves the active journey paused/open rather than silently returning to the title screen. English/Russian `save_failed` keys were added. A deterministic UI test blocks the primary save destination, checks the error state and journey preservation, restores the original primary, then retries successfully. Runtime commit `5173e7256bb56b6a58883994746758e54f423c42`; test commit `63c81180214e501f07bba746aedc9ae537b17050`; locale commits `2d8f37c35d39376100a43eb5ce8756f1b1751ab3` and `ebcb7a4471cb7f43c6ea36760d5de3d8de98a825`. Run #188 (`47157636000`) is pending.
