@@ -74,6 +74,10 @@ func _run_tests() -> void:
 	_expect(attack_button.position.x + attack_button.size.x <= joystick.position.x, "right-side joystick does not overlap attack control")
 	_expect(interact_button.position.x + interact_button.size.x <= joystick.position.x, "right-side joystick does not overlap interaction control")
 	_expect(ration_button.position.x + ration_button.size.x <= joystick.position.x, "right-side joystick does not overlap ration control")
+	var joystick_rect := Rect2(joystick.position, joystick.size)
+	_expect(not joystick_rect.intersects(Rect2(attack_button.position, attack_button.size)), "right-side joystick hit area does not intersect attack control")
+	_expect(not joystick_rect.intersects(Rect2(interact_button.position, interact_button.size)), "right-side joystick hit area does not intersect interaction control")
+	_expect(not joystick_rect.intersects(Rect2(ration_button.position, ration_button.size)), "right-side joystick hit area does not intersect ration control")
 	_expect(joystick.position.x + joystick.size.x <= viewport_size.x, "right-side joystick remains within viewport bounds")
 
 	main.set("joystick_side", "left")
