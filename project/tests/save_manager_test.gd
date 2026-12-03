@@ -56,7 +56,7 @@ func _run_tests() -> void:
 	var primary_position: Dictionary = primary_preferred.get("player_position", {})
 	_expect(float(primary_position.get("x", -1.0)) == 55.0, "valid primary takes precedence over malformed backup")
 
-	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(77.0, ["shard_backup"]))), "valid backup for malformed-coordinate test written")
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(77.0, ["shard_04"]))), "valid backup for malformed-coordinate test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
 		"player_position": {"x": "not-a-number", "y": 66.0},
@@ -66,7 +66,7 @@ func _run_tests() -> void:
 	var coordinate_recovery := SAVE_MANAGER.load_game()
 	_expect(float(coordinate_recovery.get("player_position", {}).get("x", -1.0)) == 77.0, "nonnumeric coordinates are rejected and valid backup is used")
 
-	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(88.0, ["shard_backup"]))), "valid backup for malformed-shard test written")
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(88.0, ["shard_04"]))), "valid backup for malformed-shard test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
 		"player_position": {"x": 1.0, "y": 2.0},
@@ -76,7 +76,7 @@ func _run_tests() -> void:
 	var shard_recovery := SAVE_MANAGER.load_game()
 	_expect(float(shard_recovery.get("player_position", {}).get("x", -1.0)) == 88.0, "non-string shard identifiers are rejected and valid backup is used")
 
-	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(89.0, ["shard_backup"]))), "valid backup for unknown-shard test written")
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(89.0, ["shard_04"]))), "valid backup for unknown-shard test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
 		"player_position": {"x": 1.0, "y": 2.0},
@@ -86,7 +86,7 @@ func _run_tests() -> void:
 	var unknown_shard_recovery := SAVE_MANAGER.load_game()
 	_expect(float(unknown_shard_recovery.get("player_position", {}).get("x", -1.0)) == 89.0, "unknown shard identifiers are rejected and valid backup is used")
 
-	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(90.0, ["shard_backup"]))), "valid backup for duplicate-shard test written")
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(90.0, ["shard_04"]))), "valid backup for duplicate-shard test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
 		"player_position": {"x": 1.0, "y": 2.0},
@@ -96,7 +96,7 @@ func _run_tests() -> void:
 	var duplicate_shard_recovery := SAVE_MANAGER.load_game()
 	_expect(float(duplicate_shard_recovery.get("player_position", {}).get("x", -1.0)) == 90.0, "duplicate shard identifiers are rejected and valid backup is used")
 
-	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(91.0, ["shard_backup"]))), "valid backup for oversized-shard test written")
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(91.0, ["shard_04"]))), "valid backup for oversized-shard test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
 		"player_position": {"x": 1.0, "y": 2.0},
@@ -106,7 +106,7 @@ func _run_tests() -> void:
 	var oversized_shard_recovery := SAVE_MANAGER.load_game()
 	_expect(float(oversized_shard_recovery.get("player_position", {}).get("x", -1.0)) == 91.0, "shard list exceeding the five-item game limit is rejected")
 
-	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(99.0, ["shard_backup"]))), "valid backup for malformed-gameplay test written")
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(99.0, ["shard_04"]))), "valid backup for malformed-gameplay test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,
 		"player_position": {"x": 1.0, "y": 2.0},
