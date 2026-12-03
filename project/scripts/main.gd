@@ -401,7 +401,13 @@ func _refresh_systems_text() -> void:
 	if not is_instance_valid(systems_label) or gameplay == null:
 		return
 	var region_name := localization.text_for(str(gameplay.current_region.get("name_key", "region_verdant")))
-	systems_label.text = "%s  |  %s %d  |  %s %d" % [region_name, localization.text_for("level"), gameplay.level, localization.text_for("xp"), gameplay.xp]
+	systems_label.text = "%s  |  %s %d  |  %s %d  |  Dust %d  |  Fragments %d" % [region_name, localization.text_for("level"), gameplay.level, localization.text_for("xp"), gameplay.xp, gameplay.inventory.continuum_dust, gameplay.inventory.shard_fragment]
+	if gameplay.quest_stage == 0:
+		objective_label.text = localization.text_for("quest_speak")
+	elif gameplay.quest_stage == 1:
+		objective_label.text = localization.text_for("quest_hunt")
+	else:
+		objective_label.text = localization.text_for("quest_gate")
 	_update_progress()
 
 
