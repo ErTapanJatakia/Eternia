@@ -5,6 +5,7 @@ const SAVE_PATH := "user://eternia_save.json"
 const BACKUP_PATH := SAVE_PATH + ".bak"
 const TEMP_PATH := SAVE_PATH + ".tmp"
 const BACKUP_TEMP_PATH := SAVE_PATH + ".bak.tmp"
+const PRESERVED_PATH := SAVE_PATH + ".preserved"
 
 var failed := false
 
@@ -199,6 +200,25 @@ func _run_tests() -> void:
 		"collected_shards": []
 	})), "fractional schema version fixture written")
 	_expect(SAVE_MANAGER.load_game().is_empty(), "fractional schema versions are rejected")
+
+	# Simulate failure of the final primary-file rename without destroying the
+	# prior save: move it aside, occupy the destination with a directory, and
+	# verify the staged replacement is cleaned up.
+	_expect(_write_text(SAVE_PATH, JSON.stringify(_valid_payload(123.0, ["shard_02"]))), "valid primary is prepared for finalization failure")
+	var preserved_before_finalize := _read_text(SAVE_PATH)
+	var moved_primary := DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE_PATH), ProjectSettings.globalize_path(PRESERVED_PATH)) == OK
+	_expect(moved_primary, "existing primary is safely moved aside for finalization failure injection")
+	var primary_blocker_created := DirAccess.make_dir_absolute(ProjectSettings.globalize_path(SAVE_PATH)) == OK
+	_expect(primary_blocker_created, "primary destination blocker directory is created")
+	_expect(not SAVE_MANAGER.save_game(Vector2(321.0, 432.0), ["shard_02"], {"schema_version": 4}), "save rejects primary finalization when destination is not replaceable")
+	_expect(not FileAccess.file_exists(TEMP_PATH), "primary finalization failure removes staged temporary save")
+	_expect(DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(SAVE_PATH)), "primary destination blocker remains untouched after failed replacement")
+	if primary_blocker_created:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	var restored_primary := DirAccess.rename_absolute(ProjectSettings.globalize_path(PRESERVED_PATH), ProjectSettings.globalize_path(SAVE_PATH)) == OK
+	_expect(restored_primary, "original primary is restored after finalization failure injection")
+	_expect(_read_text(SAVE_PATH) == preserved_before_finalize, "failed finalization preserves original primary bytes")
+
 	_cleanup()
 	print("ETERNIA save-manager recovery tests completed.")
 	quit(1 if failed else 0)
