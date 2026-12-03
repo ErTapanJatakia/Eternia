@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var move_speed: float = 250.0
+var virtual_direction := Vector2.ZERO
 
 
 func _process(delta: float) -> void:
@@ -8,6 +9,7 @@ func _process(delta: float) -> void:
 		float(Input.is_action_pressed("move_right")) - float(Input.is_action_pressed("move_left")),
 		float(Input.is_action_pressed("move_down")) - float(Input.is_action_pressed("move_up"))
 	)
+	direction += virtual_direction
 	if direction.length_squared() > 1.0:
 		direction = direction.normalized()
 	position += direction * move_speed * delta
