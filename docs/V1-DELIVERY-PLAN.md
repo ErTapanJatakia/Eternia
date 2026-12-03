@@ -277,3 +277,8 @@ A further test-only batch now covers portal sealing before the encounter is clea
 The gameplay regression harness now additionally checks that the portal remains sealed until the regional encounter is cleared, Frostveil enemy defeat rewards scale correctly, and maximum armour still respects the minimum one-point contact-damage rule. These assertions are committed in `622fcc327ee5d331c915ef2009ab2de529d4b769` and are awaiting Run #114.
 
 The main UI regression now checks that diagonal virtual movement is normalized to the configured 250-unit player speed, preventing diagonal movement from being faster than cardinal movement. Commit: `f8424847ddc35a99d59c84b561bba654bdcc6b09`. This test-only change awaits a fresh workflow run.
+
+
+## Engineering checkpoint — 3 December 2026
+
+PR #8 remains the consolidated v1 candidate and is intentionally unmerged pending the single owner physical acceptance session at 24:00 IST. The most recent fully successful complete Android workflow remains Run #120 (47112742255); it validated the staged-save flush/read-back and cleanup work, but predates the exact staged-payload comparison and world-boundary regression additions. Run #126 (47115109160) failed at a whole-Dictionary read-back assertion after successful project import and startup; the assertion was corrected to validate the envelope schema, coordinates, shard identifiers, gameplay state and timestamp as separate fields in commit 40fc5fb778abf48f6a1efc2672f7cc2aefb14a98. A fresh full Android workflow is in progress for that correction. Do not treat Run #126 as a pass, and do not merge PR #8 until the fresh workflow and physical acceptance both pass.
