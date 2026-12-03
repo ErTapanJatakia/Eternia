@@ -674,3 +674,12 @@ Run #192 (`47158899537`) completed successfully on test commit `3d7a303982e24719
 The complete save/gameplay/UI/localization/offline/privacy suite passed; compact 915×412 SubViewport geometry and English/Russian localized control sizing remained green. Android debug APK export, manifest audit and artifact upload passed.
 
 Artifact `15753166252`, size 28,368,895 bytes; archive SHA-256 `a43afc4ee0432b8658adfc5ded270257a7b83a65d6e555a257259bd5af6c1faf`; expires 10 December 2026. Manifest verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
+
+
+## Integration tracker update — milestone 114 — Android SDK compatibility assertion — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 114 | Assert the exported APK declares the validated minimum SDK 24 and target SDK 36 | Workflow assertion committed in `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`; fresh Android Run #194 pending |
+
+Run #190 manifest output showed `sdkVersion:'24'` and `targetSdkVersion:'36'`. The Android workflow manifest audit now explicitly requires both, in addition to package identity, exported launcher alias, icon resource and no INTERNET permission. This keeps the minimum Android version visible to RuStore and guards future template changes. Run #194 is the first full validation of the new assertions.
