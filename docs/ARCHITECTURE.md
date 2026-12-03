@@ -84,3 +84,12 @@ This remains a first integrated RPG slice: region content uses placeholder geome
 - The guide name is rendered above the guide marker using the active en-IN or ru-RU locale.
 - This is a linear narrative layer; it does not add branching choices, new quest state, inventory changes or save-schema migrations. The regional environments and narrative are being validated together in consolidated PR #7.
 - The feature remains offline and uses the existing region catalog and localization files.
+
+
+## Save payload validation hardening (PR #7 candidate)
+
+- Primary and backup save files now pass through the same structural validation before gameplay state is applied.
+- The envelope schema version, player-position numeric coordinates, collected-shard array element types and gameplay-state dictionary are validated.
+- Invalid primary payloads fall back to a structurally valid backup; invalid backups are rejected safely.
+- Legacy envelope schema v1 still initializes gameplay state to an empty dictionary. The outer save envelope remains schema v2 and gameplay state remains schema v4.
+- Validation is local and does not rewrite, migrate or delete existing save data.
