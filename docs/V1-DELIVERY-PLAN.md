@@ -407,3 +407,10 @@ The newly registered vector project icon imported successfully. The exported APK
 Artifact: `15738864080` (`eternia-gate0-debug-apk`), 28,358,936 bytes; archive digest `sha256:904f59287d7ab36982cf7ee9eb03aca431794895b73a532061687d9bdd4f73a8`; expires 10 December 2026. Debug validation APK only; not production-signed.
 
 PR #8 remains open and unmerged pending the single 24:00 IST physical acceptance and remaining release gates.
+
+
+## Run #157 — packaged launcher-icon assertion passed — 3 December 2026
+
+Run #157 (`47136612138`) completed successfully on workflow commit `7db1c9bb7ce3816170a7068fe7d337fbf7b661a6`. All 17 substantive Android workflow stages passed, including Godot import/startup, save recovery and legacy compatibility, gameplay-state validation, responsive controls/modal UI, English/Russian localization, offline/privacy policy, Android debug APK export, packaged APK manifest audit and artifact upload. The manifest audit now additionally requires at least one `application-icon` resource in `aapt dump badging` output; the exported APK satisfied that assertion.
+
+Artifact `15738773526` (`eternia-gate0-debug-apk`), 28,358,940 bytes; archive digest `sha256:ad45bd9ee10ca75d551472ad02dcb6f6cac5f823ef4743b8675319d9418d4ca0`; expires 10 December 2026. This is a debug validation APK, not a production-signed release and not final store-branding approval. PR #8 remains open and unmerged pending the owner's single comprehensive 24:00 IST physical acceptance and remaining release gates.
