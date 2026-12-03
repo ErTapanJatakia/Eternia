@@ -46,6 +46,7 @@ func _run_tests() -> void:
 
 	# Force backup finalization to fail with a directory occupying the backup path.
 	# A rejected rotation must preserve the primary and clean both staged files.
+	var preserved_backup := _read_text(BACKUP_PATH)
 	if FileAccess.file_exists(BACKUP_PATH):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(BACKUP_PATH))
 	var backup_blocker_created := DirAccess.make_dir_absolute(ProjectSettings.globalize_path(BACKUP_PATH)) == OK
@@ -56,6 +57,7 @@ func _run_tests() -> void:
 	_expect(not FileAccess.file_exists(BACKUP_TEMP_PATH), "backup finalization failure removes staged backup temporary file")
 	if backup_blocker_created:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(BACKUP_PATH))
+	_expect(_write_text(BACKUP_PATH, preserved_backup), "previous valid backup is restored after the injected failure")
 	_expect(_write_text(SAVE_PATH, "{broken"), "corrupt primary fixture written")
 	var recovered := SAVE_MANAGER.load_game()
 	var recovered_position: Dictionary = recovered.get("player_position", {})
