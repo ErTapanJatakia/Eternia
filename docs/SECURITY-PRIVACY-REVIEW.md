@@ -68,3 +68,9 @@ When Android pauses the application or the desktop window loses focus, the joyst
 ## Exported APK manifest verification
 
 A post-export workflow gate now inspects the generated APK rather than relying only on the source export preset. It uses the Android SDK `aapt` utility to dump the packaged permission list and fails if `android.permission.INTERNET` is declared. It also verifies the packaged application ID (`com.eternia.game`) and application label (`ETERNIA`). This gate is an additional automated control; the fresh Run #118 is still required to validate it before it can be reported as passing. The final production artifact must be checked again after production signing/export.
+
+
+### Run #118 artifact evidence
+- Run #118 exported APK SHA-256: `80c9f14ab9466eb006c3ec070156e77b2daf6f358ef638c635e312e9ae1fac44`.
+- The artifact was downloaded from GitHub Actions and its embedded `SHA256SUMS.txt` was independently checked against the APK bytes; both hashes matched.
+- This is a debug validation APK, not a production-signed release. Repeat the manifest and checksum verification against the final production artifact.
