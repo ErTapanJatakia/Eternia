@@ -146,6 +146,20 @@ func _build_interface() -> void:
 	hud_language_button.pressed.connect(_change_language)
 	pause_button = _make_button(game_hud)
 	pause_button.pressed.connect(_toggle_pause)
+	interact_button = _make_button(game_hud)
+	interact_button.custom_minimum_size = Vector2(170, 48)
+	interact_button.size = interact_button.custom_minimum_size
+	interact_button.pressed.connect(_interact)
+	attack_button = _make_button(game_hud)
+	attack_button.custom_minimum_size = Vector2(150, 48)
+	attack_button.size = attack_button.custom_minimum_size
+	attack_button.pressed.connect(_attack)
+	systems_label = Label.new()
+	systems_label.add_theme_font_size_override("font_size", 16)
+	systems_label.add_theme_color_override("font_color", Color(0.82, 0.88, 0.83))
+	systems_label.size = Vector2(420, 54)
+	systems_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	game_hud.add_child(systems_label)
 
 	joystick = Control.new()
 	joystick.name = "VirtualJoystick"
@@ -230,6 +244,9 @@ func _refresh_text() -> void:
 	hud_language_button.text = "%s: %s" % [localization.text_for("menu_language"), localization.current_locale]
 	joystick_side_button.text = "%s: %s" % [localization.text_for("control_side"), localization.text_for("control_side_" + joystick_side)]
 	pause_button.text = localization.text_for("pause")
+	interact_button.text = localization.text_for("interact")
+	attack_button.text = localization.text_for("attack")
+	_refresh_systems_text()
 	resume_button.text = localization.text_for("resume")
 	save_return_button.text = localization.text_for("save_return")
 	pause_panel.get_meta("pause_title").text = localization.text_for("pause")
@@ -252,6 +269,9 @@ func _layout_interface() -> void:
 	objective_label.position = Vector2(size.x - 360, 72)
 	notice_label.position = Vector2(size.x * 0.5 - 220, 128)
 	pause_button.position = Vector2(size.x - 230, 34)
+	interact_button.position = Vector2(size.x - 390, size.y - 82)
+	attack_button.position = Vector2(size.x - 210, size.y - 82)
+	systems_label.position = Vector2(34, 88)
 	joystick.position = Vector2(34, size.y - 210) if joystick_side == "left" else Vector2(size.x - 210, size.y - 210)
 	pause_panel.get_meta("pause_title").position = Vector2(size.x * 0.5 - 90, size.y * 0.5 - 120)
 	resume_button.position = Vector2(size.x * 0.5 - 105, size.y * 0.5 - 48)
