@@ -234,3 +234,8 @@ This validates the mobile lifecycle follow-up code candidate. The subsequent doc
 ## Gameplay economy regression expansion — 3 December 2026
 
 The gameplay-state test harness has been expanded to cover XP threshold progression and level-up ration rewards, weapon/armour upgrade eligibility and material deductions, insufficient-material rejection, field-ration healing, full-health no-waste behaviour and empty-inventory rejection. These are regression-only additions in commit `638e2441552c02fb46aa43700de975375a61febe`; their first CI result is pending. Existing combat, enemy pursuit, regional quest loop and save-validation coverage remains in place.
+
+
+## Gameplay economy harness correction — 3 December 2026
+
+Run #110 (`47107981846`) reached the gameplay regression harness after project import, startup and save-manager tests passed. It exposed a duplicate local variable declaration (`armor_systems`) in the newly added economy tests. The test-only naming collision was corrected in commit `766ce676fff2df46f403ddfdf9bca2c5a031e707`. Run #110 did not validate the new economy assertions and stopped before UI, localization, offline-policy and APK export steps. The corrected test is awaiting a fresh CI run.
