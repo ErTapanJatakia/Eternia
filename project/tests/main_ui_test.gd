@@ -1,6 +1,9 @@
 extends SceneTree
 
 const MAIN_SCENE := preload("res://scenes/main.tscn")
+const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
+const SAVE_PATH := "user://eternia_save.json"
+const BACKUP_PATH := SAVE_PATH + ".bak"
 
 var failed := false
 
@@ -10,6 +13,7 @@ func _initialize() -> void:
 
 
 func _run_tests() -> void:
+	_cleanup_save_files()
 	var main: Node = MAIN_SCENE.instantiate()
 	root.add_child(main)
 	await process_frame
@@ -40,11 +44,28 @@ func _run_tests() -> void:
 	main.call("_close_overlay")
 	_expect(not paused, "closing quest journal resumes gameplay")
 
+	main.set("autosave_elapsed", 9.9)
+	main.call("_process", 0.2)
+	var autosaved: Dictionary = SAVE_MANAGER.load_game()
+	_expect(not autosaved.is_empty(), "active-play autosave writes a recoverable save at the interval")
+	main.get("player").position = Vector2(777.0, 333.0)
+	main.call("_notification", NOTIFICATION_APPLICATION_PAUSED)
+	var lifecycle_save: Dictionary = SAVE_MANAGER.load_game()
+	var lifecycle_position: Dictionary = lifecycle_save.get("player_position", {})
+	_expect(float(lifecycle_position.get("x", -1.0)) == 777.0, "application-pause notification saves the latest player position")
+
 	main.call("_show_title")
 	main.queue_free()
 	await process_frame
-	print("ETERNIA main UI layout and modal interaction tests completed.")
+	_cleanup_save_files()
+	print("ETERNIA main UI layout, modal interaction and autosave tests completed.")
 	quit(1 if failed else 0)
+
+
+func _cleanup_save_files() -> void:
+	for path in [SAVE_PATH, BACKUP_PATH, SAVE_PATH + ".tmp", SAVE_PATH + ".bak.tmp"]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 func _expect(condition: bool, description: String) -> void:
