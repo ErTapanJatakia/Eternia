@@ -118,7 +118,7 @@ The official RuStore publishing guide currently specifies:
 
 These are current published requirements and must be rechecked in the Console at submission time.
 
-**Validated Android compatibility:** Run #190's exported debug APK reports minimum SDK 24 (Android 7.0) and target SDK 36. The Android manifest audit in the workflow now asserts both values so they cannot drift silently. The final production-signed APK must be checked again.
+**Validated Android compatibility:** Run #193's exported debug APK manifest audit confirms minimum SDK 24 (Android 7.0) and target SDK 36. The Android manifest audit in the workflow now asserts both values so they cannot drift silently. The final production-signed APK must be checked again.
 
 ## Store submission fields still requiring owner confirmation
 
