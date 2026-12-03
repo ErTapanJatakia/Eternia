@@ -96,6 +96,19 @@ func _run_tests() -> void:
 		"gameplay_state": {}
 	})), "future-schema backup fixture written")
 	_expect(SAVE_MANAGER.load_game().is_empty(), "unsupported future schema backup is rejected")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": "2",
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": [],
+		"gameplay_state": {}
+	})), "string schema version fixture written")
+	_expect(SAVE_MANAGER.load_game().is_empty(), "string schema versions are rejected")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 1.5,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": []
+	})), "fractional schema version fixture written")
+	_expect(SAVE_MANAGER.load_game().is_empty(), "fractional schema versions are rejected")
 	_cleanup()
 	print("ETERNIA save-manager recovery tests completed.")
 	quit(1 if failed else 0)
