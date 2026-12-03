@@ -58,3 +58,8 @@ This reduces routine progress loss without introducing a backend, network permis
 ## 7. Current assessment
 
 The current architecture has a small offline attack surface and intentionally avoids collection of personal data and third-party runtime services. The automated offline/privacy policy test passed in earlier Android gate runs, including Run #95. The latest autosave/lifecycle code is under validation in Run #100. This document is an engineering review, not a formal security certification or legal privacy opinion.
+
+
+## Mobile input lifecycle
+
+When Android pauses the application or the desktop window loses focus, the joystick resets its held touch/mouse pointer and visual offset. The main scene also clears the player's virtual movement direction on application pause and resume. This prevents a held pointer from leaving movement latched after an interruption. The automated UI regression exercises stale-pointer cleanup; the latest lifecycle follow-up still requires a fresh CI run and the scheduled physical acceptance.
