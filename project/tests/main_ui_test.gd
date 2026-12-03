@@ -133,22 +133,36 @@ func _run_tests() -> void:
 		compact_main.get("inventory_button"),
 		compact_main.get("journal_button")
 	]
-	compact_main.set("joystick_side", "left")
-	compact_main.call("_layout_interface")
-	var compact_joystick: Control = compact_main.get("joystick")
-	var compact_joystick_rect := Rect2(compact_joystick.position, compact_joystick.size)
-	for top_control in top_controls:
-		_expect(not compact_joystick_rect.intersects(Rect2(top_control.position, top_control.size)), "compact landscape left joystick does not overlap top utility controls")
-		_expect(top_control.position.x >= 0.0 and top_control.position.x + top_control.size.x <= phone_size.x, "compact landscape left-side utility control remains in viewport")
-	for i in range(top_controls.size()):
-		for j in range(i + 1, top_controls.size()):
-			_expect(not Rect2(top_controls[i].position, top_controls[i].size).intersects(Rect2(top_controls[j].position, top_controls[j].size)), "compact landscape top utility controls do not overlap one another")
-	compact_main.set("joystick_side", "right")
-	compact_main.call("_layout_interface")
-	compact_joystick_rect = Rect2(compact_joystick.position, compact_joystick.size)
-	for top_control in top_controls:
-		_expect(not compact_joystick_rect.intersects(Rect2(top_control.position, top_control.size)), "compact landscape right joystick does not overlap top utility controls")
-		_expect(top_control.position.x >= 0.0 and top_control.position.x + top_control.size.x <= phone_size.x, "compact landscape right-side utility control remains in viewport")
+	var action_controls: Array[Control] = [
+		compact_main.get("interact_button"),
+		compact_main.get("attack_button"),
+		compact_main.get("ration_button")
+	]
+	var compact_localization = compact_main.get("localization")
+	for target_locale in ["en-IN", "ru-RU"]:
+		if compact_localization.current_locale != target_locale:
+			compact_main.call("_change_language")
+		compact_main.call("_layout_interface")
+		for title_control in title_buttons:
+			_expect(title_control.size.x >= title_control.get_combined_minimum_size().x, target_locale + " compact title label fits its button")
+		for utility_control in top_controls:
+			_expect(utility_control.size.x >= utility_control.get_combined_minimum_size().x, target_locale + " compact utility label fits its button")
+		for action_control in action_controls:
+			_expect(action_control.size.x >= action_control.get_combined_minimum_size().x, target_locale + " compact action label fits its button")
+		for side in ["left", "right"]:
+			compact_main.set("joystick_side", side)
+			compact_main.call("_layout_interface")
+			var compact_joystick: Control = compact_main.get("joystick")
+			var compact_joystick_rect := Rect2(compact_joystick.position, compact_joystick.size)
+			for top_control in top_controls:
+				_expect(not compact_joystick_rect.intersects(Rect2(top_control.position, top_control.size)), target_locale + " compact " + side + " joystick does not overlap top utility controls")
+				_expect(top_control.position.x >= 0.0 and top_control.position.x + top_control.size.x <= phone_size.x, target_locale + " compact " + side + " utility control remains in viewport")
+			for action_control in action_controls:
+				_expect(not compact_joystick_rect.intersects(Rect2(action_control.position, action_control.size)), target_locale + " compact " + side + " joystick does not overlap action controls")
+				_expect(action_control.position.x >= 0.0 and action_control.position.x + action_control.size.x <= phone_size.x, target_locale + " compact " + side + " action control remains in viewport")
+		for i in range(top_controls.size()):
+			for j in range(i + 1, top_controls.size()):
+				_expect(not Rect2(top_controls[i].position, top_controls[i].size).intersects(Rect2(top_controls[j].position, top_controls[j].size)), target_locale + " compact utility controls do not overlap one another")
 	compact_main.queue_free()
 	compact_viewport.queue_free()
 	await process_frame
