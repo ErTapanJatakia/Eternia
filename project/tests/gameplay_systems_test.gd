@@ -84,7 +84,9 @@ func _run_tests() -> void:
 	_expect(float(valid_enemy.position.x) == 500.0 and float(valid_enemy.position.y) == 300.0, "valid enemy coordinates are preserved")
 
 	systems.load_state({"schema_version": "4", "region_index": 4})
-	_expect(systems.region_index == 0 and systems.level == 1, "invalid schema version resets to a safe new journey")
+	_expect(systems.region_index == 0 and systems.level == 1, "string schema version resets to a safe new journey")
+	systems.load_state({"schema_version": 4.5, "region_index": 4})
+	_expect(systems.region_index == 0 and systems.level == 1, "fractional schema version resets to a safe new journey")
 	print("ETERNIA gameplay-state validation tests completed.")
 	quit(1 if failed else 0)
 
