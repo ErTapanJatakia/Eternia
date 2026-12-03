@@ -83,7 +83,8 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 			return false
 	var rename_error := DirAccess.rename_absolute(absolute_temp, absolute_save)
 	if rename_error != OK:
-		push_warning("Unable to atomically replace save file; temporary save retained.")
+		_remove_file_if_exists(temporary_path)
+		push_warning("Unable to atomically replace save file; staged temporary save removed.")
 		return false
 	return true
 
