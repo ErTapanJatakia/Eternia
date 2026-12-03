@@ -334,7 +334,6 @@ func _continue_game() -> void:
 		var shard_id := "shard_%02d" % index
 		if saved_shards.has(shard_id):
 			collected_shards.append(shard_id)
-	gameplay.update_world(player.position, _delta)
 	var bounds := get_viewport_rect().size
 	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
 	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
@@ -424,6 +423,7 @@ func _update_progress() -> void:
 func _process(_delta: float) -> void:
 	if not world_active or paused:
 		return
+	gameplay.update_world(player.position, _delta)
 	var bounds := get_viewport_rect().size
 	player.position.x = clampf(player.position.x, WORLD_MARGIN, bounds.x - WORLD_MARGIN)
 	player.position.y = clampf(player.position.y, 155.0, bounds.y - WORLD_MARGIN)
