@@ -81,6 +81,12 @@ func _run_tests() -> void:
 	var lifecycle_position: Dictionary = lifecycle_save.get("player_position", {})
 	_expect(float(lifecycle_position.get("x", -1.0)) == 777.0, "application-pause notification saves the latest player position")
 
+	player.position = Vector2(-1000.0, 10000.0)
+	main.call("_process", 0.016)
+	_expect(is_equal_approx(player.position.x, 28.0), "active gameplay clamps player movement to the left world boundary")
+	_expect(is_equal_approx(player.position.y, viewport_size.y - 28.0), "active gameplay clamps player movement to the bottom world boundary")
+	player.position = Vector2(640.0, 390.0)
+
 	main.call("_show_title")
 	main.queue_free()
 	await process_frame
