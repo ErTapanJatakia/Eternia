@@ -360,3 +360,8 @@ Save failures are now surfaced consistently: during active play the HUD notice d
 Run #190 (`47158207436`) passed all 17 substantive workflow stages on test commit `77a4de3170112cb141bcf48c9aee21454da9f5b1`. The regression injected a blocked save destination during active play and verified a localized HUD notice, then verified pause failure feedback, Save & Return remaining paused/open, byte-for-byte restoration of the original primary save, and a successful retry. Save recovery, gameplay, compact/localized UI, localization, offline/privacy, Android export and manifest audit all passed.
 
 Artifact `15751078981`, 28,368,595 bytes; archive SHA-256 `e37f10981b99922ebfdf9ae4ade0385021a7bc9a37c86c2f0d5698035a273afa`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Clear stale save failure notice after successful retry — 3 December 2026
+
+A successful save now clears the active-play HUD's previous localized save-failure notice. Runtime commit `96cf20a482fd76fb3e25d6f0c3ac2c5f48e4f752`; regression commit `3d7a303982e247195f67a00d14f49e5e2737e239`. Run #191 was cancelled by a newer commit under concurrency and is not a code failure; Run #192 (`47158899537`) validates the successful-retry notice reset.
