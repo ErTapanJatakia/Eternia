@@ -49,9 +49,9 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and active-play/pause save-failure feedback passed through Run #196 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
-| E-026 | Crash handling and save integrity | Safe repair of corrupt primary from validated backup implemented; Run #199 validating; missing-primary recovery regression also included | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; Run #184 immediate Continue-position clamp; Runs #188/#190/#192 save-failure UX; Run #199 checks missing-primary recovery, corrupt-primary repair and preservation of valid backup |
+| E-026 | Crash handling and save integrity | Safe repair of corrupt primary from validated backup passed Run #200; absent-primary recovery and invalid-backup refusal passed | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; Run #184 immediate Continue-position clamp; Runs #188/#190/#192 save-failure UX; Run #200 validates missing-primary recovery, corrupt-primary repair, backup preservation and fail-closed behaviour without a valid backup |
 | E-027 | Security and privacy review | Run #196 offline/manifest gates passed including SDK levels, game category and landscape; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; bilingual privacy draft prepared |
-| E-028 | Full regression and device testing | Full Android regression passed through Run #196; Run #199 validates new recovery regressions; 52-point physical acceptance pending | Save/gameplay/UI/localization/offline suites and Android export passed through Run #196; Run #199 adds absent-primary recovery and safe corrupt-primary repair coverage |
+| E-028 | Full regression and device testing | Full Android regression passed through Run #200; 52-point physical acceptance pending | Save/gameplay/UI/localization/offline suites, absent-primary recovery, corrupt-primary repair and Android export passed in Run #200 |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #196 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -736,3 +736,29 @@ Artifact `15754420295`, size 28,368,950 bytes; archive SHA-256 `15634906f2f394a2
 | # | Milestone | Status |
 |---:|---|---|
 | 119 | Permit a fully validated staged save to repair an invalid primary only when a separately validated backup exists; preserve that backup unchanged | Runtime fix `dd72f97d53570ed35dc4b25ccffd740651c6141c`; regression commits `ed2e4abcde8d26de97fc480428662257acf006bd` and `9779a5cb0b669e3a642646a5ddeed1959e83de0d`; Run #199 (`47162563905`) pending |
+
+
+## Run #200 — safe save recovery repair and full Android gate passed — 3 December 2026
+
+Run #200 (`47162593317`) completed successfully: all 17 substantive workflow stages and post-job cleanup passed on test commit `9779a5cb0b669e3a642646a5ddeed1959e83de0d`.
+
+The save regression verified:
+- A valid backup is recovered when the primary save is absent.
+- A valid backup recovers from a corrupt primary.
+- A fully staged/read-back-validated new save repairs the corrupt primary.
+- The previously valid backup remains unchanged after repair.
+- No temporary staging files remain after successful repair.
+- Repair is rejected when both primary and backup are invalid; the existing primary remains untouched.
+
+The full gate also passed project import/startup, gameplay validation/bounds, responsive/modal UI, English/Russian localization, offline/privacy policy, Android debug export and packaged manifest audit. Manifest verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game category, `isGame=true`, landscape orientation, exported launcher alias, packaged icon and no INTERNET permission.
+
+Artifact `15754723039`, size 28,369,544 bytes; archive SHA-256 `8b956b0ed5dbf6971edd3b8ddd2188db7845b0dcf5a77593805bec8e6e35be85`; APK SHA-256 `e92d592dfc5225316abbbba4c58906ec8951d22f84e41fb1b256691ddd6246ba`; expires 10 December 2026. Debug validation APK only; not the production release.
+
+
+## Integration tracker update — milestones 118–120 — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 118 | Recover valid backup when primary save is absent | Passed in Run #200 |
+| 119 | Safely repair invalid primary from a validated backup while preserving the backup | Passed in Run #200 |
+| 120 | Reject primary repair when no valid backup exists; preserve existing files and clean staging files | Passed in Run #200 |
