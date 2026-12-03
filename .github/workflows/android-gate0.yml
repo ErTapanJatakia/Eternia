@@ -5,6 +5,11 @@ on:
   push:
     paths:
       - .github/workflows/android-gate0.yml
+      - project/project.godot
+      - project/export_presets.cfg
+      - project/scenes/**
+      - project/scripts/**
+      - project/localization/**
 
 permissions:
   contents: read
