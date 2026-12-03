@@ -516,4 +516,9 @@ Artifact `15751331161`, size 28,364,407 bytes; archive SHA-256 `a588c8b1816983d2
 
 | # | Milestone | Status |
 |---:|---|---|
-| 104 | Assert that the automated compact-layout fixture actually applies 915×412 dimensions and verify utility-control containment for both joystick sides | Follow-up strengthening planned; Run #175 passed current layout regression |
+| 104 | Assert that the automated compact-layout fixture actually applies 915×412 dimensions and verify utility-control containment for both joystick sides | Implemented exact viewport-dimension assertion, title-menu mutual non-overlap and right-side utility viewport containment; Run #176 pending |
+
+
+## Integration tracker update — milestone 104 — compact viewport fixture precision — 3 December 2026
+
+The compact landscape test now asserts the root viewport actually reports exactly 915×412 after resize, checks all title-menu controls against one another for overlap, and verifies right-side utility controls remain horizontally inside the viewport. Test commit `5ea15a13905394238b4b4cc3530d671ed0a7a04f`. Fresh Android workflow Run #176 (`47154491771`) is pending; no pass is claimed yet.
