@@ -728,14 +728,14 @@ Artifact `15754420295`, size 28,368,950 bytes; archive SHA-256 `15634906f2f394a2
 
 | # | Milestone | Status |
 |---:|---|---|
-| 118 | Verify that a valid backup is recovered when the primary save file is absent (not merely corrupt) | Regression added in commit `bede58d6b02f82e4e7429224b30e21567a22d82c`; full Android workflow Run #197 (`47162315929`) in progress |
+| 118 | Verify that a valid backup is recovered when the primary save file is absent (not merely corrupt) | Passed in Run #200 |
 
 
 ## Integration tracker update — milestone 119 — recoverable primary-save repair — 3 December 2026
 
 | # | Milestone | Status |
 |---:|---|---|
-| 119 | Permit a fully validated staged save to repair an invalid primary only when a separately validated backup exists; preserve that backup unchanged | Runtime fix `dd72f97d53570ed35dc4b25ccffd740651c6141c`; regression commits `ed2e4abcde8d26de97fc480428662257acf006bd` and `9779a5cb0b669e3a642646a5ddeed1959e83de0d`; Run #199 (`47162563905`) pending |
+| 119 | Permit a fully validated staged save to repair an invalid primary only when a separately validated backup exists; preserve that backup unchanged | Passed in Run #200 |
 
 
 ## Run #200 — safe save recovery repair and full Android gate passed — 3 December 2026
@@ -759,8 +759,6 @@ Artifact `15754723039`, size 28,369,544 bytes; archive SHA-256 `8b956b0ed5dbf697
 
 | # | Milestone | Status |
 |---:|---|---|
-| 118 | Recover valid backup when primary save is absent | Passed in Run #200 |
-| 119 | Safely repair invalid primary from a validated backup while preserving the backup | Passed in Run #200 |
 | 120 | Reject primary repair when no valid backup exists; preserve existing files and clean staging files | Passed in Run #200 |
 
 
@@ -768,14 +766,14 @@ Artifact `15754723039`, size 28,369,544 bytes; archive SHA-256 `8b956b0ed5dbf697
 
 | # | Milestone | Status |
 |---:|---|---|
-| 121 | Validate present gameplay save fields semantically before accepting or writing: bounded integer progression/equipment, inventory dictionary/counts, enemy health/alive types and saved enemy coordinates | Implemented in `29f7356409a595729b451d2bc2e904d71e862c11`; negative tests in `fbacca1d850291df7632baf4f48c11da25ee1562`; full Android validation Run #202 pending |
+| 121 | Validate present gameplay save fields semantically before accepting or writing: bounded integer progression/equipment, inventory dictionary/counts, enemy health/alive types and saved enemy coordinates | Implemented and passed in Run #205; expanded negative/recovery coverage passed in Run #208 |
 
 
 ## Integration tracker update — milestone 124 — semantic-invalid gameplay primary fallback — 3 December 2026
 
 | # | Milestone | Status |
 |---:|---|---|
-| 124 | Reject a structurally valid envelope whose gameplay fields are semantically invalid and recover the validated backup | Regression added in `9071228724b39d13fb92ffcf764ec0d640a7cb28`; full Android workflow Run #205 (`47164252764`) queued |
+| 122 | Validate region-index type and range before integer conversion, avoiding unsafe Variant conversion | Runtime fix `1c14efa6cdeb92bb87b5599ef345d2d7a3368e50`; passed in Run #205 |
 
 
 ## Run #205 — semantic gameplay-save validation and full Android gate passed — 3 December 2026
@@ -802,21 +800,21 @@ Artifact `15756205407`, size 28,371,985 bytes; archive SHA-256 `3a1acdad5d7b90bd
 
 | # | Milestone | Status |
 |---:|---|---|
-| 125 | Semantic gameplay-field validation, malformed region-index type rejection, and backup fallback from a structurally valid but semantically invalid primary | Passed in Run #205 |
+| 123 | Reject malformed string/array region-index values and preserve existing primary save bytes | Regression `bf00bba33c1dc7516618d7a99c33c8a77e79da6a`; passed in Run #205 |
 
 
 ## Integration tracker update — milestone 126 — malformed inventory/enemy fallback coverage — 3 December 2026
 
 | # | Milestone | Status |
 |---:|---|---|
-| 126 | Verify valid-backup recovery when primary gameplay inventory shape, enemy alive type, enemy health or enemy coordinates are semantically invalid | Tests committed in `5ad8e038718515992c4ba1f4f89a2c779673e22c`; full Android workflow Run #206 (`47165204154`) in progress |
+| 124 | Reject a structurally valid envelope whose gameplay fields are semantically invalid and recover the validated backup | Regression `9071228724b39d13fb92ffcf764ec0d640a7cb28`; passed in Run #205 |
 
 
 ## Integration tracker update — milestone 127 — cross-field progression invariants — 3 December 2026
 
 | # | Milestone | Status |
 |---:|---|---|
-| 127 | Require canonical XP threshold for saved level and XP below the threshold; reject inconsistent progression and recover valid backup | Runtime `7e332f0d192a8464f73ef039ba9fb57e61f3fa01`; negative/recovery tests `16aa574034caf39fa02129da0e689cbcda59bb20`; Run #208 queued |
+| 125 | Semantic gameplay-field validation, malformed region-index rejection and backup fallback from a structurally valid but semantically invalid primary | Full Android regression passed in Run #205 |
 
 
 ## Run #208 — expanded semantic save recovery and progression invariants passed — 3 December 2026
@@ -840,14 +838,14 @@ Artifact `15755422169`, size 28,373,147 bytes; archive SHA-256 `23612da27c09a178
 
 | # | Milestone | Status |
 |---:|---|---|
-| 128 | Recover known-good backup for invalid inventory/enemy subfields and reject internally inconsistent level/XP progression values | Passed in Run #208 |
+| 126 | Recover a valid backup for malformed inventory/enemy subfields | Tests from `5ad8e038718515992c4ba1f4f89a2c779673e22c` included and passed in Run #208 |
 
 
 ## Integration tracker update — milestone 129 — enemy alive/health consistency — 3 December 2026
 
 | # | Milestone | Status |
 |---:|---|---|
-| 129 | Reject enemy records where health and alive state contradict each other; verify valid-backup fallback and byte-preserving write rejection | Runtime `43506ec077cd25494abe3028033f4d19fc634727`; tests `d7e287ae5d77a2e5aaf71a7a1e74dccca93af672`; passed in Run #210 |
+| 127 | Require canonical XP threshold for saved level and XP below the threshold; reject inconsistent progression and recover valid backup | Runtime `7e332f0d192a8464f73ef039ba9fb57e61f3fa01`; tests `16aa574034caf39fa02129da0e689cbcda59bb20`; passed in Run #208 |
 
 
 ## Run #210 — enemy health/alive consistency and full Android gate passed — 3 December 2026
@@ -870,4 +868,6 @@ Artifact `15756586821`, size 28,373,436 bytes; archive SHA-256 `6b7aaea350983453
 
 | # | Milestone | Status |
 |---:|---|---|
-| 130 | Reject impossible enemy alive/health combinations in writes and reads; recover a known-good backup and preserve existing primary bytes on rejected writes | Passed in Run #210 |
+| 128 | Recover known-good backup for invalid inventory/enemy subfields and reject internally inconsistent level/XP progression values | Passed in Run #208 |
+| 129 | Reject enemy records where health and alive state contradict each other; verify valid-backup fallback and byte-preserving write rejection | Runtime `43506ec077cd25494abe3028033f4d19fc634727`; tests `d7e287ae5d77a2e5aaf71a7a1e74dccca93af672`; passed in Run #210 |
+| 130 | Latest full Android gate, packaged manifest audit and artifact integrity evidence | Passed in Run #210; artifact `15756586821`; APK SHA-256 `1f023c862b99fcd38b929443e94c349487d257d2250eee91d3b768226c17b5f7` |
