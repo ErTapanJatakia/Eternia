@@ -66,17 +66,17 @@ static func _read_valid_payload(path: String) -> Dictionary:
 		return {}
 	var position_data: Variant = payload.get("player_position", {})
 	var shard_data: Variant = payload.get("collected_shards", [])
-	if not position_data is Dictionary or not shard_data is Array:
+	if not (position_data is Dictionary) or not (shard_data is Array):
 		return {}
 	if not _is_number(position_data.get("x")) or not _is_number(position_data.get("y")):
 		return {}
 	for shard_id in shard_data:
-		if not shard_id is String:
+		if not (shard_id is String):
 			return {}
 	var gameplay_data: Variant = payload.get("gameplay_state", {})
 	if version == 1:
 		payload["gameplay_state"] = {}
-	elif not gameplay_data is Dictionary:
+	elif not (gameplay_data is Dictionary):
 		return {}
 	return payload
 
