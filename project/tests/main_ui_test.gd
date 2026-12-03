@@ -43,16 +43,20 @@ func _run_tests() -> void:
 
 	main.call("_show_inventory")
 	_expect(paused, "inventory overlay pauses gameplay simulation")
+	_expect(get_root().gui_get_focus_owner() == main.get("overlay_close_button"), "inventory overlay moves keyboard focus to its close control")
 	main.call("_set_joystick_direction", Vector2.RIGHT)
 	var player: Node2D = main.get("player")
 	_expect(player.get("virtual_direction") == Vector2.ZERO, "joystick input is blocked while inventory overlay is open")
 	main.call("_close_overlay")
 	_expect(not paused, "closing inventory resumes gameplay")
+	_expect(get_root().gui_get_focus_owner() == main.get("inventory_button"), "closing inventory restores focus to its opening HUD control")
 
 	main.call("_show_journal")
 	_expect(paused, "quest journal overlay pauses gameplay simulation")
+	_expect(get_root().gui_get_focus_owner() == main.get("overlay_close_button"), "quest journal moves keyboard focus to its close control")
 	main.call("_close_overlay")
 	_expect(not paused, "closing quest journal resumes gameplay")
+	_expect(get_root().gui_get_focus_owner() == main.get("journal_button"), "closing quest journal restores focus to its opening HUD control")
 
 	main.call("_show_inventory")
 	var gameplay_systems = main.get("gameplay")
@@ -65,16 +69,20 @@ func _run_tests() -> void:
 	main.call("_unhandled_input", overlay_cancel)
 	_expect(not bool(main.get("overlay_panel").visible), "Escape closes the inventory overlay")
 	_expect(not paused, "Escape from inventory resumes the game tree")
+	_expect(get_root().gui_get_focus_owner() == main.get("inventory_button"), "Escape from inventory restores focus to its opening HUD control")
 
 	main.call("_show_journal")
 	main.call("_unhandled_input", overlay_cancel)
 	_expect(not bool(main.get("overlay_panel").visible), "Escape closes the quest journal")
 	_expect(not paused, "Escape from journal resumes the game tree")
+	_expect(get_root().gui_get_focus_owner() == main.get("journal_button"), "Escape from journal restores focus to its opening HUD control")
 
 	main.call("_toggle_pause")
 	_expect(bool(main.get("paused")) and paused, "pause control pauses the game tree")
+	_expect(get_root().gui_get_focus_owner() == main.get("resume_button"), "pause menu moves keyboard focus to Resume")
 	main.call("_unhandled_input", overlay_cancel)
 	_expect(not bool(main.get("paused")) and not paused, "Escape resumes gameplay from the pause menu")
+	_expect(get_root().gui_get_focus_owner() == main.get("pause_button"), "resuming restores focus to the pause HUD control")
 	_expect(main.get("process_mode") == Node.PROCESS_MODE_ALWAYS, "main input controller remains responsive while the game tree is paused")
 
 	main.set("autosave_elapsed", 9.9)
