@@ -288,3 +288,12 @@ Run #176 (`47154491771`) failed the exact 915×412 viewport assertion because se
 ## Headless viewport fixture — isolated SubViewport correction — 3 December 2026
 
 Run #177 (`47154938210`) showed that root `Window.size` changes also do not alter the root viewport in the headless runner. The test now creates a separate `SubViewport` explicitly sized to 915×412 and attaches a separate main-scene instance for geometry assertions. This is a test-environment correction; no runtime failure has been observed. Test commit `51abafdd9addc3c16ae2347f9759d04e6244136a`; fresh workflow validation is pending.
+
+
+## Run #178 — compact landscape viewport and full Android gate passed — 3 December 2026
+
+Run #178 (`47155322805`) passed all 17 substantive workflow stages on test commit `51abafdd9addc3c16ae2347f9759d04e6244136a`. The UI regression uses an isolated `SubViewport` and asserts exact visible dimensions of 915×412; title-menu controls remain within bounds and do not overlap, and utility controls are contained and do not intersect either joystick placement. This replaces the ineffective root Viewport/Window resize attempts in Runs #176/#177.
+
+The full workflow also passed save recovery/legacy compatibility, gameplay validation, modal UI, English/Russian localization, offline/privacy policy, Android debug export and manifest audit. The packaged APK verified `com.eternia.game`, `ETERNIA`, exported Godot launcher alias, MAIN/LAUNCHER intents, icon resource and no `android.permission.INTERNET`.
+
+Artifact `15749858757`, 28,364,870 bytes; archive SHA-256 `2ba5169c3b058507cad1f29b2a3e7b94e94d2ef6d22b73e35377c35526d31bae`; expires 10 December 2026. Debug validation APK only; not production-signed.
