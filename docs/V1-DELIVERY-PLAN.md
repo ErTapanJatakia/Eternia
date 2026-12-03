@@ -154,9 +154,16 @@ The save manager now refuses to persist player coordinates containing positive/n
 Save-envelope schema versions are now required to be finite integral numeric values; strings, fractional values and unsupported versions are rejected. The save regression suite covers these cases and confirms NaN/infinite coordinates cannot create a save. Both locale CSV files now quote comma-containing values so Godot's CSV parser preserves the complete translation in the second column. The localization harness rejects malformed extra columns and verifies unique keys, locale parity, non-empty values and matching placeholder counts. Run #85 passed the latest combined save/localization candidate tests and uploaded the APK. Run #86 validates strict gameplay-state schema version handling.
 
 
-Run #85 artifact: `eternia-gate0-debug-apk`, ID `15693474172`, size 28,093,165 bytes, SHA-256 `690fdda65f71f638627f4fe37b2ec81034a955ca04b03edafe7bf1d2a1fca658`, expires 10 December 2026. All substantive test/export/upload steps passed; the final post-job cleanup step has not yet reported completion.
+Run #85 completed successfully, including post-job cleanup. Artifact: `eternia-gate0-debug-apk`, ID `15693474172`, size 28,093,165 bytes, SHA-256 `690fdda65f71f638627f4fe37b2ec81034a955ca04b03edafe7bf1d2a1fca658`, expires 10 December 2026.
+
+Run #87 completed successfully on commit `8b501734eff4052d618aff245860d5ae97d54122`. All 17 workflow steps passed, including Godot import/startup, save-manager regression, gameplay-state validation, localization parity/CSV parsing, offline/privacy policy, Android debug APK export and artifact upload. Artifact ID `15694428207`, size 28,093,284 bytes, SHA-256 `3febb55d4c08a7d4c77fc120bae1df031d4639f589bd75c41980be219d7baa1f`, expires 10 December 2026.
 
 
 ## Gameplay schema version strictness follow-up (PR #8 candidate)
 
 Gameplay-state loading now rejects fractional schema versions as well as nonnumeric/non-finite versions, rather than truncating them to an integer. The gameplay-state regression harness includes a fractional-version fixture. Run #86 validates this additional hardening with the Android build pipeline.
+
+
+## Strict integer gameplay-state validation follow-up (PR #8 candidate)
+
+Gameplay-state integer fields (level, XP, XP threshold, health, quest stage, defeat count, equipment tiers, inventory quantities and enemy health) now reject fractional numeric values and fall back safely instead of silently truncating them. The gameplay-state regression harness adds fractional fixtures across progression, equipment, inventory and enemy health. Code commits: `ae99664b58dbab4ca63f6d5e64455c0c15b3712f` and `28ca9d50ecb88c2171cb18bbbc12e2e6d2b96a35`. Run #89 has been queued for this expanded test candidate; its result is pending.
