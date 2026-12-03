@@ -470,6 +470,8 @@ func _toggle_pause() -> void:
 		player.virtual_direction = Vector2.ZERO
 		joystick.reset_stick()
 		resume_button.grab_focus()
+	else:
+		pause_button.grab_focus()
 	get_tree().paused = paused
 	pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
 
