@@ -360,6 +360,14 @@ func _layout_interface() -> void:
 		ration_button.position = Vector2(size.x - 390, size.y - 202)
 		attack_button.position = Vector2(size.x - 390, size.y - 142)
 		interact_button.position = Vector2(size.x - 390, size.y - 82)
+		# Localized labels can increase a button's minimum width. Calculate the
+		# control column from the rendered sizes so it never intrudes into the
+		# right-side joystick hit area.
+		var right_control_width := maxf(attack_button.size.x, maxf(interact_button.size.x, ration_button.size.x))
+		var right_control_x := size.x - 210.0 - right_control_width - 18.0
+		ration_button.position.x = right_control_x
+		attack_button.position.x = right_control_x
+		interact_button.position.x = right_control_x
 	weapon_upgrade_button.position = Vector2(34, 166)
 	armor_upgrade_button.position = Vector2(240, 166)
 	inventory_button.position = Vector2(34, 220)
