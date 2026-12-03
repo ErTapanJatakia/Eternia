@@ -37,7 +37,10 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 		push_warning("Unable to flush the staged save; existing save was not replaced.")
 		return false
 	var staged_payload := _read_valid_payload(temporary_path)
-	if staged_payload.is_empty() or JSON.stringify(staged_payload) != serialized_payload:
+	var expected_parser := JSON.new()
+	var expected_parse_error := expected_parser.parse(serialized_payload)
+	var expected_payload: Variant = expected_parser.data
+	if staged_payload.is_empty() or expected_parse_error != OK or not (expected_payload is Dictionary) or staged_payload != expected_payload:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(temporary_path))
 		push_warning("Staged save failed read-back integrity validation; existing save was not replaced.")
 		return false
