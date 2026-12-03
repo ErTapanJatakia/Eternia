@@ -108,3 +108,8 @@ Run #126 (47115109160) reached the save-manager suite after successful SDK setup
 ## 9. Accessibility and keyboard navigation follow-up — 3 December 2026
 
 The main scene now remains responsive to input while the scene tree is paused, while its gameplay processing path continues to return immediately whenever gameplay is inactive or paused. Escape/Back closes the inventory or journal overlay, resumes from the pause menu, or opens the pause menu during active gameplay. Focus is moved to the relevant close/resume control when an overlay or pause menu opens and restored to the originating HUD control when it closes. The UI regression harness covers Escape/Back overlay dismissal, pause/resume and the always-processing input controller. These changes are committed on the PR #8 branch; they have not yet received a fresh CI run and are not claimed as validated.
+
+
+## 10. Focus restoration regression coverage — 3 December 2026
+
+The main UI test now explicitly verifies the GUI focus owner at each accessibility transition: inventory and journal opening focus their close control; closing each overlay restores focus to its originating HUD button; Escape dismissal performs the same restoration; opening the pause menu focuses Resume; and Escape-resume restores focus to the pause HUD control. These are automated focus-owner assertions in commit `4f32ed9b6e7faa8c6d38a07c12fc60c243bb3b0a`. They are implemented but remain pending a fresh GitHub Actions run. Existing Run #133 validates the preceding keyboard navigation and paused-simulation implementation, not these new assertions.
