@@ -324,3 +324,10 @@ Prepared `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` for the single 24:00 IST owner 
 ## Immediate clamp of restored player coordinates — 3 December 2026
 
 The player controller now exposes a shared world-boundary clamp method, and Continue Journey invokes it immediately after restoring saved coordinates. This prevents a finite but out-of-world coordinate in a local save from positioning the player outside the playable area even for the first resumed frame. Runtime commits `a42f0eb7b5da5937b05e3cedb66f63e286afefc1` and `6e5b0150debb06585b3d81dac0ae60426a5d3578`; regression commit `a7b5b925eb230eb70579d2f8a3367e2a2e444893`. Run #184 (`47157146617`) is pending; no pass is claimed yet.
+
+
+## Run #184 — saved-position boundary enforcement and full Android gate passed — 3 December 2026
+
+Run #184 (`47157146617`) passed all 17 substantive workflow stages on test commit `a7b5b925eb230eb70579d2f8a3367e2a2e444893`. The new Continue Journey regression confirms that a finite but out-of-world saved coordinate is clamped immediately to the playable bounds before gameplay resumes. Save recovery, gameplay validation, compact/localized UI, localization, offline/privacy, Android debug export and manifest audit all passed.
+
+Artifact `15750979019`, 28,366,285 bytes; archive SHA-256 `a1ee1818423fad3b04f45128f11867dee9fef524c3c23b97162d3505a71773c1`; expires 10 December 2026. Debug validation APK only; not production-signed.
