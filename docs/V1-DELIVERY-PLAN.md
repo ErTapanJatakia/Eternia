@@ -259,3 +259,14 @@ After Run #111 passed, additional gameplay assertions were added for maximum wea
 The main UI regression now also checks the left-side joystick layout for viewport bounds and separation from attack, interaction and ration controls, then restores the right-side configuration for the remaining tests. This addition is committed in `081059083d67d8791e8807643b998b7214866335`.
 
 Both follow-up test expansions require fresh CI validation. No runtime gameplay changes were made in this test-only batch.
+
+
+## Run #113 success — economy and dual-side controls regression
+
+Run #113 (`47108810553`) completed successfully on commit `081059083d67d8791e8807643b998b7214866335`. All substantive workflow stages passed: Godot import/startup, save recovery and gameplay-state validation, responsive controls/modal overlays, English/Russian localization, offline/privacy policy, Android debug APK export and artifact upload.
+
+Artifact ID `15718984178`, size 28,107,231 bytes, SHA-256 `849d629832f8682444bc1be08a2440a9b8f28c08e3f2372458c48825b80fecdc`, expires 10 December 2026.
+
+The test expansion verified maximum equipment-tier rejection, exact armour material deductions, multi-level XP awards, enemy defeat rewards and defeat counter, plus left-side joystick viewport bounds and separation from attack/interact/ration controls. Existing right-side checks remain in place.
+
+A further test-only batch now covers portal sealing before the encounter is cleared, region-scaled Frostveil enemy rewards, and minimum one-point enemy contact damage at maximum armour tier. Commit: `622fcc327ee5d331c915ef2009ab2de529d4b769`. Fresh CI validation is pending.
