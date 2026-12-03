@@ -199,6 +199,16 @@ func _run_tests() -> void:
 	var unsupported_gameplay_recovery := SAVE_MANAGER.load_game()
 	_expect(float(unsupported_gameplay_recovery.get("player_position", {}).get("x", -1.0)) == 100.0, "unsupported gameplay schema primary is rejected and valid backup is recovered")
 
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(101.0, ["shard_01"]))), "valid backup for semantically malformed gameplay fixture written")
+	_expect(_write_text(SAVE_PATH, JSON.stringify({
+		"schema_version": 2,
+		"player_position": {"x": 1.0, "y": 2.0},
+		"collected_shards": [],
+		"gameplay_state": {"schema_version": 4, "level": 1.5}
+	})), "fractional gameplay-level primary fixture written")
+	var malformed_field_recovery := SAVE_MANAGER.load_game()
+	_expect(float(malformed_field_recovery.get("player_position", {}).get("x", -1.0)) == 101.0, "semantically malformed gameplay fields are rejected and valid backup is recovered")
+
 	# A missing primary is a distinct recovery case from a corrupt primary:
 	# the backup must remain independently loadable after an interrupted deletion.
 	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(111.0, ["shard_02"]))), "valid backup for missing-primary recovery fixture written")
