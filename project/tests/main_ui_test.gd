@@ -4,6 +4,7 @@ const MAIN_SCENE := preload("res://scenes/main.tscn")
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
 const SAVE_PATH := "user://eternia_save.json"
 const BACKUP_PATH := SAVE_PATH + ".bak"
+const SETTINGS_PATH := "user://eternia_settings.cfg"
 
 var failed := false
 
@@ -14,9 +15,24 @@ func _initialize() -> void:
 
 func _run_tests() -> void:
 	_cleanup_save_files()
+	var settings_fixture := ConfigFile.new()
+	settings_fixture.set_value("localization", "locale", "xx-INVALID")
+	settings_fixture.set_value("controls", "joystick_side", "center")
+	_expect(settings_fixture.save(SETTINGS_PATH) == OK, "invalid settings fixture is written")
 	var main: Node = MAIN_SCENE.instantiate()
 	root.add_child(main)
 	await process_frame
+	_expect(str(main.get("localization").current_locale) == "en-IN", "unsupported saved locale falls back to English")
+	_expect(str(main.get("joystick_side")) == "left", "unsupported saved joystick side falls back to left")
+	main.call("_change_language")
+	_expect(str(main.get("localization").current_locale) == "ru-RU", "language toggle selects the alternate supported locale")
+	main.call("_toggle_joystick_side")
+	_expect(str(main.get("joystick_side")) == "right", "joystick-side toggle selects the alternate supported side")
+	var persisted_settings := ConfigFile.new()
+	_expect(persisted_settings.load(SETTINGS_PATH) == OK, "updated local settings remain readable")
+	_expect(str(persisted_settings.get_value("localization", "locale", "")) == "ru-RU", "selected language persists to local settings")
+	_expect(str(persisted_settings.get_value("controls", "joystick_side", "")) == "right", "selected joystick side persists to local settings")
+	main.set("joystick_side", "right")
 
 	var title_back := InputEventKey.new()
 	title_back.keycode = KEY_BACK
@@ -197,6 +213,8 @@ func _run_tests() -> void:
 	main.queue_free()
 	await process_frame
 	_cleanup_save_files()
+	if FileAccess.file_exists(SETTINGS_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SETTINGS_PATH))
 	print("ETERNIA main UI layout, modal interaction and autosave tests completed.")
 	quit(1 if failed else 0)
 
