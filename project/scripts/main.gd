@@ -20,12 +20,29 @@ var active_text: Dictionary
 
 
 func _ready() -> void:
+	_register_input_actions()
 	var language := OS.get_locale().to_lower()
 	active_text = RU_TEXT if language.begins_with("ru") else EN_TEXT
 	_build_world()
 	_build_hud()
 	get_viewport().size_changed.connect(_layout_hud)
 	queue_redraw()
+
+
+func _register_input_actions() -> void:
+	var bindings := {
+		"move_left": [KEY_A, KEY_LEFT],
+		"move_right": [KEY_D, KEY_RIGHT],
+		"move_up": [KEY_W, KEY_UP],
+		"move_down": [KEY_S, KEY_DOWN]
+	}
+	for action in bindings:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for keycode in bindings[action]:
+			var event := InputEventKey.new()
+			event.physical_keycode = keycode
+			InputMap.action_add_event(action, event)
 
 
 func _build_world() -> void:
@@ -47,7 +64,6 @@ func _build_hud() -> void:
 	title.add_theme_color_override("font_color", Color(0.91, 0.83, 0.62))
 	title.position = Vector2(42, 28)
 	layer.add_child(title)
-	labels["title"] = title
 
 	var subtitle := Label.new()
 	subtitle.text = active_text.subtitle
@@ -91,7 +107,6 @@ func _add_direction_button(parent: Node, caption: String, action: String) -> voi
 	button.button_down.connect(func() -> void: Input.action_press(action))
 	button.button_up.connect(func() -> void: Input.action_release(action))
 	button.tree_exiting.connect(func() -> void: Input.action_release(action))
-	button.set_meta("direction_action", action)
 	parent.add_child(button)
 	labels[action] = button
 
