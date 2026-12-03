@@ -64,6 +64,12 @@ func _run_tests() -> void:
 	var fresh_journey := SAVE_MANAGER.load_game()
 	_expect(bool(main.get("world_active")) and not fresh_journey.is_empty(), "starting a new journey persists its initial state")
 	_expect(fresh_journey.get("collected_shards", []) == [], "new journey starts with no collected shards")
+	_expect(SAVE_MANAGER.save_game(Vector2(-1000.0, 10000.0), [], {"schema_version": 4}), "finite out-of-bounds save fixture is prepared")
+	main.call("_continue_game")
+	var restored_player: Node2D = main.get("player")
+	_expect(is_equal_approx(restored_player.position.x, 28.0), "continuing a journey immediately clamps the saved player X coordinate")
+	_expect(is_equal_approx(restored_player.position.y, viewport_size.y - 28.0), "continuing a journey immediately clamps the saved player Y coordinate")
+	restored_player.position = Vector2(640.0, 390.0)
 	main.set("joystick_side", "right")
 	main.call("_layout_interface")
 	var viewport_size: Vector2 = get_root().get_viewport().get_visible_rect().size
