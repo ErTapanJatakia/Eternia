@@ -1,0 +1,73 @@
+extends SceneTree
+
+const RUNTIME_SCRIPTS := [
+	"res://scripts/main.gd",
+	"res://scripts/gameplay_systems.gd",
+	"res://scripts/save_manager.gd",
+	"res://scripts/localization.gd",
+	"res://scripts/player.gd",
+	"res://scripts/joystick.gd"
+]
+const FORBIDDEN_RUNTIME_APIS := [
+	"HTTPRequest",
+	"HTTPClient",
+	"WebSocketPeer",
+	"TCPServer",
+	"TCPClient",
+	"PacketPeerUDP",
+	"PacketPeerStream",
+	"UDPServer",
+	"UPNP",
+	"ENetMultiplayerPeer",
+	"WebRTCPeerConnection"
+]
+const FORBIDDEN_SERVICE_MARKERS := [
+	"Firebase",
+	"AdMob",
+	"AppsFlyer",
+	"Amplitude",
+	"Crashlytics",
+	"GoogleAnalytics"
+]
+
+var failed := false
+
+
+func _initialize() -> void:
+	call_deferred("_run_tests")
+
+
+func _run_tests() -> void:
+	var export_preset := _read_file("res://export_presets.cfg")
+	var project_config := _read_file("res://project.godot")
+	_expect(not export_preset.is_empty(), "Android export preset is readable")
+	_expect(export_preset.contains("permissions/internet=false"), "Android Internet permission remains disabled")
+	_expect(not export_preset.contains("permissions/internet=true"), "Android Internet permission is not enabled elsewhere")
+	_expect(export_preset.contains('package/unique_name="com.eternia.game"'), "Android package identity remains stable")
+	_expect(export_preset.contains("architectures/arm64-v8a=true"), "arm64-v8a Android architecture remains enabled")
+	_expect(export_preset.contains("screen/orientation=1"), "Android orientation remains landscape")
+	_expect(not project_config.contains("[autoload]"), "No global autoload service is configured")
+
+	for script_path in RUNTIME_SCRIPTS:
+		var source := _read_file(script_path)
+		_expect(not source.is_empty(), "Runtime source is readable: " + script_path)
+		for api_name in FORBIDDEN_RUNTIME_APIS:
+			_expect(not source.contains(api_name), "Offline runtime excludes network API " + api_name + " in " + script_path)
+		for service_marker in FORBIDDEN_SERVICE_MARKERS:
+			_expect(not source.contains(service_marker), "Runtime excludes third-party tracking/advertising marker " + service_marker + " in " + script_path)
+
+	print("ETERNIA offline and privacy policy tests completed.")
+	quit(1 if failed else 0)
+
+
+func _read_file(path: String) -> String:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return ""
+	return file.get_as_text()
+
+
+func _expect(condition: bool, description: String) -> void:
+	if not condition:
+		failed = true
+		push_error("Offline-policy test failed: " + description)
