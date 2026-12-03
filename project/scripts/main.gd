@@ -363,7 +363,13 @@ func _layout_interface() -> void:
 		# Localized labels can increase a button's minimum width. Calculate the
 		# control column from the rendered sizes so it never intrudes into the
 		# right-side joystick hit area.
-		var right_control_width := maxf(attack_button.size.x, maxf(interact_button.size.x, ration_button.size.x))
+		var ration_width := maxf(ration_button.custom_minimum_size.x, ration_button.get_combined_minimum_size().x)
+		var attack_width := maxf(attack_button.custom_minimum_size.x, attack_button.get_combined_minimum_size().x)
+		var interact_width := maxf(interact_button.custom_minimum_size.x, interact_button.get_combined_minimum_size().x)
+		ration_button.size.x = ration_width
+		attack_button.size.x = attack_width
+		interact_button.size.x = interact_width
+		var right_control_width := maxf(attack_width, maxf(interact_width, ration_width))
 		var right_control_x := size.x - 210.0 - right_control_width - 18.0
 		ration_button.position.x = right_control_x
 		attack_button.position.x = right_control_x
