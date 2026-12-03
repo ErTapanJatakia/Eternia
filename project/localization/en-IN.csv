@@ -47,3 +47,6 @@ npc_kael,Kael
 npc_sorin,Sorin
 npc_mira,Mira
 npc_orin,Orin
+quest_speak,Find and speak with the guide marked in the woodland.
+quest_hunt,Defeat all three riftlings, then return to the eastern gate.
+quest_gate,The eastern gate is open. Travel onward to the next region.
