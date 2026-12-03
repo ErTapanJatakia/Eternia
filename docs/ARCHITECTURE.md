@@ -39,7 +39,7 @@ All progress must remain local and versioned. No online services, tracking, adve
 - Save writes use a temporary file and verified backup staging before replacing the primary. Schema v1 outer-envelope saves remain readable and initialize the new RPG state at its safe default. Gameplay-state fields are type-checked and bounded before application; malformed inventory/enemy values use safe defaults or clamped limits. The reader also validates gameplay schema before accepting a primary envelope, so a structurally valid envelope with an unsupported gameplay schema falls back to a valid backup. If final primary replacement fails, the staged temporary file is removed while the existing save remains preserved.
 - English (India) and Russian resources now include region names, quest objectives, interaction/combat feedback and guide dialogue.
 
-This remains a first integrated RPG slice: region content uses placeholder geometry and shared enemy archetypes. It is not yet a content-complete RPG. Original region art, character animation, distinct enemy behaviours, dialogue branching, full quest journal, equipment UI, balanced progression, audio and broad device performance work remain in the v1 register.
+This remains a first integrated RPG slice: region content uses placeholder geometry and shared enemy archetypes. It is not yet a content-complete RPG. Original region art and character animation, distinct enemy archetypes, dialogue branching and richer quest chains, ability unlocks, balanced progression, audio and broad device performance work remain in the v1 register. The current Inventory and Quest Journal overlays and tiered equipment interface are already integrated and physically accepted in PR #5.
 
 
 ## Survival and combat systems (PR #3)
