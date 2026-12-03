@@ -279,9 +279,10 @@ func _make_button(parent: Node) -> Button:
 
 
 func _set_joystick_direction(direction: Vector2) -> void:
-	joystick_direction = direction
+	var input_blocked := not world_active or paused or (is_instance_valid(overlay_panel) and overlay_panel.visible)
+	joystick_direction = Vector2.ZERO if input_blocked else direction
 	if is_instance_valid(player):
-		player.set("virtual_direction", direction)
+		player.set("virtual_direction", joystick_direction)
 
 
 func _load_settings() -> void:
@@ -354,6 +355,10 @@ func _layout_interface() -> void:
 	interact_button.position = Vector2(size.x - 390, size.y - 82)
 	attack_button.position = Vector2(size.x - 210, size.y - 82)
 	ration_button.position = Vector2(size.x - 390, size.y - 142)
+	if joystick_side == "right":
+		ration_button.position = Vector2(size.x - 390, size.y - 202)
+		attack_button.position = Vector2(size.x - 390, size.y - 142)
+		interact_button.position = Vector2(size.x - 390, size.y - 82)
 	weapon_upgrade_button.position = Vector2(34, 166)
 	armor_upgrade_button.position = Vector2(240, 166)
 	inventory_button.position = Vector2(34, 220)
@@ -536,6 +541,10 @@ func _show_inventory() -> void:
 		return
 	overlay_mode = "inventory"
 	overlay_panel.visible = true
+	joystick_direction = Vector2.ZERO
+	player.virtual_direction = Vector2.ZERO
+	joystick.reset_stick()
+	get_tree().paused = true
 	_refresh_overlay_content()
 	_layout_interface()
 
@@ -545,6 +554,10 @@ func _show_journal() -> void:
 		return
 	overlay_mode = "journal"
 	overlay_panel.visible = true
+	joystick_direction = Vector2.ZERO
+	player.virtual_direction = Vector2.ZERO
+	joystick.reset_stick()
+	get_tree().paused = true
 	_refresh_overlay_content()
 	_layout_interface()
 
@@ -552,6 +565,7 @@ func _show_journal() -> void:
 func _close_overlay() -> void:
 	overlay_panel.visible = false
 	overlay_mode = ""
+	get_tree().paused = false
 
 
 func _refresh_overlay_content() -> void:
