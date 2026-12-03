@@ -166,4 +166,9 @@ Gameplay-state loading now rejects fractional schema versions as well as nonnume
 
 ## Strict integer gameplay-state validation follow-up (PR #8 candidate)
 
-Gameplay-state integer fields (level, XP, XP threshold, health, quest stage, defeat count, equipment tiers, inventory quantities and enemy health) now reject fractional numeric values and fall back safely instead of silently truncating them. The gameplay-state regression harness adds fractional fixtures across progression, equipment, inventory and enemy health. Code commits: `ae99664b58dbab4ca63f6d5e64455c0c15b3712f` and `28ca9d50ecb88c2171cb18bbbc12e2e6d2b96a35`. Run #89 has been queued for this expanded test candidate; its result is pending.
+Gameplay-state integer fields (level, XP, XP threshold, health, quest stage, defeat count, equipment tiers, inventory quantities and enemy health) now reject fractional numeric values and fall back safely instead of silently truncating them. The gameplay-state regression harness adds fractional fixtures across progression, equipment, inventory and enemy health. Code commits: `ae99664b58dbab4ca63f6d5e64455c0c15b3712f` and `28ca9d50ecb88c2171cb18bbbc12e2e6d2b96a35`. Run #89 and Run #90 were cancelled by newer commits under workflow concurrency; neither cancellation is a code failure. Run #95 is validating the complete latest source and regression-test candidate, including fractional integer fields, shard-list integrity and save-file size limits; its result is pending.
+
+
+## Local save envelope resource and identifier bounds (PR #8 candidate)
+
+The save reader now rejects local JSON save files larger than 256 KiB before parsing. The collected-shard list is limited to the five shard IDs defined by the current game, rejects duplicate/unknown IDs and retains backup recovery for invalid primary payloads. Regression fixtures cover oversized payloads, unknown identifiers, duplicates and over-limit shard arrays. The final code candidate is commit `734bdda435e7f7cc7f6dffb33b89bc594969245a`; Run #95 is in progress.
