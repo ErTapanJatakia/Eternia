@@ -25,7 +25,22 @@ func _run_tests() -> void:
 	_expect(not bool(main.get("world_active")) and not bool(main.get("paused")), "Android Back on title screen does not enter gameplay or pause state")
 	_expect(not bool(main.get("overlay_panel").visible), "Android Back on title screen leaves overlays closed")
 
-	main.call("_show_game")
+	_expect(SAVE_MANAGER.save_game(Vector2(321.0, 654.0), ["shard_01"], {"schema_version": 4, "region_index": 2, "level": 7}), "title-screen preservation fixture is written")
+	var title_save_before_file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var title_save_before := title_save_before_file.get_as_text() if title_save_before_file != null else ""
+	if title_save_before_file != null:
+		title_save_before_file.close()
+	main.call("_notification", NOTIFICATION_APPLICATION_PAUSED)
+	var title_save_after_file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var title_save_after := title_save_after_file.get_as_text() if title_save_after_file != null else ""
+	if title_save_after_file != null:
+		title_save_after_file.close()
+	_expect(not title_save_before.is_empty() and title_save_after == title_save_before, "application pause on title screen preserves the existing journey save byte-for-byte")
+
+	main.call("_start_new_game")
+	var fresh_journey := SAVE_MANAGER.load_game()
+	_expect(bool(main.get("world_active")) and not fresh_journey.is_empty(), "starting a new journey persists its initial state")
+	_expect(fresh_journey.get("collected_shards", []) == [], "new journey starts with no collected shards")
 	main.set("joystick_side", "right")
 	main.call("_layout_interface")
 	var viewport_size: Vector2 = get_root().get_viewport().get_visible_rect().size
