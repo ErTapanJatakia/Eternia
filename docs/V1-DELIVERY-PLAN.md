@@ -373,7 +373,7 @@ Artifact `15733624167` (`eternia-gate0-debug-apk`), size 28,118,018 bytes, archi
 
 
 
-## Engineering update — 3 December 2026, 20:xx IST
+## Engineering update — 3 December 2026
 
 ### Run #154 — passed
 - Run ID: `47134881010`; tested source/test commit: `fb5eabae955b4ae671fa5c6568b73c3a7f7ef9af`.
