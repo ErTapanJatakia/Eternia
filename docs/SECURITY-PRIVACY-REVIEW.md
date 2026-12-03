@@ -307,3 +307,10 @@ Run #178 (`47155322805`) passed the exact 915×412 SubViewport layout regression
 ## Privacy policy documentation readiness — 3 December 2026
 
 A bilingual engineering draft is available at `docs/PRIVACY-POLICY-DRAFT.md`. It documents current local gameplay/preferences data, offline operation, no app accounts, cloud sync, advertising or analytics, user deletion controls and save-integrity safeguards. It references the Run #178 debug artifact's manifest result and requires a repeat audit on the production APK. Legal publisher identity, privacy contact, jurisdiction-specific review, audience/age rating and effective date remain owner-controlled; the draft is explicitly not publication-ready.
+
+
+## Run #180 — localized compact controls and full Android gate passed — 3 December 2026
+
+Run #180 (`47156039222`) passed all 17 substantive workflow stages on test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d`. The 915×412 SubViewport UI regression passed in both English and Russian with both joystick placements. Title, utility and action controls fit localized labels, remain within viewport bounds and do not intersect joystick hit areas. Save recovery, gameplay validation, responsive/modal UI, localization, offline/privacy, Android debug export and manifest audit also passed.
+
+Artifact `15751677609`, 28,365,928 bytes; archive SHA-256 `389f094c4cad027c3eba21149b2c9490f1de6dac088c6976c24043b1adc4a723`; expires 10 December 2026. Debug validation APK only; not production-signed.
