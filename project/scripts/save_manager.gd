@@ -55,21 +55,27 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 			DirAccess.remove_absolute(absolute_backup_temp)
 		var backup_copy_error := DirAccess.copy_absolute(absolute_save, absolute_backup_temp)
 		if backup_copy_error != OK:
+			_remove_file_if_exists(backup_temp_path)
+			_remove_file_if_exists(temporary_path)
 			push_warning("Unable to stage a verified backup; existing save was not replaced.")
 			return false
 		var staged_backup := _read_valid_payload(backup_temp_path)
 		if staged_backup.is_empty():
-			DirAccess.remove_absolute(absolute_backup_temp)
+			_remove_file_if_exists(backup_temp_path)
+			_remove_file_if_exists(temporary_path)
 			push_warning("Staged backup failed validation; existing save was not replaced.")
 			return false
 		if FileAccess.file_exists(backup_path):
 			var backup_remove_error := DirAccess.remove_absolute(absolute_backup)
 			if backup_remove_error != OK:
-				DirAccess.remove_absolute(absolute_backup_temp)
+				_remove_file_if_exists(backup_temp_path)
+				_remove_file_if_exists(temporary_path)
 				push_warning("Unable to rotate the previous backup; existing save was not replaced.")
 				return false
 		var backup_rename_error := DirAccess.rename_absolute(absolute_backup_temp, absolute_backup)
 		if backup_rename_error != OK:
+			_remove_file_if_exists(backup_temp_path)
+			_remove_file_if_exists(temporary_path)
 			push_warning("Unable to finalize the backup; existing save was not replaced.")
 			return false
 	var rename_error := DirAccess.rename_absolute(absolute_temp, absolute_save)
@@ -131,6 +137,11 @@ static func _read_valid_payload(path: String) -> Dictionary:
 	elif not (gameplay_data is Dictionary):
 		return {}
 	return payload
+
+
+static func _remove_file_if_exists(path: String) -> void:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 static func _is_number(value: Variant) -> bool:
