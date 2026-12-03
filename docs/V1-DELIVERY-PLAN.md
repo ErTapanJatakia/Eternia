@@ -49,7 +49,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation and recovery integrated; automated passes through Run #172 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; no existing save rewrite/migration |
 | E-027 | Security and privacy review | Baseline review documented; Run #180 offline/manifest gates passed; final production release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; final production artifact/dependency/store disclosure review remains |
-| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #180, including exact compact 915×412 SubViewport geometry and English/Russian localized controls | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178 and #180; one comprehensive PR #8 physical acceptance scheduled for 24:00 IST |
+| E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #180, including exact compact 915×412 SubViewport geometry and English/Russian localized controls | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178 and #180; one comprehensive 52-point PR #8 phone/tablet acceptance checklist prepared for 24:00 IST at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -573,3 +573,12 @@ Artifact `15751677609`, size 28,365,928 bytes; archive SHA-256 `389f094c4cad027c
 | 106 | Prepare technical privacy policy in English and Russian, grounded in current offline implementation | Draft prepared at `docs/PRIVACY-POLICY-DRAFT.md`; publisher/legal review, contact details and production artifact re-audit pending |
 
 The draft is deliberately not publication-ready and retains placeholders for the legal publisher identity, privacy contact, effective date and any required postal address. No legal claim or publisher identity has been invented.
+
+
+## Integration tracker update — milestone 107 — consolidated physical acceptance checklist — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 107 | Prepare one comprehensive owner-run phone/tablet acceptance session for consolidated PR #8 | 52-point checklist prepared at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md`; session scheduled for 24:00 IST; not yet owner-accepted |
+
+The checklist covers regional environments, guide dialogue, progression, combat/economy, save continuity/recovery, lifecycle/accessibility, compact/localized controls and offline/release sanity. It explicitly keeps PR #8 unmerged until acceptance and fresh CI pass.
