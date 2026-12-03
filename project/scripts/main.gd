@@ -423,8 +423,8 @@ func _start_new_game() -> void:
 	last_health = gameplay.player_health
 	player.position = Vector2(640.0, 390.0)
 	queue_redraw()
-	_save_game()
 	_show_game()
+	_save_game()
 
 
 func _continue_game() -> void:
@@ -483,8 +483,9 @@ func _save_and_return() -> void:
 
 
 func _save_game() -> void:
-	if is_instance_valid(player):
-		SAVE_MANAGER.save_game(player.position, collected_shards, gameplay.to_dict())
+	if not world_active or not is_instance_valid(player):
+		return
+	SAVE_MANAGER.save_game(player.position, collected_shards, gameplay.to_dict())
 
 
 func _interact() -> void:
