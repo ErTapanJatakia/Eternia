@@ -65,6 +65,19 @@ func _run_tests() -> void:
 
 	main.call("_show_inventory")
 	_expect(paused, "inventory overlay pauses gameplay simulation")
+	var blocked_touch := InputEventScreenTouch.new()
+	blocked_touch.index = 5
+	blocked_touch.pressed = true
+	joystick.set("_active_touch", 5)
+	joystick.call("_input", blocked_touch)
+	_expect(int(joystick.get("_active_touch")) == -1, "paused inventory overlay rejects new joystick touch input")
+	var blocked_mouse := InputEventMouseButton.new()
+	blocked_mouse.button_index = MOUSE_BUTTON_LEFT
+	blocked_mouse.pressed = true
+	joystick.set("_mouse_active", true)
+	joystick.call("_input", blocked_mouse)
+	_expect(not bool(joystick.get("_mouse_active")), "paused inventory overlay clears and rejects mouse joystick input")
+	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "paused overlay keeps joystick visual centered")
 	_expect(get_root().gui_get_focus_owner() == main.get("overlay_close_button"), "inventory overlay moves keyboard focus to its close control")
 	main.call("_set_joystick_direction", Vector2.RIGHT)
 	var player: Node2D = main.get("player")
