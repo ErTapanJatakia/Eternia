@@ -4,6 +4,7 @@ const PLAYER_SCRIPT := preload("res://scripts/player.gd")
 const LOCALIZATION_SCRIPT := preload("res://scripts/localization.gd")
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
 const JOYSTICK_SCRIPT := preload("res://scripts/joystick.gd")
+const GAMEPLAY_SCRIPT := preload("res://scripts/gameplay_systems.gd")
 const SETTINGS_PATH := "user://eternia_settings.cfg"
 const SHARD_POSITIONS := [
 	Vector2(280, 265),
@@ -39,10 +40,15 @@ var joystick_direction := Vector2.ZERO
 var joystick_side := "left"
 var joystick_side_button: Button
 var hud_language_button: Button
+var gameplay
+var systems_label: Label
+var interact_button: Button
+var attack_button: Button
 
 
 func _ready() -> void:
 	localization = LOCALIZATION_SCRIPT.new()
+	gameplay = GAMEPLAY_SCRIPT.new()
 	_load_settings()
 	localization.load_locale(localization.current_locale)
 	_register_input_actions()
