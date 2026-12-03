@@ -97,9 +97,9 @@ The following are intentionally held rather than fabricated:
 | Gate 0 physical acceptance | Passed by owner |
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
-| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments on PR #6 candidate; regional narrative on PR #7 candidate |
-| Automated v1 regression | PR #5 main Run #57 passed; PR #6 Run #59 passed; PR #7 automated validation pending; final v1 regression pending |
-| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; PR #6 and PR #7 candidate changes queued for the owner's consolidated device acceptance tonight |
+| Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #7 consolidated candidate |
+| Automated v1 regression | PR #5 main Run #57 passed; PR #6 Run #59 passed; consolidated PR #7 automated validation pending; final v1 regression pending |
+| Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; consolidated PR #7 regional environments and guide narrative queued for the owner's single device acceptance tonight |
 | Production signing/store publication | Owner input |
 | GitVerse mirror | Owner input |
 
@@ -122,9 +122,9 @@ The branch `v1/equipment-crafting` added tiered weapon and armour upgrades funde
 Branch `v1/inventory-quest-journal` adds dedicated localized Inventory and Quest Journal overlays. Inventory displays all current resource counts, Field Rations, weapon/armour tiers, next upgrade costs and upgrade effects. The journal displays current region/objective, living enemies, total defeats, regional progress and shard recovery. Existing gameplay save schema v4 is unchanged; the new interface reads the existing local state and quest-journal projection. Run #56 passed Android import, startup smoke test, APK export and artifact/checksum upload. The owner confirmed all nine physical acceptance checks on phone/tablet. PR #5 was squash-merged into `main` as `ee032e067fc0d4083cf768abf54e8ffe3969592f`. Main post-merge Android workflow Run #57 passed on 3 Dec 2026.
 
 
-## Regional world environments integration batch (PR #6 candidate)
+## Consolidated regional environments and guide narrative batch (PR #7 candidate)
 
-Branch `v1/regional-world-environments` adds five procedural regional treatments to the existing world renderer and gives each region a distinct three-enemy placement pattern. The environments are decorative/non-blocking in this milestone, preserve the existing controls and gameplay save schema v4, and use no external assets or services. The PR requires automated Android CI and owner physical acceptance before merge. Final original art, animation and collision-aware terrain remain broader v1 tasks.
+Branch `v1/regional-narrative-dialogue` consolidates the five procedural regional treatments, distinct enemy placement patterns, localized guide names and 15 region-specific dialogue lines per language. It preserves existing controls and gameplay save schema v4, and uses no external assets or services. Earlier PR #6 Run #59 passed the Android import/startup/APK export pipeline; the consolidated PR #7 requires its own CI run and the owner's single comprehensive physical acceptance before merge. Final original art, animation and collision-aware terrain remain broader v1 tasks.
 
 
 ## Regional guide narrative integration batch (PR #7 candidate)
