@@ -172,6 +172,18 @@ jobs:
             echo "::error::Exported APK manifest has no LAUNCHER category."
             exit 1
           fi
+          if ! grep -Fq 'A: android:appCategory(0x01010545)=(type 0x10)0x0' "$manifest"; then
+            echo "::error::Exported APK must be classified as an Android game (appCategory=game)."
+            exit 1
+          fi
+          if ! grep -Fq 'A: android:isGame(0x010103f4)=(type 0x12)0x1' "$manifest"; then
+            echo "::error::Exported APK is missing the Android game classification flag."
+            exit 1
+          fi
+          if ! grep -Fq 'A: android:screenOrientation(0x0101001e)=(type 0x10)0x0' "$manifest"; then
+            echo "::error::Exported APK must retain the landscape screen orientation."
+            exit 1
+          fi
           if ! awk '
             /^      E: activity-alias / { in_alias=1; alias_seen=1; next }
             in_alias && /^      E: / { in_alias=0 }
@@ -188,7 +200,7 @@ jobs:
             echo "::error::Exported APK does not expose a packaged launcher icon resource."
             exit 1
           fi
-          echo "Exported APK manifest audit passed: package identity, min SDK 24, target SDK 36, exported Godot launcher alias, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
+          echo "Exported APK manifest audit passed: package identity, min SDK 24, target SDK 36, Android game category, landscape orientation, exported Godot launcher alias, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
 
       - name: Upload APK and checksum
         uses: actions/upload-artifact@v4
