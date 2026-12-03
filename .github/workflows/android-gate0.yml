@@ -117,6 +117,12 @@ jobs:
           set -euo pipefail
           godot --headless --path . --script res://tests/gameplay_systems_test.gd
 
+      - name: Test responsive controls and modal overlays
+        working-directory: project
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/main_ui_test.gd
+
       - name: Test English and Russian localization parity
         working-directory: project
         run: |
