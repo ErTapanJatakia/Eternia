@@ -680,6 +680,6 @@ Artifact `15753166252`, size 28,368,895 bytes; archive SHA-256 `a43afc4ee0432b86
 
 | # | Milestone | Status |
 |---:|---|---|
-| 114 | Assert the exported APK declares the validated minimum SDK 24 and target SDK 36 | Workflow assertion committed in `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`; fresh Android Run #194 pending |
+| 114 | Assert the exported APK declares the validated minimum SDK 24 and target SDK 36 | Workflow assertion committed in `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`; fresh Android Run #193 pending |
 
-Run #190 manifest output showed `sdkVersion:'24'` and `targetSdkVersion:'36'`. The Android workflow manifest audit now explicitly requires both, in addition to package identity, exported launcher alias, icon resource and no INTERNET permission. This keeps the minimum Android version visible to RuStore and guards future template changes. Run #194 is the first full validation of the new assertions.
+Run #190 manifest output showed `sdkVersion:'24'` and `targetSdkVersion:'36'`. The Android workflow manifest audit now explicitly requires both, in addition to package identity, exported launcher alias, icon resource and no INTERNET permission. This keeps the minimum Android version visible to RuStore and guards future template changes. Run #193 is the first full validation of the new assertions.
