@@ -480,6 +480,21 @@ Artifact `15747955436`, size 28,361,758 bytes; archive SHA-256 `a48f99b3e27e1901
 
 | # | Milestone | Status |
 |---:|---|---|
-| 102 | Remove staged save temp file when final primary replacement fails; deterministic failure-injection regression | Implemented; Run #172 pending |
+| 102 | Remove staged save temp file when final primary replacement fails; deterministic failure-injection regression | Passed — Run #172 completed all 17 substantive workflow stages |
 
 Runtime commit `58c3be36619e07469c63a555aee320c1eccd6f36` now removes the staged primary temp file when the final atomic rename fails. Regression commits `39cd381632196446a3fb78094c6467a7d54a362d`, `93a8cdc5bb6b11d332ca1ac7dfc43bb5e35d27ef`, and `4702c742dcd4bb950bde741473a2e303482ffd37` simulate a blocked primary destination, verify that the staged temp file is removed and the destination blocker remains untouched, restore the original primary byte-for-byte, and harden test fixture cleanup. Fresh workflow Run #172 (`47153088243`) is pending; no validation pass is claimed.
+
+
+## Run #172 — failed primary replacement cleanup passed — 3 December 2026
+
+Run #172 (`47153088243`) completed successfully on test commit `4702c742dcd4bb950bde741473a2e303482ffd37`. All 17 substantive Android workflow stages passed. The new deterministic failure-injection test forced the final primary save replacement to fail by occupying the destination with a directory. The save was rejected, the staged `.tmp` file was removed, the blocker remained untouched, and the original save was restored and verified byte-for-byte. Existing save recovery, gameplay, UI, localization, offline/privacy, APK export and manifest audit stages also passed.
+
+Artifact `15748099102`; debug validation APK only, not production-signed. The packaged manifest gate passed as part of the workflow.
+
+## Integration tracker update — milestone 103 — compact landscape layout — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 103 | Keep title-menu controls visible and separate top utility controls from joystick at 915×412 landscape viewport | Implemented; Run #174 pending |
+
+Source commit `3a0c7e88a225c4ab689cf6d39cd42714610b0f48` now adapts title-menu vertical spacing to viewport height and shifts the top utility-control cluster away from a left-side joystick on compact landscape layouts. Regression commit `4a0679fb4292eb24cc119f43a7c219e6085e18e6` exercises a 915×412 viewport, all four title-menu controls, both joystick sides, utility-control intersections and viewport containment. Run #174 (`47153735964`) is in progress; no pass is claimed yet.
