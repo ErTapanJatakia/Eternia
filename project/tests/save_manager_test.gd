@@ -52,6 +52,8 @@ func _run_tests() -> void:
 	_expect(_read_text(SAVE_PATH) == preserved_primary, "unsupported gameplay schema rejection preserves existing primary")
 	var malformed_gameplay_states: Array[Dictionary] = [
 		{"schema_version": 4, "level": 1.5},
+		{"schema_version": 4, "level": 2, "xp": 0, "xp_to_next": 100},
+		{"schema_version": 4, "level": 1, "xp": 100, "xp_to_next": 100},
 		{"schema_version": 4, "region_index": "north"},
 		{"schema_version": 4, "region_index": ["invalid"]},
 		{"schema_version": 4, "xp": -1},
@@ -211,6 +213,8 @@ func _run_tests() -> void:
 
 	var malformed_recovery_cases: Array[Dictionary] = [
 		{"schema_version": 4, "inventory": ["not", "a", "dictionary"]},
+		{"schema_version": 4, "level": 2, "xp": 0, "xp_to_next": 100},
+		{"schema_version": 4, "level": 1, "xp": 100, "xp_to_next": 100},
 		{"schema_version": 4, "enemies": [{"health": 2, "alive": "true", "x": 500.0, "y": 400.0}]},
 		{"schema_version": 4, "enemies": [{"health": 3, "alive": true, "x": 500.0, "y": 400.0}]},
 		{"schema_version": 4, "enemies": [{"health": 2, "alive": true, "x": 1300.0, "y": 400.0}]}
