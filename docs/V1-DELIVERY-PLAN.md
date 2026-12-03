@@ -239,3 +239,14 @@ The gameplay-state test harness has been expanded to cover XP threshold progress
 ## Gameplay economy harness correction — 3 December 2026
 
 Run #110 (`47107981846`) reached the gameplay regression harness after project import, startup and save-manager tests passed. It exposed a duplicate local variable declaration (`armor_systems`) in the newly added economy tests. The test-only naming collision was corrected in commit `766ce676fff2df46f403ddfdf9bca2c5a031e707`. Run #110 did not validate the new economy assertions and stopped before UI, localization, offline-policy and APK export steps. The corrected test is awaiting a fresh CI run.
+
+
+## Run #111 success — gameplay economy regression validated
+
+Run #111 (`47108254797`) completed successfully on code commit `766ce676fff2df46f403ddfdf9bca2c5a031e707`. All 17 substantive workflow steps passed, including the corrected gameplay economy regression harness, project import/startup, save recovery and write-preservation tests, responsive controls/modal/mobile lifecycle tests, English/Russian localization parity, offline/privacy policy, Android debug APK export and artifact upload.
+
+Artifact ID `15720082924`, size 28,106,291 bytes, SHA-256 `fc86ef6842220ad2dbe37e0d2f9d33cc274cb302e339d2d4de60fb74791a3bfb`, expires 10 December 2026.
+
+The validated economy assertions include XP threshold progression and level-up ration rewards, weapon/armour upgrade eligibility and material deductions, insufficient-material rejection, field-ration healing, full-health ration preservation and empty-ration rejection.
+
+A further test-only expansion now covers maximum equipment-tier rejection, armour material deductions, multiple level-ups from one XP grant, and enemy defeat rewards (XP, Continuum Dust, Shard Fragments and defeat counter). These additions are committed in `748e888d11eb97de31b0a61869754b423e57905f` and await a fresh workflow run.
