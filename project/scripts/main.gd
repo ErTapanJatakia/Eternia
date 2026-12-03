@@ -344,10 +344,12 @@ func _layout_interface() -> void:
 	var size := get_viewport_rect().size
 	title_label.position = Vector2(48, 54)
 	subtitle_label.position = Vector2(54, 116)
-	new_game_button.position = Vector2(54, 220)
-	continue_button.position = Vector2(54, 286)
-	language_button.position = Vector2(54, 352)
-	joystick_side_button.position = Vector2(54, 418)
+	var title_menu_start_y := clampf(size.y * 0.43, 176.0, 220.0)
+	var title_menu_spacing := 66.0 if size.y >= 560.0 else 58.0
+	new_game_button.position = Vector2(54, title_menu_start_y)
+	continue_button.position = Vector2(54, title_menu_start_y + title_menu_spacing)
+	language_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 2.0)
+	joystick_side_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 3.0)
 	hud_language_button.position = Vector2(34, 34)
 	progress_label.position = Vector2(size.x - 300, 34)
 	objective_label.position = Vector2(size.x - 360, 82)
@@ -376,10 +378,14 @@ func _layout_interface() -> void:
 		ration_button.position.x = right_control_x
 		attack_button.position.x = right_control_x
 		interact_button.position.x = right_control_x
-	weapon_upgrade_button.position = Vector2(34, 166)
-	armor_upgrade_button.position = Vector2(240, 166)
-	inventory_button.position = Vector2(34, 220)
-	journal_button.position = Vector2(220, 220)
+	# Keep the top utility controls clear of the joystick on short landscape
+	# screens. When the joystick is on the left, move this two-column group
+	# right; when it is on the right, retain the left-side utility cluster.
+	var utility_controls_x := 34.0 if joystick_side == "right" else 220.0
+	weapon_upgrade_button.position = Vector2(utility_controls_x, 166)
+	armor_upgrade_button.position = Vector2(utility_controls_x + 206.0, 166)
+	inventory_button.position = Vector2(utility_controls_x, 220)
+	journal_button.position = Vector2(utility_controls_x + 206.0, 220)
 	systems_label.position = Vector2(34, 88)
 	if is_instance_valid(overlay_card):
 		var card_width := clampf(size.x - 48.0, 360.0, 820.0)
