@@ -25,7 +25,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Run #190 passed all 17 substantive Android stages | Run #190 validated import/startup, save/gameplay/UI/localization/offline suites, Android APK export, packaged manifest audit and artifact upload |
+| E-002 | Godot Android export pipeline | Operational; Run #193 passed all 17 substantive Android stages plus cleanup | Run #193 validated import/startup, all regression suites, APK export, package/launcher/icon/permission audit, min SDK 24, target SDK 36 and artifact upload |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -50,7 +50,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and active-play/pause save-failure feedback passed Run #192 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry and English/Russian localized label sizing passed Runs #178/#180; save failure feedback passed Run #190 |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Strong local-save validation/recovery, immediate position clamp and retry-safe save-failure feedback passed through Run #190 | Run #166 strict JSON/gameplay validation; Run #168 malformed-primary fallback; Run #172 failed-final-rename cleanup; Run #184 immediate Continue-position clamp; Run #190 active-play/pause save failure handling |
-| E-027 | Security and privacy review | Baseline review documented; Run #190 offline/manifest gates passed; final production release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; bilingual privacy-policy draft prepared; final production artifact/dependency/store disclosure review remains |
+| E-027 | Security and privacy review | Baseline review documented; Run #193 offline/manifest gates passed including SDK levels; final production release review pending | No INTERNET permission, exported launcher identity, package/label and packaged icon resource verified; bilingual privacy-policy draft prepared; final production artifact/dependency/store disclosure review remains |
 | E-028 | Full regression and device testing | PR #4 12/12 and PR #5 9/9 accepted; expanded automated regression passed through Run #192, including clearing stale save-error feedback after recovery | Save/gameplay/UI/localization/offline suites and Android export passed in Runs #168, #172, #178, #180, #184, #188 and #190; one comprehensive 52-point PR #8 phone/tablet acceptance checklist prepared for 24:00 IST at `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim project icon implemented and packaged; final store assets pending | SVG icon registered and packaged icon resource verified by APK manifest checks; final brand approval, adaptive icon review and store screenshots remain |
@@ -680,6 +680,13 @@ Artifact `15753166252`, size 28,368,895 bytes; archive SHA-256 `a43afc4ee0432b86
 
 | # | Milestone | Status |
 |---:|---|---|
-| 114 | Assert the exported APK declares the validated minimum SDK 24 and target SDK 36 | Workflow assertion committed in `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`; fresh Android Run #193 pending |
+| 114 | Assert the exported APK declares the validated minimum SDK 24 and target SDK 36 | Passed — Run #193 manifest audit confirmed sdkVersion 24 and targetSdkVersion 36 |
 
 Run #190 manifest output showed `sdkVersion:'24'` and `targetSdkVersion:'36'`. The Android workflow manifest audit now explicitly requires both, in addition to package identity, exported launcher alias, icon resource and no INTERNET permission. This keeps the minimum Android version visible to RuStore and guards future template changes. Run #193 is the first full validation of the new assertions.
+
+
+## Run #193 — Android SDK compatibility manifest gate and full Android build passed — 3 December 2026
+
+Run #193 (`47159457173`) completed successfully: all 17 substantive Android workflow stages and post-job cleanup passed on workflow commit `2d146bb5834bead81a7e6c3d71b34e612c97fb6e`. The new APK manifest assertions confirmed `sdkVersion:'24'` and `targetSdkVersion:'36'`, alongside package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged launcher icon and absence of INTERNET permission. All save, gameplay, responsive/localized UI, offline/privacy tests and APK export passed.
+
+Artifact `15752024454`, size 28,368,889 bytes; archive SHA-256 `58aef4a6b6a1bdefdac74ae0582ca57a7ffa59b82ed0310aa1cc1f7c584859e7`; expires 10 December 2026. Debug validation APK only; not production-signed.
