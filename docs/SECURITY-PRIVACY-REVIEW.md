@@ -314,3 +314,8 @@ A bilingual engineering draft is available at `docs/PRIVACY-POLICY-DRAFT.md`. It
 Run #180 (`47156039222`) passed all 17 substantive workflow stages on test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d`. The 915×412 SubViewport UI regression passed in both English and Russian with both joystick placements. Title, utility and action controls fit localized labels, remain within viewport bounds and do not intersect joystick hit areas. Save recovery, gameplay validation, responsive/modal UI, localization, offline/privacy, Android debug export and manifest audit also passed.
 
 Artifact `15751677609`, 28,365,928 bytes; archive SHA-256 `389f094c4cad027c3eba21149b2c9490f1de6dac088c6976c24043b1adc4a723`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+
+## Consolidated physical acceptance checklist — 3 December 2026
+
+Prepared `docs/PHYSICAL-ACCEPTANCE-CHECKLIST.md` for the single 24:00 IST owner session. The 52 checks cover regional world presentation, localized guide/dialogue, progression/combat/economy, save continuity/recovery, mobile lifecycle/accessibility, compact localized UI and offline/release sanity. It distinguishes automated CI evidence from owner-run physical acceptance. PR #8 remains open/unmerged until acceptance and fresh CI pass.
