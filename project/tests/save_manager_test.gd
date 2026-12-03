@@ -177,6 +177,14 @@ func _run_tests() -> void:
 	var unsupported_gameplay_recovery := SAVE_MANAGER.load_game()
 	_expect(float(unsupported_gameplay_recovery.get("player_position", {}).get("x", -1.0)) == 100.0, "unsupported gameplay schema primary is rejected and valid backup is recovered")
 
+	# A missing primary is a distinct recovery case from a corrupt primary:
+	# the backup must remain independently loadable after an interrupted deletion.
+	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(111.0, ["shard_02"]))), "valid backup for missing-primary recovery fixture written")
+	if FileAccess.file_exists(SAVE_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	var missing_primary_recovery := SAVE_MANAGER.load_game()
+	_expect(float(missing_primary_recovery.get("player_position", {}).get("x", -1.0)) == 111.0, "valid backup is recovered when the primary save is absent")
+
 	_expect(_write_text(SAVE_PATH, "{invalid primary"), "malformed primary fixture written")
 	_expect(_write_text(BACKUP_PATH, "{invalid backup"), "malformed backup fixture written")
 	_expect(SAVE_MANAGER.load_game().is_empty(), "malformed primary and backup fail closed")
