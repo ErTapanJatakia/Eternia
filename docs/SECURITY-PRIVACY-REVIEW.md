@@ -56,3 +56,8 @@ The current architecture has a small offline attack surface and intentionally av
 ## Additional local save input bounds
 
 The local save reader rejects files larger than 256 KiB before JSON parsing. The current five-shard game schema is enforced as a unique allowlist (`shard_00` through `shard_04`); unknown, duplicate, non-string and excess shard entries invalidate the primary payload and permit recovery only from a valid backup. Gameplay integer fields reject fractional values rather than truncating them. These are defensive local-data integrity controls, not a claim that a modified local save can be prevented from being edited by the device owner. Automated validation is pending in Run #95.
+
+
+## Save-write validation and bounded serialization
+
+Before writing, the save manager now validates collected shard identifiers against the five defined IDs, rejects duplicates and serializes the candidate payload to measure its UTF-8 size. Payloads exceeding 256 KiB are rejected before a temporary file is opened, preserving the existing primary save. Regression coverage verifies that unknown/duplicate shard input and oversized gameplay-state payloads do not alter the existing primary file. These follow-up tests are implemented after successful Run #95 and await a fresh automated run.
