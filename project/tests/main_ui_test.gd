@@ -104,9 +104,10 @@ func _run_tests() -> void:
 	_expect(joystick.position.x + joystick.size.x <= ration_button.position.x, "left-side joystick does not overlap ration control")
 	# Exercise a common compact landscape phone viewport in addition to the
 	# default 1280x720 tablet/desktop-sized test viewport.
-	var root_viewport: Viewport = get_root().get_viewport()
-	var original_viewport_size: Vector2i = root_viewport.size
-	root_viewport.size = Vector2i(915, 412)
+	var root_window: Window = get_root()
+	var root_viewport: Viewport = root_window
+	var original_window_size: Vector2i = root_window.size
+	root_window.size = Vector2i(915, 412)
 	await process_frame
 	var phone_size: Vector2 = root_viewport.get_visible_rect().size
 	_expect(is_equal_approx(phone_size.x, 915.0) and is_equal_approx(phone_size.y, 412.0), "compact landscape fixture applies the exact 915x412 viewport dimensions")
@@ -147,7 +148,7 @@ func _run_tests() -> void:
 	for top_control in top_controls:
 		_expect(not joystick_rect.intersects(Rect2(top_control.position, top_control.size)), "compact landscape right joystick does not overlap top utility controls")
 		_expect(top_control.position.x >= 0.0 and top_control.position.x + top_control.size.x <= phone_size.x, "compact landscape right-side utility control remains in viewport")
-	root_viewport.size = original_viewport_size
+	root_window.size = original_window_size
 	await process_frame
 	main.call("_layout_interface")
 
