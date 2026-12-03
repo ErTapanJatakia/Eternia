@@ -408,3 +408,12 @@ Artifact `15754420295`, 28,368,950 bytes; archive SHA-256 `15634906f2f394a2bfe28
 Run #200 (`47162593317`) passed all 17 substantive stages and cleanup. Save tests now prove absent-primary recovery, corrupt-primary recovery, safe repair from a valid backup, preservation of that backup, and fail-closed behaviour when no valid backup exists. The APK manifest audit again verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game classification, landscape orientation, launcher alias/icon and no INTERNET permission.
 
 Artifact `15754723039`, 28,369,544 bytes; archive SHA-256 `8b956b0ed5dbf6971edd3b8ddd2188db7845b0dcf5a77593805bec8e6e35be85`; APK SHA-256 `e92d592dfc5225316abbbba4c58906ec8951d22f84e41fb1b256691ddd6246ba`. Debug validation APK only; not production-signed.
+
+
+## Run #205 — semantic gameplay-save validation and full Android gate passed — 3 December 2026
+
+Run #205 (`47164252764`) passed all 17 substantive Android workflow stages and cleanup. Save validation now checks bounded integer progression/health/quest/equipment values, inventory dictionary/counts, enemy array/dictionary/health/alive fields and saved enemy coordinate bounds. Malformed region-index types are rejected before conversion. A structurally valid envelope with semantically invalid gameplay state is rejected and a valid backup is recovered. Rejected writes preserve the existing primary bytes.
+
+Android manifest checks passed: package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, game category, `isGame=true`, landscape, launcher alias/icon and no INTERNET permission.
+
+Artifact `15756205407`, 28,371,985 bytes; archive SHA-256 `3a1acdad5d7b90bd8b959a032000da2d2298e00d51f1f1dd156539aeb8898213`; APK SHA-256 `6d70e2080f75bba184318bee1168268953b75a26523609e8152f26b19975a9cb`. Debug validation APK only; not production-signed.
