@@ -158,3 +158,10 @@ Run #141 (`47126837232`) completed successfully on code/test commit `196cf3c1212
 ## Run #142 — title-screen idle-save preservation passed — 3 December 2026
 
 Run #142 (`47127856634`) completed successfully on test commit `6694005a0966943b7b4d17848cd31cd038a09bd9`. All 17 substantive workflow stages passed, including the full save/gameplay/UI/localization/offline-policy regression suite, Android debug APK export and packaged manifest audit. The added test simulates 30 seconds of title-screen idle processing followed by an explicit save request and confirms the existing journey save remains byte-for-byte unchanged. This complements the Run #141 application-pause preservation and initial-new-journey persistence checks. Artifact `15733611821`, size 28,115,318 bytes, archive digest `sha256:136c8d09e9846c5bec63f5f39fdf3204037481bdfa68dccd1262bffdd4c7bd68`, expires 10 December 2026. This remains a debug validation APK, not a production-signed release.
+
+
+## Run #143 — settings regression exposed a localized control-layout defect — 3 December 2026
+
+Run #143 (`47128623601`) failed at the main UI test stage. Import/startup, save recovery and gameplay-state validation passed. The failure was specifically the right-side joystick horizontal-clearance assertions for the interaction and ration controls after the test selected Russian locale. The longer localized button labels expanded the controls beyond the assumed fixed horizontal gap; this is a genuine UI layout defect, not a settings persistence failure. Subsequent localization, offline-policy, APK export and manifest stages were skipped because the UI stage failed. No APK artifact was produced.
+
+Corrective implementation: right-side control-column X position is now calculated from the maximum measured width of the attack, interaction and ration controls, leaving an 18 px gap before the joystick. Added explicit rectangle-intersection assertions for all three controls against the joystick hit area. Commits: runtime `681100c0c7d9ed997719e429850991b11c715414`; test `552a560ac3d84ac9afe0a77b72637c2c331b19f4`. Fresh CI validation is pending; no pass is claimed for this correction yet.
