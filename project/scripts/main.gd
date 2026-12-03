@@ -1,7 +1,7 @@
 extends Node2D
 
 const PLAYER_SCRIPT := preload("res://scripts/player.gd")
-const LOCALIZATION := preload("res://scripts/localization.gd")
+const LOCALIZATION_SCRIPT := preload("res://scripts/localization.gd")
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
 const SHARD_POSITIONS := [
 	Vector2(280, 265),
@@ -12,6 +12,7 @@ const SHARD_POSITIONS := [
 ]
 const WORLD_MARGIN := 28.0
 
+var localization
 var player: Node2D
 var collected_shards: Array[String] = []
 var world_active := false
@@ -35,7 +36,8 @@ var direction_buttons: Dictionary = {}
 
 
 func _ready() -> void:
-	LOCALIZATION.load_locale()
+	localization = LOCALIZATION_SCRIPT.new()
+	localization.load_locale()
 	_register_input_actions()
 	_build_world()
 	_build_interface()
@@ -186,16 +188,16 @@ func _release_movement(action: String) -> void:
 
 
 func _refresh_text() -> void:
-	title_label.text = LOCALIZATION.tr("game_title")
-	subtitle_label.text = LOCALIZATION.tr("game_subtitle")
-	new_game_button.text = LOCALIZATION.tr("menu_new")
-	continue_button.text = LOCALIZATION.tr("menu_continue")
-	language_button.text = "%s: %s" % [LOCALIZATION.tr("menu_language"), LOCALIZATION.current_locale]
-	pause_button.text = LOCALIZATION.tr("pause")
-	resume_button.text = LOCALIZATION.tr("resume")
-	save_return_button.text = LOCALIZATION.tr("save_return")
-	pause_panel.get_meta("pause_title").text = LOCALIZATION.tr("pause")
-	objective_label.text = LOCALIZATION.tr("objective")
+	title_label.text = localization.text_for("game_title")
+	subtitle_label.text = localization.text_for("game_subtitle")
+	new_game_button.text = localization.text_for("menu_new")
+	continue_button.text = localization.text_for("menu_continue")
+	language_button.text = "%s: %s" % [localization.text_for("menu_language"), localization.current_locale]
+	pause_button.text = localization.text_for("pause")
+	resume_button.text = localization.text_for("resume")
+	save_return_button.text = localization.text_for("save_return")
+	pause_panel.get_meta("pause_title").text = localization.text_for("pause")
+	objective_label.text = localization.text_for("objective")
 	_update_progress()
 
 
@@ -280,7 +282,7 @@ func _continue_game() -> void:
 
 
 func _change_language() -> void:
-	LOCALIZATION.toggle_locale()
+	localization.toggle_locale()
 	_refresh_text()
 	_layout_interface()
 
@@ -312,8 +314,8 @@ func _save_game() -> void:
 func _update_progress() -> void:
 	if not is_instance_valid(progress_label):
 		return
-	progress_label.text = LOCALIZATION.tr("hud_shards") % [collected_shards.size(), SHARD_POSITIONS.size()]
-	objective_label.text = LOCALIZATION.tr("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else LOCALIZATION.tr("objective")
+	progress_label.text = localization.text_for("hud_shards") % [collected_shards.size(), SHARD_POSITIONS.size()]
+	objective_label.text = localization.text_for("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else localization.text_for("objective")
 
 
 func _process(_delta: float) -> void:
@@ -326,7 +328,7 @@ func _process(_delta: float) -> void:
 		var shard_id := "shard_%02d" % index
 		if not collected_shards.has(shard_id) and player.position.distance_to(SHARD_POSITIONS[index]) < 42.0:
 			collected_shards.append(shard_id)
-			notice_label.text = LOCALIZATION.tr("shard_found")
+			notice_label.text = localization.text_for("shard_found")
 			_update_progress()
 			_save_game()
 			queue_redraw()

@@ -1,11 +1,11 @@
 extends RefCounted
 
 const SUPPORTED_LOCALES := ["en-IN", "ru-RU"]
-static var current_locale: String = "en-IN"
-static var strings: Dictionary = {}
+var current_locale: String = "en-IN"
+var strings: Dictionary = {}
 
 
-static func load_locale(requested_locale: String = "") -> void:
+func load_locale(requested_locale: String = "") -> void:
 	var locale := requested_locale
 	if locale.is_empty():
 		locale = "ru-RU" if OS.get_locale().to_lower().begins_with("ru") else "en-IN"
@@ -27,9 +27,9 @@ static func load_locale(requested_locale: String = "") -> void:
 			strings[row[0]] = row[1]
 
 
-static func tr(key: String) -> String:
+func text_for(key: String) -> String:
 	return str(strings.get(key, key))
 
 
-static func toggle_locale() -> void:
+func toggle_locale() -> void:
 	load_locale("ru-RU" if current_locale == "en-IN" else "en-IN")
