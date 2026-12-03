@@ -308,3 +308,8 @@ Run #134 (`47117354783`) completed successfully on commit `4f32ed9b6e7faa8c6d38a
 The expanded UI test explicitly asserted focus ownership when inventory/journal overlays open and close, when Escape dismisses either overlay, when the pause menu opens, and when Escape resumes gameplay. Artifact ID `15727027153`, size 28,112,654 bytes, archive digest `sha256:fcf42a54bbebc1c7efaa0ddca7666e5da62755a1fea5174bdbc266482155043b`, expires 10 December 2026.
 
 The tested commit precedes two documentation-only commits on the PR branch. Current PR head is `6a136ea61071c6978781fa83794353e73920bade`; no runtime or test source changed after the successful run. PR #8 remains open and unmerged pending the single comprehensive 24:00 IST physical acceptance.
+
+
+## Android Back navigation regression follow-up — 3 December 2026
+
+After Run #134 passed the Escape/focus-owner assertions, the UI regression suite was extended to exercise the Android Back key explicitly: Back closes the inventory overlay and restores focus to its opener; Back during gameplay opens the pause menu and focuses Resume; Back from the pause menu resumes gameplay and restores focus to the pause HUD control. Test commit `cc7157224c3c74fcb967484e1b7f81741af589ea`. GitHub Actions Run #135 (`47118608936`) was observed queued for this exact commit. Its result is pending; no validation claim is made yet.
