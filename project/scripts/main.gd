@@ -94,6 +94,7 @@ func _build_world() -> void:
 	player = Node2D.new()
 	player.name = "Wayfarer"
 	player.set_script(PLAYER_SCRIPT)
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.position = Vector2(640.0, 390.0)
 	add_child(player)
 
