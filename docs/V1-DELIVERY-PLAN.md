@@ -23,11 +23,11 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Operational; Run #178 passed all 17 substantive stages, including the exact 915×412 SubViewport layout regression | Run #178 (`47155322805`) passed all 17 substantive stages, including Android debug export, packaged manifest audit and isolated 915×412 SubViewport regression |
+| E-002 | Godot Android export pipeline | Operational; Operational; Run #178 passed all 17 substantive stages, including the exact 915×412 SubViewport layout regression | Run #178 (`47155322805`) passed all 17 substantive stages, including Android debug export, packaged manifest audit and isolated 915×412 SubViewport regression; Run #180 validates localized control sizing |
 | E-003 | Landscape orientation | Done (Gate 0) | Physical acceptance confirmed |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
-| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact layout implementation and 915×412 automated regression passed Run #178; comprehensive physical acceptance pending; final phone/tablet acceptance pending | Run #178 validates the exact 915×412 SubViewport, title-menu visibility/non-overlap, utility-control containment and separation from both joystick placements; comprehensive physical acceptance remains scheduled for 24:00 IST |
+| E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact layout implementation and 915×412 automated regression passed Run #178; comprehensive physical acceptance pending; final phone/tablet acceptance pending | Run #178 validates the exact 915×412 SubViewport, title-menu visibility/non-overlap, utility-control containment and separation from both joystick placements; Run #180 adds English/Russian label-fit checks and dynamic sizing on both joystick sides |
 | E-007 | English (India) localization | Integrated; automated parity passed through Run #175 | English/Russian key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-008 | Russian localization | Integrated; automated parity passed through Run #175 | Russian/English key parity, non-empty values, placeholders and two-column CSV parsing passed; final PR #8 device review remains pending |
 | E-009 | Offline-only verification | Automated and baseline physical checks passed; final artifact recheck pending | Run #175 passed offline/privacy policy and packaged manifest audit; INTERNET permission absent |
@@ -541,3 +541,12 @@ Run #178 (`47155322805`) completed successfully on test commit `51abafdd9addc3c1
 Save recovery/legacy compatibility, gameplay validation/bounds, responsive/modal controls, English/Russian localization, offline/privacy policy, Android debug APK export, packaged manifest audit and artifact upload all passed.
 
 Artifact `15749858757`, size 28,364,870 bytes; archive SHA-256 `2ba5169c3b058507cad1f29b2a3e7b94e94d2ef6d22b73e35377c35526d31bae`; expires 10 December 2026. Manifest checks verified package `com.eternia.game`, label `ETERNIA`, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged icon resource and no INTERNET permission. Debug validation APK only; not production-signed.
+
+
+## Integration tracker update — milestone 105 — localized compact control sizing — 3 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 105 | Size title, utility and action controls to localized minimum widths in English/Russian for both joystick placements | Implemented; Run #180 pending |
+
+Runtime commit `a1627883bea07bcf7dc9eef09c2c3d6db6304803` measures localized minimum widths for title-menu, utility and action controls on both joystick sides. The left-joystick action row is now right-anchored with explicit spacing; the right-joystick action column remains separated from the joystick hit area. Test commit `2268a44d97fbf09d0ba6cb1cefb6f4df782ee09d` checks English/Russian label fit, viewport containment and control/joystick non-overlap in the exact 915×412 SubViewport. Run #180 (`47156039222`) is pending; no pass is claimed yet.
