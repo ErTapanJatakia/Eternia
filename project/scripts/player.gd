@@ -7,6 +7,12 @@ const WORLD_TOP_BOUND := 155.0
 var virtual_direction := Vector2.ZERO
 
 
+func clamp_to_world_bounds() -> void:
+	var viewport_bounds := get_viewport_rect().size
+	position.x = clampf(position.x, WORLD_MARGIN, viewport_bounds.x - WORLD_MARGIN)
+	position.y = clampf(position.y, WORLD_TOP_BOUND, viewport_bounds.y - WORLD_MARGIN)
+
+
 func _process(delta: float) -> void:
 	var direction := Vector2(
 		float(Input.is_action_pressed("move_right")) - float(Input.is_action_pressed("move_left")),
@@ -16,9 +22,7 @@ func _process(delta: float) -> void:
 	if direction.length_squared() > 1.0:
 		direction = direction.normalized()
 	position += direction * move_speed * delta
-	var viewport_bounds := get_viewport_rect().size
-	position.x = clampf(position.x, WORLD_MARGIN, viewport_bounds.x - WORLD_MARGIN)
-	position.y = clampf(position.y, WORLD_TOP_BOUND, viewport_bounds.y - WORLD_MARGIN)
+	clamp_to_world_bounds()
 	if direction != Vector2.ZERO:
 		queue_redraw()
 
