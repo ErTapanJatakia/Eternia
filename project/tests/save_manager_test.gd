@@ -50,6 +50,23 @@ func _run_tests() -> void:
 	_expect(_read_text(SAVE_PATH) == preserved_primary, "fractional gameplay schema rejection preserves existing primary")
 	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], {"schema_version": 99}), "save rejects unsupported future gameplay schema versions")
 	_expect(_read_text(SAVE_PATH) == preserved_primary, "unsupported gameplay schema rejection preserves existing primary")
+	var malformed_gameplay_states: Array[Dictionary] = [
+		{"schema_version": 4, "level": 1.5},
+		{"schema_version": 4, "xp": -1},
+		{"schema_version": 4, "xp_to_next": 99},
+		{"schema_version": 4, "player_health": 101},
+		{"schema_version": 4, "quest_stage": 3},
+		{"schema_version": 4, "weapon_tier": 4},
+		{"schema_version": 4, "armor_tier": 1.25},
+		{"schema_version": 4, "inventory": {"field_ration": 1.5}},
+		{"schema_version": 4, "inventory": "invalid"},
+		{"schema_version": 4, "enemies": [{"health": 2.5, "alive": true}]},
+		{"schema_version": 4, "enemies": [{"health": 2, "alive": "yes"}]},
+		{"schema_version": 4, "enemies": [{"health": 2, "alive": true, "x": 2000.0}]}
+	]
+	for malformed_state in malformed_gameplay_states:
+		_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], malformed_state), "save rejects malformed gameplay field values: " + str(malformed_state))
+		_expect(_read_text(SAVE_PATH) == preserved_primary, "malformed gameplay field rejection preserves existing primary")
 	_expect(not SAVE_MANAGER.save_game(Vector2(600.0, 650.0), ["shard_00"], {"schema_version": 4, "nested": {"unsafe": NAN}}), "save rejects non-finite values nested in gameplay state")
 	_expect(_read_text(SAVE_PATH) == preserved_primary, "non-finite nested gameplay value rejection preserves existing primary")
 	_expect(not FileAccess.file_exists(TEMP_PATH), "rejected gameplay payloads do not leave staged primary files")
