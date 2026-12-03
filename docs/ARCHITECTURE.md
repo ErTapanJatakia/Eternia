@@ -121,3 +121,8 @@ The main scene root processes while the SceneTree is paused so keyboard/controll
 ## Save failure feedback
 
 The main scene propagates the save manager result. Failed writes during active play display a localized HUD notice; failures while paused display a localized pause-title message. Save & Return does not leave the active journey when persistence fails, allowing the player to retry or resume. Run #188 passed the pause-menu failure/retry regression; Run #190 is validating the additional active-play notice path.
+
+
+## Android game classification and large-screen orientation
+
+The Android export preset explicitly sets `package/app_category=2` (Godot's `APP_CATEGORY_GAME`). The exported manifest maps this to Android `android:appCategory=game` and `android:isGame=true`, while retaining landscape `screenOrientation`. This classification is important for Android 16/API 36 large-screen devices: Android ignores orientation/resizability restrictions for most target-36 apps on displays with smallest width at least 600dp, but games classified through `android:appCategory` are an exception. Run #196 is validating the new export-preset and manifest assertions; physical tablet orientation acceptance remains scheduled for 24:00 IST.
