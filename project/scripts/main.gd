@@ -465,6 +465,7 @@ func _process(_delta: float) -> void:
 			notice_label.text = localization.text_for("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else localization.text_for("shard_found")
 			_save_game()
 			queue_redraw()
+	queue_redraw()
 
 
 func _notification(what: int) -> void:
