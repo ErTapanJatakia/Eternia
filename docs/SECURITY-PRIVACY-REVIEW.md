@@ -84,3 +84,8 @@ Before backup rotation or primary-save replacement, the save manager now checks 
 ### Exact staged-payload integrity comparison
 
 The staged-save read-back gate now compares the complete parsed staged payload against the in-memory payload intended for persistence, not merely its envelope validity. A mismatch causes the staged file to be removed and the write to be rejected before backup rotation or primary replacement. The regression harness asserts that the complete payload—including player coordinates, shard identifiers, gameplay state and save timestamp—is preserved by read-back. The additional comparison and regression are committed in PR #8 and require fresh CI validation.
+
+
+### Player world-boundary regression coverage
+
+The main UI headless regression now drives the active player beyond the left and bottom world edges and asserts that the main gameplay loop clamps the player back inside the supported play area. This guards against future controller or viewport-layout changes allowing the player to leave the playable region. Test-only addition; fresh CI validation required.
