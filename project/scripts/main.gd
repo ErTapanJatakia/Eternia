@@ -473,6 +473,7 @@ func _continue_game() -> void:
 		float(position_data.get("x", 640.0)),
 		float(position_data.get("y", 390.0))
 	)
+	player.call("clamp_to_world_bounds")
 	collected_shards.clear()
 	var saved_shards: Array = data.get("collected_shards", [])
 	for index in range(SHARD_POSITIONS.size()):
