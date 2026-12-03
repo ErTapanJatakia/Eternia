@@ -489,7 +489,7 @@ Runtime commit `58c3be36619e07469c63a555aee320c1eccd6f36` now removes the staged
 
 Run #172 (`47153088243`) completed successfully on test commit `4702c742dcd4bb950bde741473a2e303482ffd37`. All 17 substantive Android workflow stages passed. The new deterministic failure-injection test forced the final primary save replacement to fail by occupying the destination with a directory. The save was rejected, the staged `.tmp` file was removed, the blocker remained untouched, and the original save was restored and verified byte-for-byte. Existing save recovery, gameplay, UI, localization, offline/privacy, APK export and manifest audit stages also passed.
 
-Artifact `15748099102`; debug validation APK only, not production-signed. The packaged manifest gate passed as part of the workflow.
+Artifact `15750960785`, size 28,362,696 bytes; archive SHA-256 `04745009bf46123d22ec3007d1bb8d5502c302b50dde8bdc7ff069131d7e1d14`; expires 10 December 2026. Debug validation APK only, not production-signed. The packaged manifest gate passed as part of the workflow.
 
 ## Integration tracker update — milestone 103 — compact landscape layout — 3 December 2026
 
