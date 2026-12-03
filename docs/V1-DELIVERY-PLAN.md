@@ -194,3 +194,8 @@ A new headless main-UI regression harness checks right-side joystick/control sep
 Runs #100–#102 were cancelled by newer commits under the branch's concurrency policy; they are not test failures. Run #103 (`47083078539`) is the current validation attempt on commit `75a9441a3dba3fbca63d154ce893ae5e22a437fb`. Its workflow includes the new main-UI test and the full Android export sequence. Do not treat this candidate as CI-passed until Run #103 completes successfully.
 
 The PR remains open and unmerged. The owner's one comprehensive phone/tablet acceptance remains scheduled for 24:00 IST; no interim physical acceptance is requested.
+
+
+## Main UI harness correction — 3 December 2026
+
+Run #103 (`47083078539`) exposed a test-harness API mistake, not a runtime gameplay defect: the test script extends SceneTree, which does not provide Node.get_tree(). The four pause assertions were corrected to use SceneTree's built-in `paused` property in commit `ed2b7918b37c75073e761521fb8fc76cad09876f`. All earlier Run #103 stages passed through the gameplay-state harness; the responsive-controls/modal test stopped the workflow before localization, offline-policy and APK export stages. Run #104 (`47083310680`) is now validating the corrected harness and full workflow. The PR remains open and unmerged pending that result and the scheduled 24:00 IST physical acceptance.
