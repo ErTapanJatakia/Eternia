@@ -9,6 +9,7 @@ on:
       - project/export_presets.cfg
       - project/scenes/**
       - project/scripts/**
+      - project/tests/**
       - project/localization/**
 
 permissions:
@@ -103,6 +104,12 @@ jobs:
             echo "::error::Godot startup reported a script error."
             exit 1
           fi
+
+      - name: Test save backup recovery and legacy compatibility
+        working-directory: project
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/save_manager_test.gd
 
       - name: Export Android debug APK
         working-directory: project
