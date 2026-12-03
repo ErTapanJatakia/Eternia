@@ -15,6 +15,13 @@ func _initialize() -> void:
 
 func _run_tests() -> void:
 	_cleanup()
+	_expect(not SAVE_MANAGER._is_number(INF), "positive infinity is not a valid save coordinate")
+	_expect(not SAVE_MANAGER._is_number(-INF), "negative infinity is not a valid save coordinate")
+	_expect(not SAVE_MANAGER._is_number(NAN), "NaN is not a valid save coordinate")
+	_expect(SAVE_MANAGER._is_number(12), "integer coordinates remain valid")
+	_expect(SAVE_MANAGER._is_number(12.5), "finite floating-point coordinates remain valid")
+	_expect(not SAVE_MANAGER.save_game(Vector2(INF, 200.0), [], {}), "save refuses infinite player coordinates")
+	_expect(not FileAccess.file_exists(SAVE_PATH), "rejected non-finite save does not create a primary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
 	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save stages backup")
 	_expect(SAVE_MANAGER.save_game(Vector2(500.0, 600.0), ["shard_00", "shard_01", "shard_02"], {"schema_version": 4}), "third save rotates backup")
