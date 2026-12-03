@@ -5,6 +5,7 @@ const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
 const SAVE_PATH := "user://eternia_save.json"
 const BACKUP_PATH := SAVE_PATH + ".bak"
 const SETTINGS_PATH := "user://eternia_settings.cfg"
+const PRESERVED_PATH := SAVE_PATH + ".preserved"
 
 var failed := false
 
@@ -310,6 +311,34 @@ func _run_tests() -> void:
 	player.virtual_direction = Vector2.ZERO
 	player.position = Vector2(640.0, 390.0)
 
+	# Force the final save destination to fail while preserving the previous
+	# primary file, then verify Save & Return does not discard the active run.
+	var original_primary_file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var original_primary_text := original_primary_file.get_as_text() if original_primary_file != null else ""
+	if original_primary_file != null:
+		original_primary_file.close()
+	var primary_moved := DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE_PATH), ProjectSettings.globalize_path(PRESERVED_PATH)) == OK
+	_expect(primary_moved, "existing primary save is preserved before save-failure injection")
+	var blocker_created := DirAccess.make_dir_absolute(ProjectSettings.globalize_path(SAVE_PATH)) == OK
+	_expect(blocker_created, "save destination blocker is created")
+	main.call("_toggle_pause")
+	var pause_title: Label = main.get("pause_panel").get_meta("pause_title")
+	_expect(bool(main.get("paused")) and get_root().get_tree().paused, "pause menu remains open when automatic pause save fails")
+	_expect(pause_title.text == main.get("localization").text_for("save_failed"), "failed pause save displays a localized error")
+	main.call("_save_and_return")
+	_expect(bool(main.get("world_active")) and bool(main.get("paused")) and get_root().get_tree().paused, "failed Save and Return keeps the active journey paused and open")
+	_expect(pause_title.text == main.get("localization").text_for("save_failed"), "failed Save and Return keeps the retry message visible")
+	if blocker_created:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_PATH))
+	var primary_restored := false
+	if primary_moved and FileAccess.file_exists(PRESERVED_PATH):
+		primary_restored = DirAccess.rename_absolute(ProjectSettings.globalize_path(PRESERVED_PATH), ProjectSettings.globalize_path(SAVE_PATH)) == OK
+	_expect(primary_restored, "original primary save is restored after save-failure injection")
+	_expect(_read_file_text(SAVE_PATH) == original_primary_text, "save-failure injection preserves the original primary bytes")
+	main.call("_save_and_return")
+	_expect(not bool(main.get("world_active")) and not bool(main.get("paused")) and not get_root().get_tree().paused, "successful Save and Return retry returns safely to the title screen")
+	_expect(not SAVE_MANAGER.load_game().is_empty(), "successful Save and Return retry leaves a recoverable journey")
+
 	main.call("_show_title")
 	main.queue_free()
 	await process_frame
@@ -321,9 +350,21 @@ func _run_tests() -> void:
 
 
 func _cleanup_save_files() -> void:
-	for path in [SAVE_PATH, BACKUP_PATH, SAVE_PATH + ".tmp", SAVE_PATH + ".bak.tmp"]:
+	var primary_absolute := ProjectSettings.globalize_path(SAVE_PATH)
+	if DirAccess.dir_exists_absolute(primary_absolute):
+		DirAccess.remove_absolute(primary_absolute)
+	for path in [SAVE_PATH, BACKUP_PATH, SAVE_PATH + ".tmp", SAVE_PATH + ".bak.tmp", PRESERVED_PATH]:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+
+func _read_file_text(path: String) -> String:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return ""
+	var content := file.get_as_text()
+	file.close()
+	return content
 
 
 func _expect(condition: bool, description: String) -> void:
