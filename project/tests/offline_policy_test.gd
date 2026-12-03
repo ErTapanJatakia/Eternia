@@ -45,6 +45,7 @@ func _run_tests() -> void:
 	_expect(export_preset.contains("permissions/internet=false"), "Android Internet permission remains disabled")
 	_expect(not export_preset.contains("permissions/internet=true"), "Android Internet permission is not enabled elsewhere")
 	_expect(export_preset.contains('package/unique_name="com.eternia.game"'), "Android package identity remains stable")
+	_expect(export_preset.contains("package/app_category=2"), "Android package is explicitly classified as a game for large-screen compatibility")
 	_expect(export_preset.contains("architectures/arm64-v8a=true"), "arm64-v8a Android architecture remains enabled")
 	_expect(export_preset.contains("screen/orientation=1"), "Android orientation remains landscape")
 	_expect(not project_config.contains("[autoload]"), "No global autoload service is configured")
