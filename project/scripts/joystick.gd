@@ -11,6 +11,13 @@ var _mouse_active := false
 var _knob_offset := Vector2.ZERO
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_active_touch = -1
+		_mouse_active = false
+		reset_stick()
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	queue_redraw()
