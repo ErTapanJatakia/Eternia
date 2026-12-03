@@ -33,9 +33,15 @@ static func save_game(player_position: Vector2, collected_shards: Array[String],
 		if backup_copy_error != OK:
 			push_warning("Unable to stage a verified backup; existing save was not replaced.")
 			return false
+		var staged_backup := _read_valid_payload(backup_temp_path)
+		if staged_backup.is_empty():
+			DirAccess.remove_absolute(absolute_backup_temp)
+			push_warning("Staged backup failed validation; existing save was not replaced.")
+			return false
 		if FileAccess.file_exists(backup_path):
 			var backup_remove_error := DirAccess.remove_absolute(absolute_backup)
 			if backup_remove_error != OK:
+				DirAccess.remove_absolute(absolute_backup_temp)
 				push_warning("Unable to rotate the previous backup; existing save was not replaced.")
 				return false
 		var backup_rename_error := DirAccess.rename_absolute(absolute_backup_temp, absolute_backup)
