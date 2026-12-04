@@ -78,6 +78,10 @@ func _update_stick(local_position: Vector2) -> void:
 
 
 func reset_stick() -> void:
+	# Clear pointer ownership as well as the visual direction. This lets the
+	# next touch acquire control after pause, focus loss or a screen transition.
+	_active_touch = -1
+	_mouse_active = false
 	_knob_offset = Vector2.ZERO
 	direction_changed.emit(Vector2.ZERO)
 	queue_redraw()
