@@ -42,7 +42,7 @@ func _run_tests() -> void:
 	_expect(not bool(main.get("world_active")) and not bool(main.get("paused")), "Android Back on title screen does not enter gameplay or pause state")
 	_expect(not bool(main.get("overlay_panel").visible), "Android Back on title screen leaves overlays closed")
 
-	_expect(SAVE_MANAGER.save_game(Vector2(321.0, 654.0), ["shard_01"], {"schema_version": 4, "region_index": 2, "level": 7}), "title-screen preservation fixture is written")
+	_expect(SAVE_MANAGER.save_game(Vector2(321.0, 654.0), ["shard_01"], {"schema_version": 4, "region_index": 2, "level": 7, "xp": 0, "xp_to_next": 400}), "title-screen preservation fixture is written")
 	var title_save_before_file := FileAccess.open(SAVE_PATH, FileAccess.READ)
 	var title_save_before := title_save_before_file.get_as_text() if title_save_before_file != null else ""
 	if title_save_before_file != null:
