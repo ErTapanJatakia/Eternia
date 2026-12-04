@@ -1727,3 +1727,13 @@ Player, main-loop and world-simulation updates now reject frame deltas above 0.2
 | 226 | Verify oversized frames preserve player/enemy positions, animation/action timers, enemy attack timers and health | Implemented; full Gate 0 pending |
 
 The 0.25-second guard is a fail-closed simulation bound, not a change to normal input cadence. The next full Android Gate 0 must validate the exact candidate containing milestones 223–226.
+
+
+## World-effects frame-bound hardening — 4 December 2026
+
+The visual-effects process now rejects non-finite, non-positive and oversized frame deltas above 0.25 seconds before advancing ambient animation time or transient-effect ages. Regression coverage verifies invalid/oversized frames leave both clocks unchanged and that transient effects still expire over multiple valid bounded frames.
+
+- Milestone 230: reject oversized world-effects frame deltas before mutating visual clocks — implemented.
+- Milestone 231: verify oversized-frame no-op and bounded-frame transient-effect expiry — implemented.
+
+Full Android Gate 0 validation is pending on the exact commit containing this change.
