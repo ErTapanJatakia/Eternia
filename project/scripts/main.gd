@@ -5,6 +5,8 @@ const LOCALIZATION_SCRIPT := preload("res://scripts/localization.gd")
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
 const JOYSTICK_SCRIPT := preload("res://scripts/joystick.gd")
 const GAMEPLAY_SCRIPT := preload("res://scripts/gameplay_systems.gd")
+const AUDIO_SCRIPT := preload("res://scripts/audio_manager.gd")
+const WORLD_FX_SCRIPT := preload("res://scripts/world_fx.gd")
 const SETTINGS_PATH := "user://eternia_settings.cfg"
 const SHARD_POSITIONS := [
 	Vector2(280, 265),
@@ -55,6 +57,10 @@ var overlay_title: Label
 var overlay_body: Label
 var overlay_close_button: Button
 var overlay_mode := ""
+var audio_manager: Node
+var audio_enabled := true
+var sound_button: Button
+var hud_sound_button: Button
 var last_health := 100
 var autosave_elapsed := 0.0
 
@@ -64,6 +70,10 @@ func _ready() -> void:
 	localization = LOCALIZATION_SCRIPT.new()
 	gameplay = GAMEPLAY_SCRIPT.new()
 	_load_settings()
+	audio_manager = AUDIO_SCRIPT.new()
+	audio_manager.name = "OfflineAudioManager"
+	audio_manager.set_enabled(audio_enabled)
+	add_child(audio_manager)
 	localization.load_locale(localization.current_locale)
 	_register_input_actions()
 	_build_world()
@@ -93,6 +103,10 @@ func _register_input_actions() -> void:
 
 
 func _build_world() -> void:
+	var world_fx := Node2D.new()
+	world_fx.name = "AnimatedWorldFX"
+	world_fx.set_script(WORLD_FX_SCRIPT)
+	add_child(world_fx)
 	player = Node2D.new()
 	player.name = "Wayfarer"
 	player.set_script(PLAYER_SCRIPT)
@@ -131,6 +145,9 @@ func _build_interface() -> void:
 	language_button.pressed.connect(_change_language)
 	joystick_side_button = _make_button(title_panel)
 	joystick_side_button.pressed.connect(_toggle_joystick_side)
+	sound_button = _make_button(title_panel)
+	sound_button.pressed.connect(_toggle_audio)
+	sound_button.tooltip_text = "Toggle music and sound effects"
 
 	game_hud = Control.new()
 	game_hud.name = "GameHUD"
@@ -163,6 +180,11 @@ func _build_interface() -> void:
 	hud_language_button.pressed.connect(_change_language)
 	pause_button = _make_button(game_hud)
 	pause_button.pressed.connect(_toggle_pause)
+	hud_sound_button = _make_button(game_hud)
+	hud_sound_button.custom_minimum_size = Vector2(112, 44)
+	hud_sound_button.size = hud_sound_button.custom_minimum_size
+	hud_sound_button.pressed.connect(_toggle_audio)
+	hud_sound_button.tooltip_text = "Toggle music and sound effects"
 	interact_button = _make_button(game_hud)
 	interact_button.custom_minimum_size = Vector2(170, 48)
 	interact_button.size = interact_button.custom_minimum_size
@@ -293,6 +315,7 @@ func _load_settings() -> void:
 	if settings.load(SETTINGS_PATH) == OK:
 		localization.current_locale = str(settings.get_value("localization", "locale", "en-IN"))
 		joystick_side = str(settings.get_value("controls", "joystick_side", "left"))
+		audio_enabled = bool(settings.get_value("audio", "enabled", true))
 	else:
 		localization.current_locale = ""
 	if joystick_side != "right":
@@ -303,6 +326,7 @@ func _save_settings() -> void:
 	var settings := ConfigFile.new()
 	settings.set_value("localization", "locale", localization.current_locale)
 	settings.set_value("controls", "joystick_side", joystick_side)
+	settings.set_value("audio", "enabled", audio_enabled)
 	var result := settings.save(SETTINGS_PATH)
 	if result != OK:
 		push_warning("Unable to save local ETERNIA settings.")
@@ -315,6 +339,17 @@ func _toggle_joystick_side() -> void:
 	_layout_interface()
 
 
+func _toggle_audio() -> void:
+	audio_enabled = not audio_enabled
+	if is_instance_valid(audio_manager):
+		audio_manager.set_enabled(audio_enabled)
+	_save_settings()
+	if is_instance_valid(sound_button):
+		sound_button.text = "♫ ON" if audio_enabled else "♫ OFF"
+	if is_instance_valid(hud_sound_button):
+		hud_sound_button.text = sound_button.text
+
+
 func _refresh_text() -> void:
 	title_label.text = localization.text_for("game_title")
 	subtitle_label.text = localization.text_for("game_subtitle")
@@ -323,6 +358,8 @@ func _refresh_text() -> void:
 	language_button.text = "%s: %s" % [localization.text_for("menu_language"), localization.current_locale]
 	hud_language_button.text = "%s: %s" % [localization.text_for("menu_language"), localization.current_locale]
 	joystick_side_button.text = "%s: %s" % [localization.text_for("control_side"), localization.text_for("control_side_" + joystick_side)]
+	sound_button.text = "♫ ON" if audio_enabled else "♫ OFF"
+	hud_sound_button.text = sound_button.text
 	pause_button.text = localization.text_for("pause")
 	interact_button.text = localization.text_for("interact")
 	attack_button.text = localization.text_for("attack")
@@ -346,7 +383,7 @@ func _layout_interface() -> void:
 	var size := get_viewport_rect().size
 	title_label.position = Vector2(48, 54)
 	subtitle_label.position = Vector2(54, 116)
-	for title_button in [new_game_button, continue_button, language_button, joystick_side_button]:
+	for title_button in [new_game_button, continue_button, language_button, joystick_side_button, sound_button]:
 		title_button.size.x = maxf(title_button.custom_minimum_size.x, title_button.get_combined_minimum_size().x)
 	var title_menu_start_y := clampf(size.y * 0.43, 176.0, 220.0)
 	var title_menu_spacing := 66.0 if size.y >= 560.0 else 58.0
@@ -354,6 +391,7 @@ func _layout_interface() -> void:
 	continue_button.position = Vector2(54, title_menu_start_y + title_menu_spacing)
 	language_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 2.0)
 	joystick_side_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 3.0)
+	sound_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 4.0)
 	hud_language_button.position = Vector2(34, 34)
 	progress_label.position = Vector2(size.x - 300, 34)
 	objective_label.position = Vector2(size.x - 360, 82)
@@ -361,6 +399,7 @@ func _layout_interface() -> void:
 	# Keep Pause beside the language control; the right edge is reserved for
 	# progress and objective information on both phone and tablet layouts.
 	pause_button.position = Vector2(220, 34)
+	hud_sound_button.position = Vector2(410, 34)
 	# Measure localized action labels on both joystick sides. The controls
 	# share a measured column when the joystick is right; with a left joystick,
 	# the action row is anchored to the right edge with explicit separation.
@@ -459,6 +498,7 @@ func _start_new_game() -> void:
 	last_health = gameplay.player_health
 	player.position = Vector2(640.0, 390.0)
 	queue_redraw()
+	audio_manager.set_region(int(gameplay.region_index))
 	_show_game()
 	_save_game()
 
@@ -483,6 +523,7 @@ func _continue_game() -> void:
 		if saved_shards.has(shard_id):
 			collected_shards.append(shard_id)
 	queue_redraw()
+	audio_manager.set_region(int(gameplay.region_index))
 	_show_game()
 
 
@@ -545,6 +586,13 @@ func _interact() -> void:
 		return
 	var result: Dictionary = gameplay.interact(player.position)
 	if result.has("region_changed"):
+		audio_manager.play_effect("portal")
+		audio_manager.set_region(int(gameplay.region_index))
+		player.play_action("interact")
+	else:
+		audio_manager.play_effect("interact")
+		player.play_action("interact")
+	if result.has("region_changed"):
 		notice_label.text = localization.text_for("region_arrival") % localization.text_for(str(result.region_changed))
 	else:
 		notice_label.text = localization.text_for(str(result.get("key", "no_interaction")))
@@ -557,7 +605,14 @@ func _interact() -> void:
 func _attack() -> void:
 	if not world_active or paused:
 		return
+	var level_before := gameplay.level
 	var result: Dictionary = gameplay.attack(player.position)
+	player.play_action("attack")
+	audio_manager.play_effect("attack")
+	if bool(result.get("defeated", false)):
+		audio_manager.play_effect("hit")
+	if gameplay.level > level_before:
+		audio_manager.play_effect("level")
 	notice_label.text = localization.text_for(str(result.get("key", "attack_miss")))
 	_refresh_systems_text()
 	_refresh_overlay_content()
@@ -701,6 +756,8 @@ func _process(_delta: float) -> void:
 		enemy_positions_before.append(enemy.get("position", Vector2.ZERO))
 	var player_defeated: bool = gameplay.update_world(player.position, _delta)
 	if player_defeated:
+		player.play_action("hit")
+		audio_manager.play_effect("defeat")
 		player.position = Vector2(640.0, 390.0)
 		notice_label.text = localization.text_for("player_recovered")
 		_save_game()
@@ -718,6 +775,7 @@ func _process(_delta: float) -> void:
 		var shard_id := "shard_%02d" % index
 		if not collected_shards.has(shard_id) and player.position.distance_to(SHARD_POSITIONS[index]) < 42.0:
 			collected_shards.append(shard_id)
+			audio_manager.play_effect("collect")
 			_update_progress()
 			notice_label.text = localization.text_for("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else localization.text_for("shard_found")
 			_save_game()
@@ -918,28 +976,5 @@ func _draw() -> void:
 		draw_line(Vector2(x, 145), Vector2(x, bounds.y), Color(0.12, 0.19, 0.23, 0.22), 1.0)
 	for y in range(160, int(bounds.y), 80):
 		draw_line(Vector2(0, y), Vector2(bounds.x, y), Color(0.12, 0.19, 0.23, 0.22), 1.0)
-	for index in range(SHARD_POSITIONS.size()):
-		if not collected_shards.has("shard_%02d" % index):
-			var point: Vector2 = SHARD_POSITIONS[index]
-			draw_circle(point, 15.0, Color(0.83, 0.68, 0.35, 0.18))
-			draw_colored_polygon(PackedVector2Array([
-				point + Vector2(0, -13),
-				point + Vector2(9, 0),
-				point + Vector2(0, 13),
-				point + Vector2(-9, 0)
-			]), Color(0.92, 0.78, 0.46))
-	var npc_position: Vector2 = gameplay.current_region.npc_position
-	draw_circle(npc_position, 24.0, Color(0.55, 0.72, 0.65))
-	draw_circle(npc_position + Vector2(0, -8), 11.0, Color(0.91, 0.78, 0.58))
-	var npc_name: String = localization.text_for(str(gameplay.current_region.npc_key))
-	draw_string(ThemeDB.fallback_font, npc_position + Vector2(-36.0, -34.0), npc_name, HORIZONTAL_ALIGNMENT_CENTER, 72.0, 16, Color(0.95, 0.91, 0.78))
-	var portal_color: Color = [Color(0.55, 0.85, 0.62), Color(0.55, 0.82, 0.96), Color(1.0, 0.42, 0.16), Color(0.28, 0.78, 0.82), Color(0.72, 0.62, 1.0)][clampi(int(gameplay.region_index), 0, 4)]
-	draw_circle(Vector2(bounds.x - 55, bounds.y * 0.52), 30.0, portal_color * Color(1, 1, 1, 0.38))
-	draw_arc(Vector2(bounds.x - 55, bounds.y * 0.52), 31.0, 0.0, TAU, 40, portal_color, 3.0)
-	for enemy in gameplay.enemies:
-		if enemy.alive:
-			var enemy_position: Vector2 = enemy.position
-			draw_circle(enemy_position, 20.0, Color(0.42, 0.14, 0.18))
-			draw_arc(enemy_position, 22.0, 0.0, TAU, 32, Color(0.91, 0.43, 0.32), 2.0)
 	draw_circle(Vector2(bounds.x * 0.72, bounds.y * 0.53), 110.0, Color(0.16, 0.24, 0.25, 0.12))
 	draw_arc(Vector2(bounds.x * 0.72, bounds.y * 0.53), 112.0, 0.0, TAU, 96, Color(0.49, 0.58, 0.43, 0.32), 2.0)
