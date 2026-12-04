@@ -1593,3 +1593,30 @@ The active gameplay `_process()` now rejects non-finite and non-positive frame d
 |---:|---|---|
 | 210 | Reject invalid frame deltas before main gameplay loop and autosave timer | Implemented in 238095c; CI pending |
 | 211 | Verify NaN/negative frame deltas preserve player, enemy and autosave state | Implemented in 5912c4; CI pending |
+
+
+## Latest full Android Gate 0 validation — Run #302 — 4 December 2026
+
+Run #302 (`47277870959`) passed all 19 substantive stages on exact PR-head SHA `0f19e6734ee9e783f076e4c53827363118dba8d5`. This run includes world-effects invalid-input guards and main-loop/autosave invalid-delta guards. Project import/startup, save recovery/legacy compatibility, progression integrity, gameplay state/bounds, responsive/modal UI, creative integration, English/Russian localization, offline/privacy checks, Android debug export, APK manifest audit and artifact upload all succeeded.
+
+Artifact `eternia-gate0-debug-apk`, ID `15814202232`, size 28,406,823 bytes; archive SHA-256 `7c56e023d2b5d1dc6422a774f1453618a34674dc0c655dd0559cece471dd3365`; expires 11 December 2026. This is a CI debug validation APK, not a production-signed RuStore release.
+
+- [Run #302](https://github.com/ErTapanJatakia/Eternia/actions/runs/47277870959)
+- [Run #302 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47277870959/artifacts/15814202232)
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 208 | Reject non-finite/non-positive world-effects frame deltas and non-finite effect coordinates | Passed Run #302 on exact SHA `0f19e673` |
+| 209 | Verify invalid effects input leaves animation clock/effect ages intact and creates no malformed effect | Passed Run #302 creative integration stage |
+| 210 | Reject invalid frame deltas before main gameplay loop and autosave timer | Passed Run #302 on exact SHA `0f19e673` |
+| 211 | Verify NaN/negative frame deltas preserve player, enemy and autosave state | Passed Run #302 main UI integration stage |
+
+The subsequent bounded-effect storage and event-kind validation commits are newer than Run #302 and require a fresh full Android Gate 0. PR #8 remains open and unmerged pending the single comprehensive physical acceptance at 24:00 IST on 4 December 2026, remediation of any reported defects, and final-candidate validation.
+
+## Bounded transient visual-effect input — 4 December 2026
+
+Transient world effects now accept only the known `hit`, `collect` and `portal` event kinds, clamp finite coordinates to the canonical 1280×720 world, and retain at most 32 active effects (dropping the oldest when a burst exceeds the cap). Creative integration coverage verifies unsupported-kind rejection, coordinate clamping and the hard storage bound under a 40-event burst.
+
+- `6fdaf37863995fe6301ac4c76ad128899ea80099` — validate and bound transient effect creation.
+- `804f993ce40a628a5018a1f34e4a39589413c15d` — add event-kind, coordinate and burst-cap regressions.
+- Milestones 212–213 are implemented; fresh full Android CI is pending.
