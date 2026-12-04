@@ -149,7 +149,20 @@ func _run_tests() -> void:
 	_expect(not invalid_delta_systems.update_world(Vector2(NAN, 300.0), 0.1), "non-finite player coordinate is rejected")
 	_expect(is_equal_approx(invalid_delta_systems.attack_cooldown, 0.2), "invalid frame input leaves attack cooldown unchanged")
 	_expect(invalid_delta_systems.enemies[0].position == invalid_delta_enemy_position, "invalid frame input leaves enemy positions unchanged")
+
 	_expect(not invalid_delta_systems.update_world(Vector2(400.0, 300.0), 0.0), "zero-length frame is a no-op")
+
+	# Public action entry points must reject malformed coordinates before changing state.
+	var invalid_action_systems = GAMEPLAY.new()
+	invalid_action_systems.attack_cooldown = 0.0
+	var invalid_action_enemy_health: int = invalid_action_systems.enemies[0].health
+	var invalid_action_attack: Dictionary = invalid_action_systems.attack(Vector2(INF, 300.0))
+	_expect(str(invalid_action_attack.get("key", "")) == "attack_miss", "attack rejects non-finite player coordinates")
+	_expect(invalid_action_systems.attack_cooldown == 0.0, "invalid attack coordinates do not start the cooldown")
+	_expect(int(invalid_action_systems.enemies[0].health) == invalid_action_enemy_health, "invalid attack coordinates do not damage enemies")
+	var invalid_interaction: Dictionary = invalid_action_systems.interact(Vector2(1200.0, NAN))
+	_expect(str(invalid_interaction.get("key", "")) == "no_interaction", "interaction rejects non-finite player coordinates")
+	_expect(invalid_action_systems.region_index == 0 and invalid_action_systems.quest_stage == 0, "invalid interaction coordinates cannot advance quest or region state")
 
 	var pursuit_systems = GAMEPLAY.new()
 	var pursuit_player := Vector2(400.0, 300.0)
