@@ -32,7 +32,7 @@ func _draw() -> void:
 			_draw_shard(SHARD_POINTS[i], i)
 	var npc: Vector2 = gameplay.current_region.npc_position
 	_draw_guide(npc, region)
-	var guide_name := world.get("localization").text_for(str(gameplay.current_region.npc_key))
+	var guide_name: String = str(world.get("localization").text_for(str(gameplay.current_region.npc_key)))
 	draw_string(ThemeDB.fallback_font, npc + Vector2(-52.0, -39.0), guide_name, HORIZONTAL_ALIGNMENT_CENTER, 104.0, 16, Color(0.98,0.93,0.78))
 	for enemy in gameplay.enemies:
 		if bool(enemy.get("alive", false)):
@@ -45,7 +45,7 @@ func _draw() -> void:
 	_draw_portal(region)
 
 func _draw_ambient(region: int) -> void:
-	var palette := GUIDE_PALETTES[region][0]
+	var palette: Color = GUIDE_PALETTES[region][0]
 	for i in range(22):
 		var seed := float(i)
 		var x := fposmod(seed * 173.0 + sin(elapsed * (0.18 + seed * 0.006) + seed) * 28.0, 1240.0) + 20.0
@@ -85,7 +85,7 @@ func _draw_guide(point: Vector2, region: int) -> void:
 	var colors: Array = GUIDE_PALETTES[region]
 	var bob := sin(elapsed * 2.0) * 2.0
 	var p := point + Vector2(0,bob)
-	draw_ellipse(p + Vector2(0,18), Vector2(20,7), Color(0.01,0.02,0.03,0.28))
+	_draw_ellipse_shape(p + Vector2(0,18), Vector2(20,7), Color(0.01,0.02,0.03,0.28))
 	draw_colored_polygon(PackedVector2Array([p+Vector2(-15,7),p+Vector2(15,7),p+Vector2(21,35),p+Vector2(-21,35)]), colors[0])
 	draw_rect(Rect2(p+Vector2(-18,6),Vector2(36,6)), colors[1])
 	draw_circle(p+Vector2(0,-8), 12.0, colors[1])
@@ -118,7 +118,7 @@ func _draw_portal(region: int) -> void:
 	draw_arc(p,22.0*pulse,elapsed*0.7,elapsed*0.7+PI*1.5,40,colors[region].lightened(0.25),2.0)
 	draw_line(p+Vector2(-10,-17),p+Vector2(10,17),Color(1,1,1,0.38),2.0)
 
-func draw_ellipse(center: Vector2, radii: Vector2, color: Color) -> void:
+func _draw_ellipse_shape(center: Vector2, radii: Vector2, color: Color) -> void:
 	var points := PackedVector2Array()
 	for i in range(24):
 		var angle := TAU * float(i) / 24.0
