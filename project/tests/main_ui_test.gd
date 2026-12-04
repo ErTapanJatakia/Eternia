@@ -168,6 +168,25 @@ func _run_tests() -> void:
 	_expect(int(joystick.get("_active_touch")) == -1, "paused scene clears active touch ownership")
 	_expect(restored_player.virtual_direction == Vector2.ZERO, "paused scene cannot retain player movement input")
 	get_root().get_tree().paused = false
+
+	# A screen-level reset must release stale ownership so a fresh pointer can steer.
+	joystick.call("_input", owner_touch)
+	_expect(int(joystick.get("_active_touch")) == 11, "joystick captures a pointer before explicit reset")
+	joystick.call("reset_stick")
+	_expect(int(joystick.get("_active_touch")) == -1, "explicit joystick reset clears stale touch ownership")
+	_expect(restored_player.virtual_direction == Vector2.ZERO, "explicit joystick reset clears player movement")
+	var replacement_touch := InputEventScreenTouch.new()
+	replacement_touch.index = 13
+	replacement_touch.pressed = true
+	replacement_touch.position = touch_right
+	joystick.call("_input", replacement_touch)
+	_expect(int(joystick.get("_active_touch")) == 13, "fresh pointer acquires joystick after reset")
+	_expect(restored_player.virtual_direction.x > 0.0, "fresh pointer restores directional input after reset")
+	var replacement_release := InputEventScreenTouch.new()
+	replacement_release.index = 13
+	replacement_release.pressed = false
+	replacement_release.position = touch_right
+	joystick.call("_input", replacement_release)
 	# Exercise a common compact landscape phone viewport in an isolated
 	# SubViewport. Root-window resizing is not reliable in headless CI.
 	var compact_viewport := SubViewport.new()
