@@ -1548,3 +1548,20 @@ Artifact eternia-gate0-debug-apk, ID 15812664076, size 28,405,164 bytes; archive
 | 207 | Verify malformed attack/interaction coordinates cannot mutate cooldown, enemy health, quest or region | Implemented in 2fab838; CI pending |
 
 PR #8 remains open and unmerged. Run #291 is the latest completed full Android pass, but it validates d23a1c5, not the later action-coordinate commits or this evidence update. A fresh full Android Gate 0 is required against the final current head before the physical acceptance/release gate.
+
+
+## Full Android Gate 0 validation — Run #294 — 4 December 2026
+
+Run #294 (47277451007) completed successfully on exact PR-head SHA 9a300db49b1db92d859f8fe2e6e02683ccffa84d. All 19 substantive stages passed, including the gameplay state validation stage. This run includes the action-coordinate guards and regression tests from commits df9034f1ef6f2ace9b096740be82d4e4451a26f7 and 2fab8384269a8b6ee53942371fdf8cce0cd1f77.
+
+Artifact eternia-gate0-debug-apk, ID 15813253604, size 28,405,658 bytes; archive SHA-256 e1aa941fcd71505ebf6414174e83a8573f9bb72f40fe8eed89076bfd1e0ad719; expires 11 December 2026. This is a CI debug validation APK, not a production-signed RuStore release.
+
+- [Run #294](https://github.com/ErTapanJatakia/Eternia/actions/runs/47277451007)
+- [Run #294 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47277451007/artifacts/15813253604)
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 206 | Reject non-finite coordinates in attack and interaction entry points before state mutation | Passed Run #294 on exact SHA 9a300db49b1db92d859f8fe2e6e02683ccffa84d |
+| 207 | Verify malformed attack/interaction coordinates cannot mutate cooldown, enemy health, quest or region | Passed Run #294 gameplay validation stage |
+
+Run #294 supersedes the prior pending status for milestones 206–207. The next full-gate validation must still be repeated after any subsequent source changes; physical acceptance remains reserved for the agreed 2400H IST checkpoint.
