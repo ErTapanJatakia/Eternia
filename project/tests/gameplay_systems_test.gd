@@ -140,6 +140,17 @@ func _run_tests() -> void:
 
 
 	# Regression checks for pursuit, contact-damage cooldown, armour and recovery.
+	# Invalid frame inputs must not mutate simulation state or poison timers.
+	var invalid_delta_systems = GAMEPLAY.new()
+	invalid_delta_systems.attack_cooldown = 0.2
+	var invalid_delta_enemy_position: Vector2 = invalid_delta_systems.enemies[0].position
+	_expect(not invalid_delta_systems.update_world(Vector2(400.0, 300.0), -1.0), "negative frame delta is rejected")
+	_expect(not invalid_delta_systems.update_world(Vector2(400.0, 300.0), NAN), "non-finite frame delta is rejected")
+	_expect(not invalid_delta_systems.update_world(Vector2(NAN, 300.0), 0.1), "non-finite player coordinate is rejected")
+	_expect(is_equal_approx(invalid_delta_systems.attack_cooldown, 0.2), "invalid frame input leaves attack cooldown unchanged")
+	_expect(invalid_delta_systems.enemies[0].position == invalid_delta_enemy_position, "invalid frame input leaves enemy positions unchanged")
+	_expect(not invalid_delta_systems.update_world(Vector2(400.0, 300.0), 0.0), "zero-length frame is a no-op")
+
 	var pursuit_systems = GAMEPLAY.new()
 	var pursuit_player := Vector2(400.0, 300.0)
 	pursuit_systems.enemies[0].position = Vector2(200.0, 300.0)
