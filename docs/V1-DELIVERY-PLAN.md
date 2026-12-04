@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate:** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; the current compare has 0 commits behind `main`. The PR is intentionally held for the single 24:00 IST physical acceptance. Latest fully successful Android validation: Run #200 (`47162593317`), all 17 substantive stages plus post-job cleanup passed, including save recovery repair, min SDK 24, target SDK 36, Android game category and landscape manifest assertions. Latest semantic gameplay-save validation is in progress under Run #204.
+**Current candidate:** PR #8 is open and mergeable, unmerged, on `v1/regional-world-environments` against `main`; the current compare has 0 commits behind `main`. The PR is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**. Latest fully successful Android validation: Run #211 (`47167108741`) on gameplay/test commit `78391825d2fac9afbd2a3f19ff1a256eb612558f`; all 17 substantive stages plus post-job cleanup passed, including positive semantic-save acceptance for canonical level-12 progression and consistent live/defeated enemy records. The latest branch-head commit `5f089ab74fd0cff456e29e7fe587f48732d53786` is documentation-only and has no associated Android workflow run; Run #211 must not be represented as validating that later commit.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -100,7 +100,7 @@ The following are intentionally held rather than fabricated:
 | PR #1 integration | Squash-merged to main |
 | v1 delivery branch | Created |
 | PR #6 regional-environments PR | Closed as superseded by consolidated PR #8; its Run #59 source build passed |
-| Consolidated PR #8 | Open/unmerged against main; Runs #168, #172 and #175 passed all 17 substantive stages; Run #176 validates compact viewport fixture precision; physical acceptance scheduled for 24:00 IST |
+| Consolidated PR #8 | Open/unmerged against main; Runs #168, #172 and #175 passed all 17 substantive stages; Run #176 validates compact viewport fixture precision; physical acceptance scheduled for 24:00 IST on 4 December 2026 |
 | Full v1 systems implementation | In progress; RPG, survival/combat, equipment, inventory and journal UI integrated; regional environments and guide narrative on PR #8 consolidated candidate |
 | Automated v1 regression | Runs #168, #172 and #175 passed all 17 substantive stages, including gameplay-schema-aware backup recovery, failed-primary-replacement cleanup, compact landscape UI, localization, offline policy, APK export and manifest audit; Run #176 pending exact viewport fixture assertions |
 | Integrated RPG, survival/combat, equipment, inventory and journal physical acceptance | PR #4 12/12 and PR #5 9/9 confirmed; PR #8 comprehensive physical acceptance remains reserved for the owner's single 24:00 IST session |
@@ -133,7 +133,7 @@ Branch `v1/regional-world-environments` consolidates the five procedural regiona
 
 ## Regional guide narrative integration batch (PR #8 candidate)
 
-Branch `v1/regional-world-environments` consolidates PR #6's five procedural regional environments and distinct enemy placements with localized guide names, 15 region-specific dialogue lines, and primary/backup save validation hardening. It reuses the existing quest stages and gameplay save schema v4; the outer save envelope remains v2. No migration, new dependency, online service or additional runtime permission is introduced. PR #6 was closed as superseded, not merged; its Run #59 passed on the original environment source. Run #70 passed on commit `5c43fa0`; Run #71 passed the repeated backup-rotation and malformed envelope tests. Gameplay-state loading now validates types and clamps progression, inventory and enemy fields. Run #74 passed a dedicated gameplay-state harness alongside the save regression suite. The owner's single physical acceptance remains scheduled for 24:00 IST.
+Branch `v1/regional-world-environments` consolidates PR #6's five procedural regional environments and distinct enemy placements with localized guide names, 15 region-specific dialogue lines, and primary/backup save validation hardening. It reuses the existing quest stages and gameplay save schema v4; the outer save envelope remains v2. No migration, new dependency, online service or additional runtime permission is introduced. PR #6 was closed as superseded, not merged; its Run #59 passed on the original environment source. Run #70 passed on commit `5c43fa0`; Run #71 passed the repeated backup-rotation and malformed envelope tests. Gameplay-state loading now validates types and clamps progression, inventory and enemy fields. Run #74 passed a dedicated gameplay-state harness alongside the save regression suite. The owner's single physical acceptance remains scheduled for 24:00 IST on 4 December 2026.
 
 
 ### Save integrity hardening (PR #8 candidate)
@@ -309,7 +309,7 @@ Run #134 (`47117354783`) completed successfully on commit `4f32ed9b6e7faa8c6d38a
 
 The expanded UI test explicitly asserted focus ownership when inventory/journal overlays open and close, when Escape dismisses either overlay, when the pause menu opens, and when Escape resumes gameplay. Artifact ID `15727027153`, size 28,112,654 bytes, archive digest `sha256:fcf42a54bbebc1c7efaa0ddca7666e5da62755a1fea5174bdbc266482155043b`, expires 10 December 2026.
 
-The tested commit precedes two documentation-only commits on the PR branch. Current PR head is `6a136ea61071c6978781fa83794353e73920bade`; no runtime or test source changed after the successful run. PR #8 remains open and unmerged pending the single comprehensive 24:00 IST physical acceptance.
+The tested commit precedes two documentation-only commits on the PR branch. Current PR head is `6a136ea61071c6978781fa83794353e73920bade`; no runtime or test source changed after the successful run. PR #8 remains open and unmerged pending the single comprehensive 24:00 IST on 4 December 2026 physical acceptance.
 
 
 ## Android Back navigation regression follow-up — 3 December 2026
@@ -408,7 +408,7 @@ The newly registered vector project icon imported successfully. The exported APK
 
 Artifact: `15738864080` (`eternia-gate0-debug-apk`), 28,358,936 bytes; archive digest `sha256:904f59287d7ab36982cf7ee9eb03aca431794895b73a532061687d9bdd4f73a8`; expires 10 December 2026. Debug validation APK only; not production-signed.
 
-PR #8 remains open and unmerged pending the single 24:00 IST physical acceptance and remaining release gates.
+PR #8 remains open and unmerged pending the single 24:00 IST on 4 December 2026 physical acceptance and remaining release gates.
 
 
 ## Run #157 — packaged launcher-icon assertion passed — 3 December 2026
@@ -889,3 +889,15 @@ The positive semantic-save fixture passed for a canonical level-12 state (`xp=25
 All save recovery, semantic validation, gameplay/bounds, responsive/modal UI, English/Russian localization, offline/privacy, Android export and manifest stages passed. Manifest again verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, game category, `isGame=true`, landscape orientation, launcher alias/icon and no INTERNET permission.
 
 Artifact `15757241761`, size 28,374,041 bytes; archive SHA-256 `58108742f9456903549212c85f66eff7690b6ed972235f6ff11157e69ce2295f`; APK SHA-256 `bf8d73ccad0da48033a209546e7672bf79bb0ca4138eacb5f5cbf5490eb69a61`; expires 10 December 2026. Debug validation APK only; not production-signed.
+
+## Documentation alignment — 4 December 2026
+
+The consolidated acceptance checklist is the authoritative 52-point owner-run phone/tablet session plan and is scheduled for **24:00 IST on 4 December 2026**. This delivery plan has been reconciled to the same date. No interim physical acceptance is requested.
+
+The latest passing Android workflow remains Run #211 (`47167108741`) on gameplay/test commit `78391825d2fac9afbd2a3f19ff1a256eb612558f`. The latest PR head is documentation-only commit `5f089ab74fd0cff456e29e7fe587f48732d53786`; it has no associated Android workflow run. Do not conflate the tested gameplay commit with the later documentation commit.
+
+## Integration tracker update — milestone 132 — release-date documentation alignment
+
+| # | Milestone | Status |
+|---:|---|---|
+| 132 | Reconcile the v1 delivery plan with the authoritative 4 December 2026, 24:00 IST physical acceptance checklist and accurately identify Run #211 versus the later documentation-only PR head | Updated on PR #8; documentation-only change; no Android workflow validation claimed |
