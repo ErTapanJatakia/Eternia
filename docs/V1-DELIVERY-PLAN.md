@@ -953,4 +953,13 @@ Artifact `15788610227`, size 28,374,691 bytes; archive SHA-256 `5940b438a8134812
 |---:|---|---|
 | 138 | Prevent progression from exceeding the save validator's supported level-99 ceiling; keep terminal XP below the canonical threshold and add overflow regression coverage | Implemented in runtime commit `0d5c3a4c09ea455340affe5efcaccfa08b2b4b70` and test commit `f2de18b5a4817a325d3609a9819939f17de9465a`; full Android workflow pending |
 
-The `_add_xp` progression loop now stops at level 99, rejects non-positive awards and clamps residual XP below the level-99 threshold. This prevents a level-100 state that the existing semantic save validator would reject. The new regression covers a large XP award near the cap and verifies subsequent awards cannot mutate capped progression. This change is not yet CI-validated.
+The `_add_xp` progression loop now stops at level 99, rejects non-positive awards and clamps residual XP below the level-99 threshold. This prevents a level-100 state that the existing semantic save validator would reject. The regression covers a large XP award near the cap and verifies subsequent awards cannot mutate capped progression. The initial fixture had a GDScript type-inference parse error, identified by Run #216 and corrected in test commit `e2c95c2`; Run #217 is the fresh validation attempt.
+
+
+## Integration tracker update — milestone 139 — GDScript test fixture correction — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 139 | Correct the level-cap regression fixture's inferred XP snapshot type after Run #216 exposed a GDScript parse error | Corrected in test commit `e2c95c2020b76ba52e1daeeb32fdffdf710af472`; full Android Run #217 (`47236458218`) is in progress |
+
+Run #216 completed with failure at the gameplay test stage. Its log identified `capped_xp_before` as an untyped inferred variable whose source is a dynamically typed gameplay property. The regression now explicitly declares the snapshot as `int`. Project import, startup and save-manager recovery had passed in Run #216; downstream UI, localization, privacy and APK stages were skipped. Run #217 is testing the corrected source/test commit. No passing claim is made until it completes.
