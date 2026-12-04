@@ -2,6 +2,7 @@ extends Node2D
 ## Lightweight animated actors, collectible shimmer, portal and regional ambience.
 
 var elapsed := 0.0
+var transient_effects: Array[Dictionary] = []
 const SHARD_POINTS := [Vector2(280,265), Vector2(510,520), Vector2(850,255), Vector2(1030,485), Vector2(690,365)]
 const GUIDE_PALETTES := [
 	[Color(0.32,0.68,0.42), Color(0.92,0.76,0.55)],
@@ -17,6 +18,14 @@ const ENEMY_PALETTES := [
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	for index in range(transient_effects.size() - 1, -1, -1):
+		transient_effects[index]["age"] = float(transient_effects[index].get("age", 0.0)) + delta
+		if float(transient_effects[index]["age"]) >= float(transient_effects[index].get("duration", 0.45)):
+			transient_effects.remove_at(index)
+	queue_redraw()
+
+func trigger_effect(point: Vector2, kind: String) -> void:
+	transient_effects.append({"position": point, "kind": kind, "age": 0.0, "duration": 0.48})
 	queue_redraw()
 
 func _draw() -> void:
@@ -43,6 +52,7 @@ func _draw() -> void:
 				near_player = p.distance_to(player.position) < 125.0
 			_draw_enemy(p, region, near_player)
 	_draw_portal(region)
+	_draw_transient_effects()
 
 func _draw_ambient(region: int) -> void:
 	var palette: Color = GUIDE_PALETTES[region][0]
@@ -124,3 +134,18 @@ func _draw_ellipse_shape(center: Vector2, radii: Vector2, color: Color) -> void:
 		var angle := TAU * float(i) / 24.0
 		points.append(center + Vector2(cos(angle)*radii.x,sin(angle)*radii.y))
 	draw_colored_polygon(points,color)
+
+func _draw_transient_effects() -> void:
+	for effect in transient_effects:
+		var age := float(effect.get("age", 0.0))
+		var duration := maxf(0.01, float(effect.get("duration", 0.48)))
+		var progress := clampf(age / duration, 0.0, 1.0)
+		var point: Vector2 = effect.get("position", Vector2.ZERO)
+		var kind := str(effect.get("kind", "hit"))
+		var tint := Color(0.96,0.72,0.32,1.0) if kind == "collect" else Color(0.35,0.86,0.96,1.0) if kind == "portal" else Color(1.0,0.38,0.24,1.0)
+		var alpha := 1.0 - progress
+		draw_arc(point, 12.0 + 42.0 * progress, 0.0, TAU, 32, Color(tint.r,tint.g,tint.b,alpha), 3.0)
+		for ray in range(8):
+			var angle := TAU * float(ray) / 8.0 + progress * 0.35
+			var direction := Vector2(cos(angle), sin(angle))
+			draw_line(point + direction * (9.0 + 10.0 * progress), point + direction * (20.0 + 28.0 * progress), Color(tint.r,tint.g,tint.b,alpha * 0.82), 2.0)
