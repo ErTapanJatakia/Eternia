@@ -112,6 +112,12 @@ jobs:
           set -euo pipefail
           godot --headless --path . --script res://tests/save_manager_test.gd
 
+      - name: Test save progression tuple integrity
+        working-directory: project
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/save_progression_integrity_test.gd
+
       - name: Test gameplay state validation and bounds
         working-directory: project
         run: |
