@@ -1839,3 +1839,22 @@ Integration milestone 243 — assert unsupported locale fallback, non-empty fall
 - Integration milestone 246: verify the Godot 4.7.2 editor and export-template downloads against official release SHA-256 digests before extraction — implemented.
 - Security review documents the immutable action references, official release digest provenance and remaining supply-chain assurance boundaries.
 - Full Android Gate 0 validation is pending on the exact workflow/security-document commit.
+
+## CI supply-chain integrity hardening — Run #340 — 4 December 2026
+
+Run #340 (`47300852230`) passed all 19 substantive Android Gate 0 stages on the exact PR-head SHA `d75167d2ce589b4c5f19be5019237d477168a796`.
+
+- All four GitHub Actions dependencies resolved and executed from immutable commit-SHA references.
+- The Godot 4.7.2 Linux editor archive and matching Android export-template archive both passed strict SHA-256 verification before extraction.
+- Godot project import/startup, save recovery and legacy compatibility, progression integrity, gameplay bounds, responsive UI/modal tests, original art/animation/audio, English/Russian localization, offline/privacy policy, Android debug export, APK manifest audit and artifact upload all passed.
+- APK manifest assertions reconfirmed package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game classification, landscape orientation, exported launcher alias with MAIN/LAUNCHER intents, packaged launcher icon and absence of INTERNET permission.
+- Run: [47300852230](https://github.com/ErTapanJatakia/Eternia/actions/runs/47300852230).
+- Artifact `eternia-gate0-debug-apk`, ID `15824605138`, size 28,414,291 bytes; archive SHA-256 `7cc5c74f78eb00d2724b863ece6f7b61e3a0d21b9a5e2e9f64a91bf334e7f5d0`; expires 11 December 2026.
+- Artifact is a CI debug validation APK, not a production-signed RuStore release.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 245 | Pin GitHub Actions dependencies to immutable commit SHAs | Passed Run #340 on exact SHA `d75167d2ce589b4c5f19be5019237d477168a796` |
+| 246 | Verify official Godot editor and export-template archive SHA-256 digests before extraction | Passed Run #340 on exact SHA `d75167d2ce589b4c5f19be5019237d477168a796` |
+
+This run validates the supply-chain workflow changes and the full existing Gate 0 suite on the tested commit. It does not establish production signing, independent provenance attestation, physical-device performance, or store acceptance. PR #8 remains open and unmerged pending the single comprehensive 24:00 IST physical acceptance, remediation of any reported defects, and final full validation of the final candidate.
