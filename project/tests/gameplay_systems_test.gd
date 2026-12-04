@@ -168,7 +168,7 @@ func _run_tests() -> void:
 	var pursuit_player := Vector2(400.0, 300.0)
 	pursuit_systems.enemies[0].position = Vector2(200.0, 300.0)
 	var initial_distance: float = pursuit_systems.enemies[0].position.distance_to(pursuit_player)
-	pursuit_systems.update_world(pursuit_player, 1.0)
+	_advance_world(pursuit_systems, pursuit_player, 1.0)
 	_expect(pursuit_systems.enemies[0].position.distance_to(pursuit_player) < initial_distance, "aggroed enemies pursue the player")
 
 	var damage_systems = GAMEPLAY.new()
@@ -319,9 +319,9 @@ func _run_tests() -> void:
 	cadence_systems.enemies[0].position = cadence_player + Vector2(18.0, 0.0)
 	cadence_systems.update_world(cadence_player, 0.1)
 	_expect(cadence_systems.player_health == 93, "enemy applies its first contact hit")
-	cadence_systems.update_world(cadence_player, 1.0)
+	_advance_world(cadence_systems, cadence_player, 1.0)
 	_expect(cadence_systems.player_health == 93, "enemy does not attack before its cooldown expires")
-	cadence_systems.update_world(cadence_player, 0.3)
+	_advance_world(cadence_systems, cadence_player, 0.3)
 	_expect(cadence_systems.player_health == 86, "enemy can apply a new hit after its cooldown expires")
 
 	# Enemies outside aggro range must remain stationary and deal no damage.
@@ -329,20 +329,20 @@ func _run_tests() -> void:
 	var idle_player := Vector2(500.0, 300.0)
 	idle_systems.enemies[0].position = idle_player + Vector2(GAMEPLAY.ENEMY_AGGRO_RANGE + 50.0, 0.0)
 	var idle_start: Vector2 = idle_systems.enemies[0].position
-	idle_systems.update_world(idle_player, 2.0)
+	_advance_world(idle_systems, idle_player, 2.0)
 	_expect(idle_systems.enemies[0].position == idle_start, "enemy outside aggro range remains idle")
 	_expect(idle_systems.player_health == GAMEPLAY.PLAYER_MAX_HEALTH, "enemy outside aggro range causes no damage")
 
 	# Pursuit must never move enemies beyond the same world limits used by save validation.
 	var upper_bound_systems = GAMEPLAY.new()
 	upper_bound_systems.enemies[0].position = Vector2(1050.0, 490.0)
-	upper_bound_systems.update_world(Vector2(1250.0, 690.0), 10.0)
+	_advance_world(upper_bound_systems, Vector2(1250.0, 690.0), 10.0)
 	_expect(upper_bound_systems.enemies[0].position.x == GAMEPLAY.ENEMY_MAX_POSITION.x, "enemy pursuit clamps the right world boundary")
 	_expect(upper_bound_systems.enemies[0].position.y == GAMEPLAY.ENEMY_MAX_POSITION.y, "enemy pursuit clamps the bottom world boundary")
 
 	var lower_bound_systems = GAMEPLAY.new()
 	lower_bound_systems.enemies[0].position = Vector2(228.0, 355.0)
-	lower_bound_systems.update_world(Vector2(28.0, 155.0), 10.0)
+	_advance_world(lower_bound_systems, Vector2(28.0, 155.0), 10.0)
 	_expect(lower_bound_systems.enemies[0].position.x == GAMEPLAY.ENEMY_MIN_POSITION.x, "enemy pursuit clamps the left world boundary")
 	_expect(lower_bound_systems.enemies[0].position.y == GAMEPLAY.ENEMY_MIN_POSITION.y, "enemy pursuit clamps the top world boundary")
 
@@ -364,3 +364,13 @@ func _expect(condition: bool, description: String) -> void:
 	if not condition:
 		failed = true
 		push_error("Gameplay-state test failed: " + description)
+
+
+func _advance_world(systems, player_position: Vector2, total_delta: float) -> void:
+	# Exercise elapsed gameplay time using valid simulation frames. Production
+	# updates intentionally reject any single frame above 250 ms.
+	var remaining := total_delta
+	while remaining > 0.0:
+		var frame_delta := minf(remaining, GAMEPLAY.MAX_SIMULATION_DELTA)
+		systems.update_world(player_position, frame_delta)
+		remaining -= frame_delta
