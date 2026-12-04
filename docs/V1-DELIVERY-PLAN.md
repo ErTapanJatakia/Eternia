@@ -1059,3 +1059,21 @@ Commit `5baba38d87510d0348ea3a24484d02cc1428900f` replaces every `bounds.x` and 
 | 146 | Compare persisted progression state semantically | Test passed in Run #222 |
 
 The latest completed passing full Android workflow remains Run #218 on `99050c5`. Run #222 did not reach Android export because the UI gate correctly stopped the workflow. The new source commit `5baba38` requires a fresh full workflow before any claim of recovery. No production or physical-device acceptance is inferred from these CI runs.
+
+## Follow-up rendering correction — milestones 147–148 — 4 December 2026
+
+A further source review found that the transform introduced for the compact viewport was still effectively identity-scaled (1280/1280, 720/720). Although the mixed-coordinate polygon defect had been corrected, the environment did not actually scale to the active viewport. This is now corrected without changing authored 1280×720 geometry:
+
+| # | Milestone | Status |
+|---:|---|---|
+| 147 | Derive regional environment canvas scale from the actual viewport dimensions, with a non-zero guard, while retaining 1280×720 design-space polygon coordinates and restoring the canvas transform after environment drawing | Implemented in `0c399abba1102043b5579e18d8c01413bedcc8d3`; pending CI |
+| 148 | Add compact 915×412 regression assertions for the exact horizontal and vertical environment scale factors | Implemented in `6eb903a88c9bf9e8e2a230941f2eae69d97cbdb0`; pending CI |
+
+The expected compact factors are `915/1280` horizontally and `412/720` vertically. The existing UI regression still renders the compact SubViewport and fails on polygon triangulation, script or parse errors. The new assertions verify the transform calculation itself. No claim of rendering or Android-export validation is made until a workflow run tests these commits.
+
+Latest source/test sequence:
+- `5baba38d87510d0348ea3a24484d02cc1428900f` — all regional polygon vertices remain in authored design coordinates.
+- `0c399abba1102043b5579e18d8c01413bedcc8d3` — viewport-derived environment scaling.
+- `6eb903a88c9bf9e8e2a230941f2eae69d97cbdb0` — compact-viewport scale regression assertions.
+
+PR #8 remains open and unmerged. Run #222 still tests the earlier commit `24a7851`; it does not validate these later changes. The latest completed passing full Android workflow remains Run #218 on `99050c5`. A fresh full workflow on the latest code is required before merging.
