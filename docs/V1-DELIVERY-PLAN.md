@@ -1519,3 +1519,32 @@ Static review found that the public gameplay tick accepted negative, zero, or no
 - Milestones 204–205 are implemented; full Android validation on this newer head is pending. Do not attribute Run #288 to these later commits.
 
 PR #8 remains open and unmerged pending a fresh full Android Gate 0 on the current head and the owner's single comprehensive physical acceptance at 24:00 IST on 4 December 2026, plus defect closure and final release preparation.
+
+
+## Gameplay action-coordinate hardening — 4 December 2026
+
+A follow-on review extended the finite-coordinate boundary from the simulation tick to the other public player-action entry points. attack() now rejects non-finite player coordinates before starting its cooldown or mutating an enemy; interact() returns a safe no-interaction result before guide/portal checks. Regression coverage exercises infinite attack coordinates and NaN interaction coordinates, asserting that cooldown, enemy health, quest stage and region remain unchanged.
+
+- df9034f1ef6f2ace9b096740be82d4e4451a26f7 — reject non-finite coordinates in player interaction and attacks.
+- 2fab8384269a8b6ee53942371fdf8cce0cd1f77d — add invalid-coordinate action-entry regression coverage.
+- Milestones 206–207 are implemented; automated validation on these new commits is pending.
+
+## Latest full Android Gate 0 validation — Run #291 — 4 December 2026
+
+Run #291 (47276960815) completed successfully on exact PR-head source SHA d23a1c5476faebedf3a152a8540e0693353dfa48. All 19 substantive stages passed: checkout, Java 17, Android SDK/export components, Godot and matching templates, project import, startup/script-error guard, save backup recovery and legacy compatibility, progression tuple integrity, gameplay state/bounds, responsive controls/modal overlays, original art/animation/audio and persisted mute settings, English/Russian localization, offline/privacy runtime policy, Android debug APK export, APK manifest audit and artifact upload.
+
+The run's gameplay validation stage therefore confirms the earlier frame-input guard and its negative/zero/NaN regression tests on the exact SHA above. The newer action-coordinate hardening commits listed in the preceding section were created after this run and are not covered by Run #291.
+
+Artifact eternia-gate0-debug-apk, ID 15812664076, size 28,405,164 bytes; archive SHA-256 aa4eb73f50a78543b6c49d7d5af1aa2ccc0225cb8897f4ffd9c3f59b63676dad; expires 11 December 2026. This is a CI debug validation APK, not a production-signed RuStore release.
+
+- [Run #291](https://github.com/ErTapanJatakia/Eternia/actions/runs/47276960815)
+- [Run #291 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47276960815/artifacts/15812664076)
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 204 | Reject invalid gameplay frame delta and non-finite player coordinates before simulation mutation | Passed Run #291 on exact SHA d23a1c5476faebedf3a152a8540e0693353dfa48 |
+| 205 | Verify invalid frame inputs preserve cooldown and enemy state; zero delta is a no-op | Passed Run #291 gameplay validation stage |
+| 206 | Reject non-finite coordinates in attack and interaction entry points before state mutation | Implemented in df9034f; CI pending |
+| 207 | Verify malformed attack/interaction coordinates cannot mutate cooldown, enemy health, quest or region | Implemented in 2fab838; CI pending |
+
+PR #8 remains open and unmerged. Run #291 is the latest completed full Android pass, but it validates d23a1c5, not the later action-coordinate commits or this evidence update. A fresh full Android Gate 0 is required against the final current head before the physical acceptance/release gate.
