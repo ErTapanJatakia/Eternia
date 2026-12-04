@@ -765,6 +765,8 @@ func _update_progress() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not is_finite(_delta) or _delta <= 0.0:
+		return
 	if not world_active or paused or get_tree().paused:
 		return
 	var enemy_positions_before: Array[Vector2] = []
