@@ -40,7 +40,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-014 | NPCs and interaction system | Five regional guides integrated; richer behaviour pending | Localized guide identities and proximity interaction are implemented; schedules, advanced behaviours and NPC animation remain |
 | E-015 | Dialogue and narrative system | 15 localized regional dialogue variants per language integrated; branching pending | Each region has introduction, hunt reminder and completion dialogue; choices and branching narrative remain |
 | E-016 | Combat mechanics | Core melee combat, range, cooldown, damage and armour mitigation integrated | Gameplay regression covers attack cadence, damage, defeat rewards and equipment effects; animation/balance polish remains |
-| E-017 | Enemy behaviours and encounters | Three-enemy regional encounters and pursuit/contact damage integrated; pursuit is now clamped to regional world bounds (Run #213 validation pending) | Aggro range, idle behaviour, cooldown recovery, regional rewards, respawn and four-direction pursuit-boundary regression coverage; distinct archetypes/advanced AI remain |
+| E-017 | Enemy behaviours and encounters | Three-enemy regional encounters and pursuit/contact damage integrated; enemy pursuit is clamped to regional world bounds (Run #213 passed) | Aggro range, idle behaviour, cooldown recovery, regional rewards, respawn, four-direction pursuit-boundary tests and regional spawn-bound tests; distinct archetypes/advanced AI remain |
 | E-018 | Character progression and abilities | XP, levels, thresholds and level-up ration rewards integrated; abilities pending | Automated gameplay tests cover multiple level-ups and reward thresholds; ability unlocks remain |
 | E-019 | Inventory and equipment | Inventory/equipment UI physically accepted in PR #5; upgrade economy integrated | PR #5 9/9 acceptance; tiered weapon/armour costs, deductions, maximum tiers and effects covered by automated tests |
 | E-020 | Quests and objectives | Quest Journal UI accepted; regional quest loop integrated; richer chains pending | Journal UI accepted in PR #5; regional guide → hunt → gate progression and portal gating integrated; branching/multi-stage quests remain |
@@ -937,3 +937,11 @@ The gameplay regression verifies pursuing enemies are clamped at the left, right
 The full gate also passed project import, startup smoke test, save backup recovery/legacy compatibility, gameplay validation and bounds, responsive controls/modal overlays, English/Russian localization parity, offline/privacy policy, Android debug APK export, manifest audit and artifact upload.
 
 Artifact `15788610227`, size 28,374,691 bytes; archive SHA-256 `5940b438a813481290ac4a125a53d7b491ab4b83f29a4d236811d2ff48a3cc74`; expires 11 December 2026. Debug validation APK only; not production-signed. The available artifact metadata exposes the archive digest; no separate APK checksum is asserted here.
+
+
+## Integration tracker update — milestone 137 — regional enemy spawn-bound audit — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 137 | Assert every authored enemy spawn point in all five regions is inside the same simulation/save coordinate bounds | Test added in `4786fca153af37b9219bcb1d25d064bb659b68e0`; full Android workflow has not yet been observed for this commit, so validation remains pending |
+
