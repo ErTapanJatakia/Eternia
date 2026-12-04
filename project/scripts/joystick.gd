@@ -25,10 +25,9 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or get_tree().paused:
-		if get_tree().paused:
-			_active_touch = -1
-			_mouse_active = false
-			reset_stick()
+		# A hidden or paused control must not retain a pointer it can no longer
+		# observe releasing. Resetting here also prevents stale movement on show.
+		reset_stick()
 		return
 	if event is InputEventScreenTouch:
 		var local_position := _to_local_position(event.position)
