@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest observed PR head is `69d3b5209fadc9d7900953c5d37df2857fd8e72e`. Full Android Gate 0 Run #274 (`47267826177`) passed all 19 substantive stages on exact tested SHA `05cbe64f496abd6256ac8adff71befee07ef3202`, including the original art, animation, audio and persisted-mute regression, Android debug export, APK manifest audit and artifact upload. Artifact ID `15809113233` (28,400,882 bytes; archive SHA-256 `6cd3a5bbd56ebfa68d63a934b031793b0865778519435afb4555e4989eb324ba`; expires 11 December 2026). Later creative refinements are present in the current PR head but remain pending their own exact-SHA CI run; Run #274 must not be attributed to those later commits. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no interim physical device acceptance is requested.
+**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest observed PR head is `fd49f56f20ac8dd23f19df1b766d75f69e47200e`. Full Android Gate 0 Run #283 (`47270025871`) passed all 19 substantive stages on exact tested SHA `cf098ae24b065c8ef260f59144630a2c5447df96`, including the corrected sound-profile runtime contract, seven sound-event regression, five distinct regional music waveforms, English/Russian localization, offline/privacy policy, Android debug export, manifest audit and artifact upload. Artifact ID `15810796434` (28,403,083 bytes; archive SHA-256 `08212370d7daa9d2ff259f35ec20b3f80e7482f7cd82100b4b7588438e842505`; expires 11 December 2026). Follow-up proximity-aware regional guide gaze and interaction cue tests passed in Run #285 (`47270347944`) on exact SHA `fd49f56f20ac8dd23f19df1b766d75f69e47200e`; all 19 substantive stages passed and artifact ID `15811061078` was uploaded (28,403,761 bytes; archive SHA-256 `7dabc1f5f205630502f1cfefe9e8a6edc3852fa2f2e52031bd4480dc7463ab77`). Both artifacts are debug validation APKs, not production-signed releases. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no interim physical device acceptance is requested.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -37,7 +37,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-011 | Core game loop and player controller | Integrated; movement/bounds and immediate saved-position clamp passed Run #184; physical acceptance pending | Five-region progression, movement, combat, progression, local saves and mobile lifecycle integrated; final gameplay polish and physical acceptance remain |
 | E-012 | World map and exploration | Five-region exploration integrated; physical acceptance pending | Distinct procedural regional environments and encounter placement in Verdant, Frostveil, Ashen, Drowned and Celestial; full regression passed Run #196 |
 | E-013 | Original world regions and environments | Procedural environment treatments integrated; original art/animation pending | Woodland, frozen river, volcanic fissures, drowned causeways and celestial sky-isles are procedural; final original art and animation remain |
-| E-014 | NPCs and interaction system | Five regional guides integrated; richer behaviour pending | Localized guide identities and proximity interaction are implemented; schedules, advanced behaviours and NPC animation remain |
+| E-014 | NPCs and interaction system | Five regional guides integrated; proximity-aware gaze and interaction cues validated Run #285; deeper behaviour pending | Guide faces the player and displays a pulsing interaction cue within the 105-unit interaction radius; boundary regression passed Run #285; schedules and richer dialogue behaviour remain |
 | E-015 | Dialogue and narrative system | 15 localized regional dialogue variants per language integrated; branching pending | Each region has introduction, hunt reminder and completion dialogue; choices and branching narrative remain |
 | E-016 | Combat mechanics | Core melee combat, range, cooldown, damage and armour mitigation integrated | Gameplay regression covers attack cadence, damage, defeat rewards and equipment effects; animation/balance polish remains |
 | E-017 | Enemy behaviours and encounters | Three-enemy regional encounters and pursuit/contact damage integrated; enemy pursuit is clamped to regional world bounds (Run #213 passed) | Aggro range, idle behaviour, cooldown recovery, regional rewards, respawn, four-direction pursuit-boundary tests and regional spawn-bound tests; distinct archetypes/advanced AI remain |
@@ -45,13 +45,13 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-019 | Inventory and equipment | Inventory/equipment UI physically accepted in PR #5; upgrade economy integrated | PR #5 9/9 acceptance; tiered weapon/armour costs, deductions, maximum tiers and effects covered by automated tests |
 | E-020 | Quests and objectives | Quest Journal UI accepted; regional quest loop integrated; richer chains pending | Journal UI accepted in PR #5; regional guide → hunt → gate progression and portal gating integrated; branching/multi-stage quests remain |
 | E-021 | Items, resources and economy | Core resource and upgrade economy integrated; broader economy pending | Continuum Dust, Shard Fragments, Field Rations, XP rewards and tiered upgrades implemented; trading/crafting breadth remains |
-| E-022 | Audio, music and sound effects | Original offline procedural audio integrated; Run #274 creative regression passed; follow-up all-event and five-region waveform coverage awaits next full gate | Regional looped music, seven SFX profiles, master mute, persistent preference; explicit all-event and five-theme coverage added in follow-up |
-| E-023 | Original art, animation and visual identity | Original procedural Wayfarer, guide/enemy actors, five regional visual treatments and transient effect renderer integrated; Run #274 passed initial creative regression; latest effects refinements await CI | Procedural art, idle/walk/attack/hit/interact character states, animated NPC/enemies, regional ambience, shards/portal and combat impact rings; further polish remains |
+| E-022 | Audio, music and sound effects | Original offline procedural audio, five distinct regional themes and seven sound events passed Run #283 | Named sound-profile fields, all-event playback, distinct-waveform checks, master mute and persistent preference passed full Android Gate 0 on `cf098ae` |
+| E-023 | Original art, animation and visual identity | Original procedural Wayfarer, guide/enemy actors, five regional visual treatments and transient effects passed Run #283; proximity-aware guide cue passed Run #285 | Procedural art, idle/walk/attack/hit/interact states, animated NPC/enemies, regional ambience, shards/portal, combat impact rings and proximity-aware guide gaze/cues integrated |
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and save-failure feedback passed through Run #248 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Full save integrity regression passed through Run #248; physical acceptance pending | Runs #246–#248 validate malformed inventory/enemy fallback, XP invariants, enemy alive/health consistency, full progression tuple integrity and title-screen save preservation |
 | E-027 | Security and privacy review | Runs #246–#248 offline/manifest gates passed; final production release review pending | Recursive case-insensitive runtime-script scan, prohibited network/process/platform APIs and tracking markers, no INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, game category and landscape verified; bilingual privacy draft prepared |
-| E-028 | Full regression and device testing | Full Android regression passed Runs #246–#248; 52-point physical acceptance pending | Latest Run #248 full Android gate on exact PR head `21b721b`; one comprehensive physical acceptance remains scheduled for 24:00 IST |
+| E-028 | Full regression and device testing | Full Android regression passed Run #283 on `cf098ae` and Run #285 on current PR head `fd49f56`; 52-point physical acceptance pending | Both gates passed all 19 substantive stages, including export, manifest audit and artifact upload; one comprehensive physical acceptance remains scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #211 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -1466,3 +1466,38 @@ The following changes are on the later PR head and are not covered by Run #274:
 | 196 | Connect transient effects to gameplay and test effect lifecycle cleanup | Implemented; pending next full gate |
 
 The current PR head is later than the Run #274 tested SHA. Do not treat the follow-up refinements as CI-accepted until the next full Android Gate 0 run passes against their exact commit.
+
+## Latest full Android Gate 0 validation — Run #283 — 4 December 2026
+
+Run #283 (`47270025871`) completed successfully on exact tested SHA `cf098ae24b065c8ef260f59144630a2c5447df96`. All 19 substantive stages passed: checkout, Java 17, Android SDK/export components, Godot and matching templates, project import, startup/script-error guard, save recovery and legacy compatibility, progression tuple integrity, gameplay validation/bounds, responsive controls/modal overlays, original art/animation/audio and persisted mute regression, English/Russian localization, offline/privacy policy, Android debug APK export, APK manifest audit and artifact upload.
+
+Artifact `eternia-gate0-debug-apk`, ID `15810796434`, size 28,403,083 bytes; archive SHA-256 `08212370d7daa9d2ff259f35ec20b3f80e7482f7cd82100b4b7588438e842505`; expires 11 December 2026. Debug validation APK only; not production-signed.
+
+- [Run #283](https://github.com/ErTapanJatakia/Eternia/actions/runs/47270025871)
+- [Run #283 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47270025871/artifacts/15810796434)
+
+## Proximity-aware regional guide interaction — Run #285 — 4 December 2026
+
+Regional guide rendering now reacts to player proximity: guides turn their gaze towards the player, show a pulsing engagement ring and display a small interaction cue only while the player is within the existing 105-unit gameplay interaction radius. The regression test verifies the inclusive 105-unit boundary and cue removal immediately outside the boundary. This remains a presentation-only enhancement; it does not alter quest state, interaction distance, save schema or progression logic.
+
+Run #285 (`47270347944`) completed successfully on exact tested PR-head SHA `fd49f56f20ac8dd23f19df1b766d75f69e47200e`. All 19 substantive Android Gate 0 stages passed, including project import, startup, save/progression/gameplay/UI regressions, creative integration, guide-engagement tests, localization, offline/privacy checks, Android debug export, manifest audit and artifact upload.
+
+Artifact `eternia-gate0-debug-apk`, ID `15811061078`, size 28,403,761 bytes; archive SHA-256 `7dabc1f5f205630502f1cfefe9e8a6edc3852fa2f2e52031bd4480dc7463ab77`; expires 11 December 2026. Debug validation APK only; not production-signed.
+
+- [Run #285](https://github.com/ErTapanJatakia/Eternia/actions/runs/47270347944)
+- [Run #285 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47270347944/artifacts/15811061078)
+
+### Integration milestones 192–199
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 192 | Correct sound-event profile typing to named Dictionary fields | Passed Run #283 on exact SHA `cf098ae` |
+| 193 | Exercise all seven sound events and assert five distinct regional music waveforms | Passed Run #283 creative regression |
+| 194 | Play non-lethal enemy hit SFX in addition to lethal defeat SFX | Passed Run #283 creative regression |
+| 195 | Add bounded transient combat/collection/portal visual effects | Passed Run #283 creative regression |
+| 196 | Connect transient effects to gameplay and test effect lifecycle cleanup | Passed Run #283 creative regression |
+| 197 | Add player-facing gaze and proximity-sensitive interaction cue for regional guides | Passed Run #285 on exact PR head `fd49f56` |
+| 198 | Test guide engagement at the exact 105-unit boundary and immediately outside it | Passed Run #285 creative regression |
+| 199 | Re-run complete Android Gate 0 on the guide-interaction candidate | Passed Run #285; all 19 substantive stages and artifact upload successful |
+
+PR #8 remains open and unmerged. The latest exact PR head `fd49f56f20ac8dd23f19df1b766d75f69e47200e` has a complete passing Android Gate 0. The single comprehensive phone/tablet physical acceptance remains scheduled for **24:00 IST on 4 December 2026**; any resulting defects must be remediated and the final candidate revalidated before merge.
