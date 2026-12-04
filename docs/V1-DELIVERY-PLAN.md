@@ -894,7 +894,7 @@ Artifact `15757241761`, size 28,374,041 bytes; archive SHA-256 `58108742f9456903
 
 The consolidated acceptance checklist is the authoritative 52-point owner-run phone/tablet session plan and is scheduled for **24:00 IST on 4 December 2026**. This delivery plan has been reconciled to the same date. No interim physical acceptance is requested.
 
-The latest passing Android workflow remains Run #211 (`47167108741`) on gameplay/test commit `78391825d2fac9afbd2a3f19ff1a256eb612558f`. The latest PR head is documentation-only commit `dfbcb9f16a813d09f752952cb4fa33464b741067`; it has no associated Android workflow run. Do not conflate the tested gameplay commit with the later documentation commit.
+The latest passing Android workflow remains Run #211 (`47167108741`) on gameplay/test commit `78391825d2fac9afbd2a3f19ff1a256eb612558f`. The latest PR head is documentation-only commit `73c44cc7d602bb667a8557c4f75579e8003835f9`; it has no associated Android workflow run. Do not conflate the tested gameplay commit with the later documentation commit.
 
 ## Integration tracker update — milestone 132 — release-date documentation alignment
 
@@ -907,3 +907,9 @@ The latest passing Android workflow remains Run #211 (`47167108741`) on gameplay
 | # | Milestone | Status |
 |---:|---|---|
 | 133 | Refresh E-002, E-009 and E-026 register evidence to identify Run #211 as the latest full Android validation and align the physical acceptance date throughout the delivery plan | Updated; documentation-only; Run #211 remains the latest verified workflow evidence |
+
+## Integration tracker update — milestone 134 — final PR-head evidence refresh
+
+| # | Milestone | Status |
+|---:|---|---|
+| 134 | Record the final documentation-only PR head after the acceptance-date and CI-evidence reconciliation | Commit `73c44cc7d602bb667a8557c4f75579e8003835f9`; no Android workflow run expected for documentation-only changes |
