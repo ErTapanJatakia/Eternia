@@ -1748,3 +1748,14 @@ Player animation requests now accept only the supported `attack`, `hit` and `int
 | 232 | Restrict player action requests to supported animation states and finite bounded durations | Implemented; exact-SHA Gate 0 pending |
 | 233 | Verify malformed action requests preserve the active animation state and duration | Implemented; exact-SHA Gate 0 pending |
 
+
+
+## Canonical player-action coordinate hardening — 4 December 2026
+
+The public gameplay `attack()` and `interact()` entry points now reject finite coordinates outside the canonical player world bounds (x 28–1252, y 155–692), in addition to rejecting non-finite coordinates. Rejection occurs before attack cooldown, enemy health, quest stage or region state can mutate. Regression coverage tests all four out-of-bounds edges and confirms the inclusive minimum boundary remains valid for combat.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 234 | Enforce canonical bounds at public attack and interaction entry points | Implemented; exact-SHA Gate 0 pending |
+| 235 | Verify out-of-bounds actions are no-ops and valid boundary coordinates remain accepted | Implemented; exact-SHA Gate 0 pending |
+

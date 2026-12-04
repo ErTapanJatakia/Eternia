@@ -163,6 +163,20 @@ func _run_tests() -> void:
 	var invalid_interaction: Dictionary = invalid_action_systems.interact(Vector2(1200.0, NAN))
 	_expect(str(invalid_interaction.get("key", "")) == "no_interaction", "interaction rejects non-finite player coordinates")
 	_expect(invalid_action_systems.region_index == 0 and invalid_action_systems.quest_stage == 0, "invalid interaction coordinates cannot advance quest or region state")
+	for invalid_position in [Vector2(27.99, 390.0), Vector2(1252.01, 390.0), Vector2(640.0, 154.99), Vector2(640.0, 692.01)]:
+		var cooldown_before: float = invalid_action_systems.attack_cooldown
+		var enemy_health_before: int = int(invalid_action_systems.enemies[0].health)
+		var invalid_attack_result: Dictionary = invalid_action_systems.attack(invalid_position)
+		_expect(str(invalid_attack_result.get("key", "")) == "attack_miss", "attack rejects finite coordinates outside canonical player bounds")
+		_expect(is_equal_approx(invalid_action_systems.attack_cooldown, cooldown_before), "out-of-bounds attack coordinates do not start or alter cooldown")
+		_expect(int(invalid_action_systems.enemies[0].health) == enemy_health_before, "out-of-bounds attack coordinates cannot damage enemies")
+		var invalid_interact_result: Dictionary = invalid_action_systems.interact(invalid_position)
+		_expect(str(invalid_interact_result.get("key", "")) == "no_interaction", "interaction rejects finite coordinates outside canonical player bounds")
+		_expect(invalid_action_systems.region_index == 0 and invalid_action_systems.quest_stage == 0, "out-of-bounds interaction coordinates cannot change progression")
+	var boundary_systems = GAMEPLAY.new()
+	boundary_systems.enemies[0].position = Vector2(40.0, 155.0)
+	var boundary_attack: Dictionary = boundary_systems.attack(Vector2(28.0, 155.0))
+	_expect(str(boundary_attack.get("key", "")) == "enemy_hit", "canonical minimum player coordinate remains valid for combat")
 
 	var pursuit_systems = GAMEPLAY.new()
 	var pursuit_player := Vector2(400.0, 300.0)
