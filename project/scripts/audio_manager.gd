@@ -39,7 +39,7 @@ func set_region(region_index: int) -> void:
 func play_effect(kind: String) -> void:
 	if not enabled:
 		return
-	var profile: Array = {
+	var profile: Dictionary = {
 		"attack": [190.0, 92.0, 0.16],
 		"hit": [310.0, 145.0, 0.12],
 		"interact": [520.0, 780.0, 0.19],
