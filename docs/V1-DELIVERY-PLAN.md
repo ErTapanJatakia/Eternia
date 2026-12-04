@@ -963,3 +963,22 @@ The `_add_xp` progression loop now stops at level 99, rejects non-positive award
 | 139 | Correct the level-cap regression fixture's inferred XP snapshot type after Run #216 exposed a GDScript parse error | Corrected in test commit `e2c95c2020b76ba52e1daeeb32fdffdf710af472`; full Android Run #217 (`47236458218`) is in progress |
 
 Run #216 completed with failure at the gameplay test stage. Its log identified `capped_xp_before` as an untyped inferred variable whose source is a dynamically typed gameplay property. The regression now explicitly declares the snapshot as `int`. Project import, startup and save-manager recovery had passed in Run #216; downstream UI, localization, privacy and APK stages were skipped. Run #217 is testing the corrected source/test commit. No passing claim is made until it completes.
+
+## Run #217 — level-cap regression and full Android gate passed — 4 December 2026
+
+Run #217 (`47236458218`) completed successfully on test commit `e2c95c2020b76ba52e1daeeb32fdffdf710af472`. The corrected level-cap test fixture parsed and the gameplay validation stage passed. The complete workflow log confirms project import, startup smoke test, save backup recovery/legacy compatibility, gameplay state validation and bounds, responsive controls/modal overlays, English/Russian localization parity, offline/privacy runtime policy, Android debug APK export, exported APK manifest audit and artifact upload all passed. The final manifest audit explicitly verified package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, game category, `isGame=true`, landscape orientation, exported launcher alias, MAIN/LAUNCHER intents, packaged icon resource and absence of INTERNET permission.
+
+Artifact `15787953439`, size 28,375,369 bytes; archive SHA-256 `c585976977973b66769bca7c04f4d08b6473b281d678766135d2aa10c8f7e2f3`; expires 11 December 2026. This is a debug validation APK, not production-signed. The artifact digest is the uploaded archive digest; no APK-level checksum is claimed without a verified checksum value.
+
+The tested commit `e2c95c2020b76ba52e1daeeb32fdffdf710af472` is an ancestor of the current PR head. The current PR head remains documentation-only relative to that tested commit; Run #217 must not be described as testing a later documentation-only commit. PR #8 remains open and unmerged pending the single comprehensive 24:00 IST physical acceptance, defect resolution if needed, and a fresh full Android workflow on the final candidate.
+
+## Integration tracker update — milestones 140–141 — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 140 | Validate the level-99 progression ceiling and XP-overflow regression after correcting the test fixture's explicit integer type | Passed in full Android Run #217 (`47236458218`) on `e2c95c2020b76ba52e1daeeb32fdffdf710af472` |
+| 141 | Confirm all-five-region enemy spawn-bound audit, level-cap runtime/test changes, complete offline Android export and final APK manifest audit together | Passed in Run #217; artifact `15787953439`; debug validation only |
+
+## Documentation alignment — latest automated evidence
+
+The latest completed full Android workflow is Run #217, superseding Run #213 as the latest passing evidence. Run #217 tested `e2c95c2`; the branch head is later and documentation-only. Keep the distinction explicit in release evidence. No interim physical acceptance is requested before the owner's single comprehensive session at **24:00 IST on 4 December 2026**.
