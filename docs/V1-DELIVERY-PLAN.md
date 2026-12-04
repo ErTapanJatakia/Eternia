@@ -1759,3 +1759,21 @@ The public gameplay `attack()` and `interact()` entry points now reject finite c
 | 234 | Enforce canonical bounds at public attack and interaction entry points | Implemented; exact-SHA Gate 0 pending |
 | 235 | Verify out-of-bounds actions are no-ops and valid boundary coordinates remain accepted | Implemented; exact-SHA Gate 0 pending |
 
+## Canonical player-action bounds — exact-SHA validation completed — 4 December 2026
+
+Run #331 (`47289834172`) passed all 19 substantive Android Gate 0 stages on exact PR-head SHA `d1d2d7aaa560c7da3e171a3818f09e75114eaaea`. The gameplay-state validation stage passed the public `attack()` and `interact()` coordinate guards and their regressions: non-finite coordinates, all four finite out-of-bounds edges, no cooldown/health/quest/region mutation on rejection, and acceptance of the inclusive minimum playable boundary.
+
+- Run: https://github.com/ErTapanJatakia/Eternia/actions/runs/47289834172
+- Artifact: `eternia-gate0-debug-apk`, ID `15820002725`, size 28,413,020 bytes.
+- Artifact archive SHA-256: `0f3be89169f5e7a187be8f39b70707afa10ed613f33eb2c61b1e53f924cd6641`.
+- Artifact expiry: 11 December 2026.
+- Artifact type: CI Android debug validation APK; not production-signed.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 234 | Enforce canonical bounds at public attack and interaction entry points | Passed Run #331 on exact SHA `d1d2d7aaa560c7da3e171a3818f09e75114eaaea` |
+| 235 | Verify out-of-bounds actions are no-ops and valid boundary coordinates remain accepted | Passed Run #331 gameplay-state validation stage |
+
+Run #331 also passed project import/startup, save backup recovery and legacy compatibility, progression tuple integrity, responsive controls/modal overlays, creative integration, English/Russian localization, offline/privacy runtime policy, Android debug export and exported APK manifest audit. All 19 substantive workflow stages completed successfully.
+
+The candidate remains a debug validation build. Physical acceptance remains reserved for the owner's single 24:00 IST session; PR #8 remains open and unmerged pending that acceptance, defect closure if needed, and final-candidate validation.
