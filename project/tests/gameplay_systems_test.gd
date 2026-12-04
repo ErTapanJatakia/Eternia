@@ -335,14 +335,16 @@ func _run_tests() -> void:
 
 	# Pursuit must never move enemies beyond the same world limits used by save validation.
 	var upper_bound_systems = GAMEPLAY.new()
-	upper_bound_systems.enemies[0].position = Vector2(1050.0, 490.0)
-	_advance_world(upper_bound_systems, Vector2(1250.0, 690.0), 10.0)
+	# Seed an out-of-range enemy just beyond the edge. A player positioned at
+	# the valid edge keeps it in pursuit range so the movement clamp is exercised.
+	upper_bound_systems.enemies[0].position = Vector2(1300.0, 700.0)
+	upper_bound_systems.update_world(Vector2(1252.0, 692.0), 0.25)
 	_expect(upper_bound_systems.enemies[0].position.x == GAMEPLAY.ENEMY_MAX_POSITION.x, "enemy pursuit clamps the right world boundary")
 	_expect(upper_bound_systems.enemies[0].position.y == GAMEPLAY.ENEMY_MAX_POSITION.y, "enemy pursuit clamps the bottom world boundary")
 
 	var lower_bound_systems = GAMEPLAY.new()
-	lower_bound_systems.enemies[0].position = Vector2(228.0, 355.0)
-	_advance_world(lower_bound_systems, Vector2(28.0, 155.0), 10.0)
+	lower_bound_systems.enemies[0].position = Vector2(-20.0, 147.0)
+	lower_bound_systems.update_world(Vector2(28.0, 155.0), 0.25)
 	_expect(lower_bound_systems.enemies[0].position.x == GAMEPLAY.ENEMY_MIN_POSITION.x, "enemy pursuit clamps the left world boundary")
 	_expect(lower_bound_systems.enemies[0].position.y == GAMEPLAY.ENEMY_MIN_POSITION.y, "enemy pursuit clamps the top world boundary")
 
