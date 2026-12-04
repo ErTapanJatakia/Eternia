@@ -110,3 +110,8 @@ Superseded candidate: Run #338 (`47297153758`) on SHA `ecdb2194657d15e2d336fdf6d
 ## Latest validated candidate — Run #343 — 4 December 2026
 
 Run #343 (`47306079587`) passed all 19 substantive Android Gate 0 stages on exact SHA `f95643f1bbd20ccf4959a383ef97b23db275d199`. Artifact `15826177234`, 28,414,678 bytes; archive SHA-256 `6ba0f8f08d8a3b0fd46862c79964c5160a109aa848332c5fcce8e10ef83730e4`; expires 11 December 2026. Debug validation APK only; not production-signed. This supersedes prior Run #336/#338 candidate references. The owner's single 24:00 IST physical acceptance remains pending; any later source or documentation commit requires its own full workflow before it becomes the latest acceptance candidate.
+
+
+## Latest validated physical-acceptance candidate — Run #344 — 4 December 2026
+
+Run #344 (`47306463081`) passed all 19 substantive Android Gate 0 stages on exact SHA `58cb3906f90cd418f108fd2e442087ed2cfbf5e9`. Artifact `15825983445`, 28,415,206 bytes; archive SHA-256 `9a46856e45625952b1723dbe14c7a8c86c7c359233c16795f8aa05f07cf268ea`; expires 11 December 2026. Debug validation APK only; not production-signed. The 52-point physical checklist remains scheduled for the owner's single 24:00 IST session; any subsequent commit must pass a fresh full Android workflow before replacing this candidate.

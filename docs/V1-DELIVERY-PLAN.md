@@ -1877,3 +1877,12 @@ The delivery register, bilingual privacy-policy draft and bilingual RuStore meta
 ## Integration milestone 249 — pause-state audio and world simulation regression — pending validation
 
 Extend the main UI regression suite to assert that the always-processing main input controller remains processable while the SceneTree is paused, while the world-effects node, regional audio manager and its inherited music/effects players cannot process. This protects pause-overlay responsiveness without allowing gameplay ambience, effects or audio to continue behind the pause state. The existing runtime process-mode configuration is unchanged; this milestone adds explicit regression coverage and will be validated by the next full Android Gate 0 run.
+
+
+## Run #344 — pause-isolation regression and full Android Gate 0 passed — 4 December 2026
+
+- Run #344 (`47306463081`) passed all 19 substantive Android Gate 0 stages on exact candidate SHA `58cb3906f90cd418f108fd2e442087ed2cfbf5e9`.
+- Regression assertions verify the main scene remains processable for pause UI while world effects, audio manager and both audio players remain pause-aware. Save recovery, progression integrity, gameplay/bounds, responsive UI, creative/audio, English/Russian localization, offline/privacy, Android debug export and APK manifest audit also passed.
+- Artifact `15825983445`, 28,415,206 bytes; archive SHA-256 `9a46856e45625952b1723dbe14c7a8c86c7c359233c16795f8aa05f07cf268ea`; expires 11 December 2026. Debug validation APK only; not production-signed.
+- [Run #344](https://github.com/ErTapanJatakia/Eternia/actions/runs/47306463081) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47306463081/artifacts/15825983445).
+- Integration milestone 249 is complete. The PR remains open and unmerged pending the owner's single comprehensive 24:00 IST physical acceptance, defect closure if needed, and final full Android validation on the final candidate.
