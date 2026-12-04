@@ -1002,3 +1002,7 @@ Run #217 remains the latest completed full Android workflow and passed on `e2c95
 The save-manager regression now uses the runtime-generated level-99 state as the initial save payload and verifies the exact gameplay dictionary survives the save/load round-trip. This extends milestone 142 from validator acceptance to persistence round-trip coverage. It changes test fixtures only; no runtime logic or save schema is changed.
 
 The latest completed full Android run remains Run #217 (`47236458218`) on `e2c95c2`. The current branch includes later test and documentation commits; Run #217 does not validate those later commits. GitHub Actions has not yet reported a run for the additional test commits, so milestones 142–143 remain pending automated execution.
+
+## Check-run snapshot update — Run #218 — 4 December 2026
+
+GitHub Actions created Run #218 (`47237753142`) for commit `99050c5042a9c5b43d64c008ac314a8f23de8421` at 00:39:07Z. The run was reported `in_progress` at the latest status check. This run includes milestone 142's runtime-to-save-validator regression, but it does not include the later save/load round-trip test commit `e78f9199c1179e9827badfd9244dcbe426d21242`, authored at 00:39:42Z. The latest PR head is documentation commit `d19dbb414e868cfbe58fdc2ba598c45885627f2b`, authored at 00:40:16Z. No run for `e78f919` or `d19dbb4` was visible in the Actions run list at this check. Do not attribute either later commit to Run #218. Run #217 remains the latest completed passing full Android workflow.
