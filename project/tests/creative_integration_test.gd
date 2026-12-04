@@ -61,6 +61,9 @@ func _run() -> void:
 	root.add_child(fx)
 	await process_frame
 	_expect(fx.has_method("_draw"), "animated world art renderer is available")
+	_expect(bool(fx.call("guide_is_engaged", Vector2(340, 330), Vector2(340, 330))), "regional guide detects an in-range player")
+	_expect(bool(fx.call("guide_is_engaged", Vector2(445, 330), Vector2(340, 330))), "regional guide interaction range includes the boundary")
+	_expect(not bool(fx.call("guide_is_engaged", Vector2(446, 330), Vector2(340, 330))), "regional guide interaction prompt clears outside interaction range")
 	fx.call("trigger_effect", Vector2(120, 140), "hit")
 	_expect((fx.get("transient_effects") as Array).size() == 1, "combat impact creates an animated visual effect")
 	fx.call("_process", 0.6)
