@@ -1097,3 +1097,10 @@ Current source/test sequence after the polygon coordinate correction:
 - `e9d1350eb9b1cbff2696c6c3bf87a68c35313d89` — compact viewport and player-bound regression coverage.
 
 PR #8 remains open and unmerged. The latest completed passing full Android workflow remains Run #218 on `99050c5`; Run #222 failed at the UI rendering gate on its earlier source. A new full Android workflow must validate the current branch head before merge.
+## Five-region compact rendering regression — 4 December 2026
+
+The compact SubViewport regression now iterates through all five region indices, queues a redraw for each environment, and yields a frame before continuing. The existing workflow log guard rejects any polygon triangulation, script or parse error emitted during these renders.
+
+- Test commit: `5a93cc6daaabde1a92e23e413dba415cee65bdd6`.
+- Scope: all five procedural regional environments at 915×412, shared world-root scale, canonical player bounds, and independent responsive HUD.
+- Status: committed; pending CI execution. The source-level assertions are not a substitute for a passing Godot render test.
