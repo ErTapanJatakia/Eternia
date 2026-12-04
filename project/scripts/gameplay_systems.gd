@@ -103,6 +103,8 @@ func update_world(player_position: Vector2, delta: float) -> bool:
 
 
 func interact(player_position: Vector2) -> Dictionary:
+	if not _is_finite_vector(player_position):
+		return {"key":"no_interaction"}
 	var npc_position: Vector2 = current_region.npc_position
 	if player_position.distance_to(npc_position) <= 105.0:
 		if quest_stage == 0:
@@ -127,6 +129,8 @@ func interact(player_position: Vector2) -> Dictionary:
 
 
 func attack(player_position: Vector2) -> Dictionary:
+	if not _is_finite_vector(player_position):
+		return {"key":"attack_miss"}
 	if attack_cooldown > 0.0:
 		return {"key":"attack_wait"}
 	attack_cooldown = 0.38
@@ -297,6 +301,10 @@ func load_state(data: Dictionary) -> void:
 					var saved_x := _bounded_float(saved_enemy.get("x", enemies[i].position.x), enemies[i].position.x, 28.0, 1252.0)
 					var saved_y := _bounded_float(saved_enemy.get("y", enemies[i].position.y), enemies[i].position.y, 155.0, 692.0)
 					enemies[i].position = Vector2(saved_x, saved_y)
+
+
+static func _is_finite_vector(value: Vector2) -> bool:
+	return is_finite(value.x) and is_finite(value.y)
 
 
 static func _is_finite_number(value: Variant) -> bool:
