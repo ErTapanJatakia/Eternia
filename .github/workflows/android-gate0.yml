@@ -1,6 +1,6 @@
 name: ETERNIA — Gate 0 Android APK
 # Gate 0 covers project import, runtime regressions, offline policy and Android manifest integrity.
-# Re-run after world-effects and main-loop invalid-input hardening (4 December 2026).
+# Toolchain hardening: pin GitHub Actions by immutable commit and verify Godot release asset digests.
 
 on:
   workflow_dispatch:
@@ -33,16 +33,16 @@ jobs:
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Check out source
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Java 17
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v4
+        uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4
         with:
           packages: platform-tools
 
@@ -65,11 +65,13 @@ jobs:
           curl --fail --location --retry 3 \
             "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" \
             -o "$RUNNER_TEMP/godot/godot.zip"
+          echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  $RUNNER_TEMP/godot/godot.zip" | sha256sum --check --strict
           unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
           sudo install "$RUNNER_TEMP/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
           curl --fail --location --retry 3 \
             "https://github.com/godotengine/godot/releases/download/$GODOT_VERSION-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz" \
             -o "$RUNNER_TEMP/godot/templates.tpz"
+          echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  $RUNNER_TEMP/godot/templates.tpz" | sha256sum --check --strict
           unzip -q "$RUNNER_TEMP/godot/templates.tpz" -d "$RUNNER_TEMP/godot/templates"
           cp -a "$RUNNER_TEMP/godot/templates/templates/." "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/"
           printf '%s\\n' "$GODOT_VERSION.stable" > "$HOME/.local/share/godot/export_templates/$GODOT_VERSION.stable/version.txt"
@@ -225,7 +227,7 @@ jobs:
           echo "Exported APK manifest audit passed: package identity, min SDK 24, target SDK 36, Android game category, landscape orientation, exported Godot launcher alias, MAIN/LAUNCHER intent, launcher icon resource and INTERNET permission policy verified."
 
       - name: Upload APK and checksum
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: eternia-gate0-debug-apk
           path: |

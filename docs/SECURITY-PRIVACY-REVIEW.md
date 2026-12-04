@@ -442,3 +442,18 @@ Run #336 (`47296274743`) passed all 19 substantive Android Gate 0 stages on exac
 The offline policy test recursively scans every GDScript file under `project/scripts` for network, process-execution, Java bridge and tracking/advertising API markers. The post-export manifest check independently verifies the actual packaged permission list. These controls reduce accidental integration risk but are not a formal penetration test, dependency provenance audit or legal privacy opinion. Before publication, repeat the manifest/permission audit on the final production-signed APK and review the complete exported dependency/resource inventory. Local save files remain unencrypted and unauthenticated by design; do not store secrets in them.
 
 The source review also identified a useful localization regression gap: fallback behaviour for unsupported locale identifiers and missing translation keys was implemented but not directly asserted. Additional tests are being added for those behaviours and both directions of locale toggling; these tests are not validated until a fresh full Android workflow passes on their exact commit.
+
+
+## CI supply-chain integrity hardening — 4 December 2026
+
+A workflow review identified two avoidable supply-chain risks in the Android Gate 0 pipeline: GitHub Actions were referenced by mutable major-version tags, and the Godot editor/export-template archives were downloaded without validating their release digests.
+
+The workflow now:
+- Pins `actions/checkout` v7 to commit `3d3c42e5aac5ba805825da76410c181273ba90b1`.
+- Pins `actions/setup-java` v6 to commit `d1374f8ac74474200d16ef8ecee22c7ae7a51880`.
+- Pins `android-actions/setup-android` v4 to commit `be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd`.
+- Pins `actions/upload-artifact` v6 to commit `b7c566a772e6b6bfb58ed0dc250532a479d7789f`.
+- Verifies the Godot 4.7.2 Linux x86_64 editor archive against the release API's SHA-256 digest `cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4` before extraction.
+- Verifies the Godot 4.7.2 export-template archive against the release API's SHA-256 digest `f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011` before extraction.
+
+The hashes were taken from the official Godot GitHub release metadata for tag `4.7.2-stable`; action references resolve to immutable commit objects for their declared tags. This reduces mutable-tag and corrupted/replaced-download risk. It does not replace periodic action-version review, runner hardening, SBOM/provenance verification or independent release-signature validation. Full Android Gate 0 validation is pending on the exact workflow commit.

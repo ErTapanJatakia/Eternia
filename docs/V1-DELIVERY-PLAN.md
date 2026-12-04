@@ -1830,4 +1830,12 @@ Integration milestones 238–239: reject malformed persisted save timestamps whi
 Integration milestone 241 — record Run #335 evidence in this delivery register and verify it with full Android Gate 0 Run #336: **passed**.
 
 
-Integration milestone 243 — assert unsupported locale fallback, non-empty fallback strings, missing-key fallback and English/Russian toggle transitions: implementation committed; full Android Gate 0 validation pending Run #338.
+Integration milestone 243 — assert unsupported locale fallback, non-empty fallback strings, missing-key fallback and English/Russian toggle transitions: passed Run #338 on exact SHA `ecdb2194657d15e2d336fdf6df6e0d1819e8781a`.
+
+
+## CI supply-chain integrity hardening — 4 December 2026
+
+- Integration milestone 245: pin all four GitHub Actions dependencies to immutable commit SHAs — implemented.
+- Integration milestone 246: verify the Godot 4.7.2 editor and export-template downloads against official release SHA-256 digests before extraction — implemented.
+- Security review documents the immutable action references, official release digest provenance and remaining supply-chain assurance boundaries.
+- Full Android Gate 0 validation is pending on the exact workflow/security-document commit.
