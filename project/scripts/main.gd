@@ -708,6 +708,7 @@ func _process(_delta: float) -> void:
 	elif _enemy_positions_changed(enemy_positions_before):
 		# The world background is static; redraw its procedural geometry only
 		# while dictionary-backed enemies actually move or another event changes it.
+		queue_redraw()
 	if gameplay.player_health != last_health:
 		last_health = gameplay.player_health
 		_refresh_systems_text()
