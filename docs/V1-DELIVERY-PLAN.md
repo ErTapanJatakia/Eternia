@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate:** PR #8 is open and mergeable, unmerged, on `v1/regional-world-environments` against `main`; the current compare has 0 commits behind `main`. The PR is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**. Latest fully successful Android validation: Run #211 (`47167108741`) on gameplay/test commit `78391825d2fac9afbd2a3f19ff1a256eb612558f`; all 17 substantive stages plus post-job cleanup passed, including positive semantic-save acceptance for canonical level-12 progression and consistent live/defeated enemy records. The latest branch-head commit `5f089ab74fd0cff456e29e7fe587f48732d53786` is documentation-only and has no associated Android workflow run; Run #211 must not be represented as validating that later commit.
+**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest PR head `419b6ec32a154d24098593597bc5224e458bb5bf`. Run #237 (`47246696876`) completed successfully on workflow/source commit `d1b33b995fd72979239f4bb335a873a80e8643bb`; all substantive Android Gate 0 steps, including the newly explicit min SDK 24 and target SDK 36 manifest assertions, passed. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**. Run #237 does not test the later documentation-only head `419b6ec`; the workflow change itself and exported APK were tested at `d1b33b9`.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -25,14 +25,14 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; Run #211 passed all 17 substantive Android stages plus cleanup | Run #211 validated import/startup, save/gameplay/UI/localization/offline regression suites, APK export, package/launcher/icon/permission audit, min SDK 24, target SDK 36, Android game category and landscape orientation |
-| E-003 | Landscape orientation | Explicit game category and landscape orientation verified in exported APK by Run #211 | Workflow confirms Android `appCategory=game`, `isGame=true` and `screenOrientation=landscape`; physical tablet orientation acceptance pending |
+| E-002 | Godot Android export pipeline | Operational; Run #237 passed the full Android Gate 0 job | Run #237 validated import/startup, save/gameplay/UI/localization/offline regression suites, APK export, package/launcher/icon/permission audit, and explicit min SDK 24 / target SDK 36 assertions |
+| E-003 | Landscape orientation | Explicit game category and landscape orientation verified in exported APK by Run #237 | Workflow confirms Android `appCategory=game`, `isGame=true` and `screenOrientation=landscape`; physical tablet orientation acceptance pending |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
 | E-006 | Device compatibility and tablet layouts | PR #5 phone/tablet acceptance passed; compact 915×412 automation passed Runs #178/#180; Android 16 game-category orientation guard passed Run #196; consolidated physical acceptance pending | Exact compact geometry, localized control fit, joystick separation and game-category/landscape manifest verified; physical phone/tablet session remains scheduled for 24:00 IST |
 | E-007 | English (India) localization | Integrated; automated parity and compact control sizing passed through Run #211 | English/Russian key parity, non-empty values, placeholders, two-column CSV parsing, compact English labels and localized save-failure feedback passed |
 | E-008 | Russian localization | Integrated; automated parity and compact control sizing passed through Run #196 | English/Russian key parity, non-empty values, placeholders, two-column CSV parsing, compact Russian labels and localized save-failure feedback passed |
-| E-009 | Offline-only verification | Automated checks passed through Run #211; final production artifact recheck pending | Run #211 offline/privacy policy and packaged manifest audit passed; INTERNET permission absent from validated debug APK |
+| E-009 | Offline-only verification | Automated checks passed through Run #237; final production artifact recheck pending | Run #237 offline/privacy policy and packaged manifest audit passed; INTERNET permission absent from validated debug APK |
 | E-010 | Save/load and local persistence | Gameplay schema v4; Run #211 also confirms canonical level-12 progression and consistent live/defeated enemy records are accepted; physical acceptance pending | Run #210 malformed-state rejection and backup fallback; Run #211 positive canonical state acceptance |
 | E-011 | Core game loop and player controller | Integrated; movement/bounds and immediate saved-position clamp passed Run #184; physical acceptance pending | Five-region progression, movement, combat, progression, local saves and mobile lifecycle integrated; final gameplay polish and physical acceptance remain |
 | E-012 | World map and exploration | Five-region exploration integrated; physical acceptance pending | Distinct procedural regional environments and encounter placement in Verdant, Frostveil, Ashen, Drowned and Celestial; full regression passed Run #196 |
@@ -50,8 +50,8 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and active-play/pause save-failure feedback passed through Run #211 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Run #211 passed positive semantic gameplay-save acceptance after Run #210 malformed inventory/enemy fallback, XP invariants and enemy alive/health consistency; physical acceptance pending | Run #200 recovery repair; Run #205 semantic field checks; Run #208 malformed inventory/enemy and XP invariants; Run #210 rejects contradictory alive/health pairs and recovers valid backup |
-| E-027 | Security and privacy review | Run #211 offline/manifest gates passed; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; save semantic validation/recovery, backup preservation and enemy-state consistency covered by regression; bilingual privacy draft prepared |
-| E-028 | Full regression and device testing | Full Android regression passed Run #211; 52-point physical acceptance pending | Run #211 full Android gate plus positive semantic-save acceptance for canonical progression and consistent enemy states |
+| E-027 | Security and privacy review | Run #237 offline/manifest gates passed, including explicit SDK assertions; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; save semantic validation/recovery, backup preservation and enemy-state consistency covered by regression; bilingual privacy draft prepared |
+| E-028 | Full regression and device testing | Full Android regression passed Run #237; 52-point physical acceptance pending | Run #237 full Android gate plus positive semantic-save acceptance for canonical progression and consistent enemy states |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #211 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -1194,3 +1194,24 @@ A post-pass review compared the manifest-audit workflow assertions with its succ
 | # | Milestone | Status |
 |---:|---|---|
 | 161 | Make Android APK manifest audit explicitly assert min SDK 24 and target SDK 36 rather than only reporting those values in the success message | Implemented in `d1b33b9`; pending CI |
+
+
+## Android manifest assertion verification — Run #237 — 4 December 2026
+
+GitHub Actions Run #237 completed successfully:
+- Run ID: `47246696876`
+- Tested workflow/source commit: `d1b33b995fd72979239f4bb335a873a80e8643bb`
+- Job: `Build offline Android debug APK` — completed / success.
+- Godot import/startup, save-manager recovery, gameplay-state validation, responsive UI/render guard, localization parity, offline/privacy checks, Android debug export and artifact upload all completed.
+- The exported APK manifest audit explicitly executed and passed both new fail-closed checks: `sdkVersion:'24'` and `targetSdkVersion:'36'`.
+- The same audit verified package `com.eternia.game`, minimum SDK 24, target SDK 36, game classification, landscape orientation, launcher alias/MAIN/LAUNCHER/icon and absence of INTERNET permission.
+- APK SHA-256: `db47b40d8385f45aef8e50710c8df52ce7affe060bbd57a464e632cb8b49d486`.
+- Artifact ID `15793483549`, `eternia-gate0-debug-apk`, 28,379,467 bytes; archive SHA-256 `08b37b32410194fa0244026f0df9ad3aae2d4e2247c49deedabe208a74566624`; expires 11 December 2026.
+- This remains a debug validation artifact, not a production-signed release APK.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 161 | Make the APK manifest audit explicitly assert minimum SDK 24 and target SDK 36 | Passed Run #237 on `d1b33b9`; log confirms both grep assertions and observed manifest values |
+| 162 | Complete full Android Gate 0 with the hardened manifest audit and archive the validated debug candidate | Passed Run #237 (`47246696876`) on `d1b33b9` |
+
+The current PR head at documentation refresh is `419b6ec32a154d24098593597bc5224e458bb5bf`; Run #237 tested `d1b33b995fd72979239f4bb335a873a80e8643bb`. Do not conflate the later documentation-only head with the tested workflow/source SHA. PR #8 remains open and unmerged pending the owner's single 52-point physical acceptance at 24:00 IST and any defect remediation.
