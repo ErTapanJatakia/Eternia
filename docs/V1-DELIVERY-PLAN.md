@@ -1241,3 +1241,17 @@ GitHub Actions Run #238 completed successfully:
 | 163 | Make offline/privacy static policy scan cover every runtime GDScript, including future nested scripts | Passed Run #238 (`47247745730`) on `a55e18f` |
 
 Run #238 validates `a55e18f`, not the later documentation-only PR head `eee6be67c4c9c0213a55c6ab30f45766bfede8a9`. PR #8 remains open and unmerged pending the owner's single 52-point physical acceptance at 24:00 IST on 4 December 2026, defect remediation if needed, and final full validation on the release candidate.
+
+
+## Case-insensitive offline-policy marker detection — milestone 164 — 4 December 2026
+
+The recursive scanner now normalizes both runtime source and forbidden markers to lowercase before matching. This closes a straightforward evasion gap where a forbidden API or service identifier written with different capitalization could evade the previous case-sensitive substring check. Two detector fixtures explicitly exercise lowercase `httpclient` and mixed-case `aDmOb` inputs.
+
+- Implementation and regression commit: `64715d2d4d23ac4e726ab9b0bb0ffd5e75b6a99f`.
+- Status: implemented; fresh Android Gate 0 validation pending.
+- Run #238 validates the preceding recursive-discovery change on `a55e18f`; it does not validate milestone 164.
+- The workflow is configured to run on pushes affecting `project/tests/**`; no run is currently associated with this commit, so no validation is claimed.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 164 | Make forbidden network/service marker matching case-insensitive and add lowercase/mixed-case detector fixtures | Implemented in `64715d2`; pending CI |
