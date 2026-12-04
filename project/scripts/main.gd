@@ -612,7 +612,7 @@ func _attack() -> void:
 	var result: Dictionary = gameplay.attack(player.position)
 	player.call("play_action", "attack")
 	audio_manager.play_effect("attack")
-	if bool(result.get("defeated", false)):
+	if str(result.get("key", "")) == "enemy_hit" or bool(result.get("defeated", false)):
 		audio_manager.play_effect("hit")
 	if gameplay.level > level_before:
 		audio_manager.play_effect("level")
