@@ -21,6 +21,7 @@ const FORBIDDEN_RUNTIME_APIS := [
 	"ENetMultiplayerPeer",
 	"WebRTCPeerConnection",
 	"OS.execute",
+	"OS.shell_open",
 	"JavaClassWrapper",
 	"ClassDB.instantiate",
 	"Engine.get_singleton"
@@ -66,6 +67,7 @@ func _run_tests() -> void:
 	_expect(_contains_marker("httpclient", "HTTPClient"), "Offline-policy detector catches lowercase network API markers")
 	_expect(_contains_marker("aDmOb", "AdMob"), "Offline-policy detector catches mixed-case service markers")
 	_expect(_contains_marker("os.ExEcUtE", "OS.execute"), "Offline-policy detector catches mixed-case process execution markers")
+	_expect(_contains_marker("os.ShElL_OpEn", "OS.shell_open"), "Offline-policy detector catches mixed-case external shell-launch markers")
 	_expect(_contains_marker("javaclasswrapper", "JavaClassWrapper"), "Offline-policy detector catches Android Java bridge markers")
 
 	for script_path in runtime_scripts:
