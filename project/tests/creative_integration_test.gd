@@ -11,6 +11,9 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	for action in ["move_left", "move_right", "move_up", "move_down"]:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
 	var player := Node2D.new()
 	player.set_script(PLAYER_SCRIPT)
 	root.add_child(player)
