@@ -1,6 +1,7 @@
 extends SceneTree
 
 const PLAYER_SCRIPT := preload("res://scripts/player.gd")
+const JOYSTICK_SCRIPT := preload("res://scripts/joystick.gd")
 const AUDIO_SCRIPT := preload("res://scripts/audio_manager.gd")
 const FX_SCRIPT := preload("res://scripts/world_fx.gd")
 const MAIN_SCENE := preload("res://scenes/main.tscn")
@@ -35,6 +36,21 @@ func _run() -> void:
 	player.call("_process", 0.1)
 	_expect(player.position == player_position_before_invalid_delta, "non-finite virtual movement input cannot corrupt player position")
 	_expect(is_equal_approx(float(player.get("animation_clock")), player_clock_before_invalid_delta), "non-finite virtual movement input is rejected before animation mutation")
+	var joystick := Control.new()
+	joystick.set_script(JOYSTICK_SCRIPT)
+	root.add_child(joystick)
+	joystick.size = Vector2.ZERO
+	joystick.call("_update_stick", Vector2.ZERO)
+	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "zero-sized joystick safely resets without division by zero")
+	joystick.size = Vector2(200.0, 200.0)
+	joystick.call("_update_stick", Vector2(NAN, 100.0))
+	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "non-finite pointer coordinates safely reset joystick state")
+	joystick.call("_update_stick", Vector2(10000.0, 100.0))
+	var joystick_offset: Vector2 = joystick.get("_knob_offset")
+	_expect(is_finite(joystick_offset.x) and is_finite(joystick_offset.y), "large finite pointer movement produces finite joystick geometry")
+	_expect(is_equal_approx(joystick_offset.length(), 76.0), "joystick knob offset remains clamped to its configured radius")
+	joystick.queue_free()
+	await process_frame
 	var audio = AUDIO_SCRIPT.new()
 	root.add_child(audio)
 	await process_frame
