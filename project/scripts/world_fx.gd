@@ -40,7 +40,9 @@ func _draw() -> void:
 		if not shards.has("shard_%02d" % i):
 			_draw_shard(SHARD_POINTS[i], i)
 	var npc: Vector2 = gameplay.current_region.npc_position
-	_draw_guide(npc, region)
+	var guide_player: Node2D = world.get("player")
+	var guide_engaged := is_instance_valid(guide_player) and guide_is_engaged(guide_player.position, npc)
+	_draw_guide(npc, region, guide_player.position if is_instance_valid(guide_player) else npc, guide_engaged)
 	var guide_name: String = str(world.get("localization").text_for(str(gameplay.current_region.npc_key)))
 	draw_string(ThemeDB.fallback_font, npc + Vector2(-52.0, -39.0), guide_name, HORIZONTAL_ALIGNMENT_CENTER, 104.0, 16, Color(0.98,0.93,0.78))
 	for enemy in gameplay.enemies:
@@ -91,19 +93,29 @@ func _draw_shard(point: Vector2, index: int) -> void:
 	draw_colored_polygon(PackedVector2Array([point+Vector2(0,-12),point+Vector2(5,0),point+Vector2(0,10),point+Vector2(-4,0)]), Color(1.0,0.96,0.76,0.9))
 	draw_arc(point, 20.0 * pulse, 0.0, TAU, 32, Color(0.96,0.79,0.43,0.5), 1.5)
 
-func _draw_guide(point: Vector2, region: int) -> void:
+func guide_is_engaged(player_position: Vector2, guide_position: Vector2) -> bool:
+	return player_position.distance_to(guide_position) <= 105.0
+
+
+func _draw_guide(point: Vector2, region: int, player_position: Vector2, engaged: bool) -> void:
 	var colors: Array = GUIDE_PALETTES[region]
 	var bob := sin(elapsed * 2.0) * 2.0
 	var p := point + Vector2(0,bob)
 	_draw_ellipse_shape(p + Vector2(0,18), Vector2(20,7), Color(0.01,0.02,0.03,0.28))
+	if engaged:
+		var prompt_pulse := 0.5 + 0.5 * sin(elapsed * 4.0)
+		draw_arc(p + Vector2(0, 18), 29.0 + prompt_pulse * 3.0, 0.0, TAU, 32, Color(0.96, 0.82, 0.48, 0.42 + prompt_pulse * 0.35), 2.0)
+		draw_circle(p + Vector2(0, -43), 3.0 + prompt_pulse * 1.5, Color(1.0, 0.88, 0.58, 0.75))
 	draw_colored_polygon(PackedVector2Array([p+Vector2(-15,7),p+Vector2(15,7),p+Vector2(21,35),p+Vector2(-21,35)]), colors[0])
 	draw_rect(Rect2(p+Vector2(-18,6),Vector2(36,6)), colors[1])
 	draw_circle(p+Vector2(0,-8), 12.0, colors[1])
 	draw_arc(p+Vector2(0,-8), 13.0, PI, TAU, 24, colors[0], 4.0)
+	var gaze := (player_position - point).normalized()
+	var gaze_offset := Vector2(clampf(gaze.x, -1.0, 1.0) * 2.0, clampf(gaze.y, -1.0, 1.0) * 1.2)
 	draw_line(p+Vector2(-10,18),p+Vector2(-22,27+sin(elapsed*2.0)*3.0),colors[1],5.0)
 	draw_line(p+Vector2(10,18),p+Vector2(21,26-sin(elapsed*2.0)*3.0),colors[1],5.0)
-	draw_circle(p+Vector2(-4,-9),1.4,Color(0.12,0.16,0.18))
-	draw_circle(p+Vector2(4,-9),1.4,Color(0.12,0.16,0.18))
+	draw_circle(p+Vector2(-4,-9)+gaze_offset,1.4,Color(0.12,0.16,0.18))
+	draw_circle(p+Vector2(4,-9)+gaze_offset,1.4,Color(0.12,0.16,0.18))
 
 func _draw_enemy(point: Vector2, region: int, aggressive: bool) -> void:
 	var body: Color = ENEMY_PALETTES[region]
