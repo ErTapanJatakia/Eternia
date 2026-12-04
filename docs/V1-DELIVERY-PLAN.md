@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; current PR head is `ef11ce676742b718c5b03847913a2cf64bccf430`. Full Android Gate 0 Run #258 (`47264585860`) passed all 18 substantive stages on that exact SHA, including source regression, Android debug export, APK manifest audit and artifact upload. Run #257 (`47264163493`) passed on the immediately preceding exact SHA `1fb9e2ee2447c22eef58ffc3804fa9286f31cd6e`. Run #258 is the latest completed full gate and validates the current PR head. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no interim physical device acceptance is requested.
+**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest observed PR head is `69d3b5209fadc9d7900953c5d37df2857fd8e72e`. Full Android Gate 0 Run #274 (`47267826177`) passed all 19 substantive stages on exact tested SHA `05cbe64f496abd6256ac8adff71befee07ef3202`, including the original art, animation, audio and persisted-mute regression, Android debug export, APK manifest audit and artifact upload. Artifact ID `15809113233` (28,400,882 bytes; archive SHA-256 `6cd3a5bbd56ebfa68d63a934b031793b0865778519435afb4555e4989eb324ba`; expires 11 December 2026). Later creative refinements are present in the current PR head but remain pending their own exact-SHA CI run; Run #274 must not be attributed to those later commits. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no interim physical device acceptance is requested.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -45,8 +45,8 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-019 | Inventory and equipment | Inventory/equipment UI physically accepted in PR #5; upgrade economy integrated | PR #5 9/9 acceptance; tiered weapon/armour costs, deductions, maximum tiers and effects covered by automated tests |
 | E-020 | Quests and objectives | Quest Journal UI accepted; regional quest loop integrated; richer chains pending | Journal UI accepted in PR #5; regional guide → hunt → gate progression and portal gating integrated; branching/multi-stage quests remain |
 | E-021 | Items, resources and economy | Core resource and upgrade economy integrated; broader economy pending | Continuum Dust, Shard Fragments, Field Rations, XP rewards and tiered upgrades implemented; trading/crafting breadth remains |
-| E-022 | Audio, music and sound effects | Pending | Original/procedural audio, settings and mute controls |
-| E-023 | Original art, animation and visual identity | Pending | Coherent original visual language, sprite/animation pipeline, iconography |
+| E-022 | Audio, music and sound effects | Original offline procedural audio integrated; Run #274 creative regression passed; follow-up all-event and five-region waveform coverage awaits next full gate | Regional looped music, seven SFX profiles, master mute, persistent preference; explicit all-event and five-theme coverage added in follow-up |
+| E-023 | Original art, animation and visual identity | Original procedural Wayfarer, guide/enemy actors, five regional visual treatments and transient effect renderer integrated; Run #274 passed initial creative regression; latest effects refinements await CI | Procedural art, idle/walk/attack/hit/interact character states, animated NPC/enemies, regional ambience, shards/portal and combat impact rings; further polish remains |
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and save-failure feedback passed through Run #248 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Full save integrity regression passed through Run #248; physical acceptance pending | Runs #246–#248 validate malformed inventory/enemy fallback, XP invariants, enemy alive/health consistency, full progression tuple integrity and title-screen save preservation |
@@ -1428,3 +1428,41 @@ Artifact `eternia-gate0-debug-apk`, ID `15808172319`, size 28,385,095 bytes; arc
 | 180 | Refresh the v1 delivery register with Run #257 exact-SHA and artifact evidence | Completed in commit `ef11ce6`; that exact commit then passed all 18 substantive stages in Run #258 |
 
 Run #258 validates the current PR head `ef11ce6`. This latest update to the delivery register is documentation-only and will require its own validation if the register is edited again. PR #8 remains open and unmerged pending the owner's single comprehensive 52-point phone/tablet physical acceptance at **24:00 IST on 4 December 2026**, remediation of any reported defects, and final full Android validation on the final candidate.
+
+## Original art, animation and audio integration — 4 December 2026
+
+The original creative foundation is integrated directly into the Godot project without paid asset packs, external runtime downloads, network access or additional dependencies:
+- `player.gd` draws the original Wayfarer character and animates idle, walking, attack, hit and interaction states.
+- `world_fx.gd` draws five distinct regional ambience treatments, original regional guides, enemy actors, collectible shards and animated portal treatments.
+- `audio_manager.gd` synthesizes five region-specific looped music themes and seven original sound-event profiles locally at runtime; title/HUD mute controls persist in `user://eternia_settings.cfg`.
+- `creative_integration_test.gd` is part of Android Gate 0 and exercises player states, generated music/SFX, region switching and persisted mute.
+
+### Creative integration validation — Run #274
+
+Run #274 (`47267826177`) passed on exact tested SHA `05cbe64f496abd6256ac8adff71befee07ef3202`. All 19 substantive stages passed, including the new creative integration test, English/Russian localization, offline/privacy policy, Android debug APK export, manifest audit and artifact upload. Artifact ID `15809113233`, 28,400,882 bytes; archive SHA-256 `6cd3a5bbd56ebfa68d63a934b031793b0865778519435afb4555e4989eb324ba`; expires 11 December 2026. This is a debug validation APK, not a production-signed release.
+
+### Creative follow-up refinements after Run #274
+
+The following changes are on the later PR head and are not covered by Run #274:
+- Correct the sound-profile data type and explicitly exercise all seven sound events.
+- Verify all five regional music waveforms are distinct.
+- Play hit feedback on non-lethal as well as lethal enemy impacts.
+- Add short-lived animated hit, collection and portal effect rings/particles, connect them to gameplay events, and test their expiry lifecycle.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 184 | Original Wayfarer character art and idle/walk/attack/hit/interact animation foundation | Passed Run #274 creative regression on `05cbe64` |
+| 185 | Original regional guide and enemy actor animation states | Passed Run #274 creative regression on `05cbe64` |
+| 186 | Five-region procedural visual identity and animated ambient treatment | Passed Run #274 creative regression on `05cbe64` |
+| 187 | Combat, shard collection and portal transient visual effects | Implemented after Run #274; next full gate pending |
+| 188 | Offline procedural audio manager and sound-event integration | Passed initial Run #274; follow-up profile-type and all-event coverage pending next full gate |
+| 189 | Five original regional music themes and soundscape switching | Passed initial Run #274; explicit five-waveform distinctness test pending next full gate |
+| 190 | Audio settings, mute controls and persistence | Passed Run #274 creative regression on `05cbe64` |
+| 191 | Full Android creative integration regression | Passed Run #274 on `05cbe64`; follow-up refinements require next full gate |
+| 192 | Correct sound-event profile typing to `Dictionary` | Implemented; pending next full gate |
+| 193 | Exercise all seven sound events and assert five distinct regional music waveforms | Implemented; pending next full gate |
+| 194 | Play non-lethal enemy hit SFX in addition to lethal defeat SFX | Implemented; pending next full gate |
+| 195 | Add bounded transient combat/collection/portal visual effects | Implemented; pending next full gate |
+| 196 | Connect transient effects to gameplay and test effect lifecycle cleanup | Implemented; pending next full gate |
+
+The current PR head is later than the Run #274 tested SHA. Do not treat the follow-up refinements as CI-accepted until the next full Android Gate 0 run passes against their exact commit.
