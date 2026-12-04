@@ -148,6 +148,26 @@ func _run_tests() -> void:
 	_expect(int(joystick.get("_active_touch")) == -1, "releasing the owner touch relinquishes joystick ownership")
 	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "owner touch release recenters the joystick knob")
 	_expect(restored_player.virtual_direction == Vector2.ZERO, "owner touch release stops player movement")
+
+	# Interrupted Android lifecycle/focus transitions must never leave a stuck movement input.
+	joystick.call("_input", owner_touch)
+	_expect(int(joystick.get("_active_touch")) == 11, "joystick reacquires a fresh touch after normal release")
+	joystick.call("_notification", NOTIFICATION_APPLICATION_PAUSED)
+	_expect(int(joystick.get("_active_touch")) == -1, "application pause clears active touch ownership")
+	_expect(restored_player.virtual_direction == Vector2.ZERO, "application pause stops residual player movement")
+	joystick.call("_input", owner_touch)
+	joystick.call("_notification", NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	_expect(int(joystick.get("_active_touch")) == -1, "window focus loss clears active touch ownership")
+	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "window focus loss recenters the joystick")
+	joystick.call("_input", owner_touch)
+	get_root().get_tree().paused = true
+	var paused_drag := InputEventScreenDrag.new()
+	paused_drag.index = 11
+	paused_drag.position = touch_right + Vector2(20.0, 0.0)
+	joystick.call("_input", paused_drag)
+	_expect(int(joystick.get("_active_touch")) == -1, "paused scene clears active touch ownership")
+	_expect(restored_player.virtual_direction == Vector2.ZERO, "paused scene cannot retain player movement input")
+	get_root().get_tree().paused = false
 	# Exercise a common compact landscape phone viewport in an isolated
 	# SubViewport. Root-window resizing is not reliable in headless CI.
 	var compact_viewport := SubViewport.new()
