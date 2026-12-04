@@ -110,6 +110,44 @@ func _run_tests() -> void:
 	_expect(joystick.position.x + joystick.size.x <= attack_button.position.x, "left-side joystick does not overlap attack control")
 	_expect(joystick.position.x + joystick.size.x <= interact_button.position.x, "left-side joystick does not overlap interaction control")
 	_expect(joystick.position.x + joystick.size.x <= ration_button.position.x, "left-side joystick does not overlap ration control")
+
+	# Multi-touch ownership: only the initiating pointer may steer or release the joystick.
+	var joystick_transform := joystick.get_global_transform_with_canvas()
+	var touch_origin := joystick_transform * (joystick.size * 0.5)
+	var touch_right := joystick_transform * (joystick.size * 0.5 + Vector2(60.0, 0.0))
+	var owner_touch := InputEventScreenTouch.new()
+	owner_touch.index = 11
+	owner_touch.pressed = true
+	owner_touch.position = touch_right
+	joystick.call("_input", owner_touch)
+	_expect(int(joystick.get("_active_touch")) == 11, "joystick captures the first touch pointer inside its hit area")
+	_expect(restored_player.virtual_direction.x > 0.0, "captured touch drives the player to the right")
+	var secondary_touch := InputEventScreenTouch.new()
+	secondary_touch.index = 12
+	secondary_touch.pressed = true
+	secondary_touch.position = touch_origin
+	joystick.call("_input", secondary_touch)
+	_expect(int(joystick.get("_active_touch")) == 11, "secondary touch cannot steal active joystick ownership")
+	var secondary_release := InputEventScreenTouch.new()
+	secondary_release.index = 12
+	secondary_release.pressed = false
+	secondary_release.position = touch_origin
+	joystick.call("_input", secondary_release)
+	_expect(int(joystick.get("_active_touch")) == 11, "releasing a non-owner touch does not reset joystick ownership")
+	_expect(restored_player.virtual_direction.x > 0.0, "non-owner touch release does not interrupt player movement")
+	var secondary_drag := InputEventScreenDrag.new()
+	secondary_drag.index = 12
+	secondary_drag.position = touch_origin + Vector2(-40.0, 0.0)
+	joystick.call("_input", secondary_drag)
+	_expect(restored_player.virtual_direction.x > 0.0, "non-owner drag cannot alter the active joystick direction")
+	var owner_release := InputEventScreenTouch.new()
+	owner_release.index = 11
+	owner_release.pressed = false
+	owner_release.position = touch_right
+	joystick.call("_input", owner_release)
+	_expect(int(joystick.get("_active_touch")) == -1, "releasing the owner touch relinquishes joystick ownership")
+	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "owner touch release recenters the joystick knob")
+	_expect(restored_player.virtual_direction == Vector2.ZERO, "owner touch release stops player movement")
 	# Exercise a common compact landscape phone viewport in an isolated
 	# SubViewport. Root-window resizing is not reliable in headless CI.
 	var compact_viewport := SubViewport.new()
