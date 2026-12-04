@@ -1,6 +1,8 @@
 extends Node2D
 ## Lightweight animated actors, collectible shimmer, portal and regional ambience.
 
+const MAX_EFFECT_FRAME_DELTA := 0.25
+
 var elapsed := 0.0
 var transient_effects: Array[Dictionary] = []
 const MAX_TRANSIENT_EFFECTS := 32
@@ -19,7 +21,7 @@ const ENEMY_PALETTES := [
 ]
 
 func _process(delta: float) -> void:
-	if not is_finite(delta) or delta <= 0.0:
+	if not is_finite(delta) or delta <= 0.0 or delta > MAX_EFFECT_FRAME_DELTA:
 		return
 	elapsed += delta
 	for index in range(transient_effects.size() - 1, -1, -1):
