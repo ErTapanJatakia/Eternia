@@ -1788,3 +1788,15 @@ The candidate remains a debug validation build. Physical acceptance remains rese
 - | 237 | Regression-test malformed audio setting fallback and typed persistence | Implemented; full Android Gate 0 pending |
 
 Run #332 passed all 19 substantive Android Gate 0 stages on exact SHA `e8f85f72e5a50e252c633bd8903624543f6da100`, including the delivery-plan evidence update for milestones 234–235. Its debug validation artifact is ID `15820262947`, size 28,413,033 bytes, archive SHA-256 `11b57038694a5bc2f33992fded8957c85df65a085d8a8f94adfceb04a64ea88d`, expiring 11 December 2026. It is not production-signed.
+
+
+## Save-envelope timestamp hardening — Run #334 — 4 December 2026
+
+- Commit `e7ed3c62f8fb1dda8b6465ddafd060108b131275` validates the optional `saved_at_unix` field during primary/backup payload parsing.
+- If present, the timestamp must be a finite numeric value and non-negative. Malformed string, boolean and negative values are rejected; an absent timestamp remains accepted for legacy-compatible envelopes.
+- Regression tests verify malformed timestamp rejection, recovery from a valid backup, continued readability of the backup, and acceptance of a timestamp-absent compatible save.
+- **Run #334** (`47293193182`) passed all 19 substantive Android Gate 0 stages on the exact tested SHA `e7ed3c62f8fb1dda8b6465ddafd060108b131275`, including save recovery/legacy compatibility, progression integrity, gameplay bounds, responsive UI, creative checks, localization, offline/privacy, Android debug export, APK manifest audit and artifact upload.
+- Artifact `15821200966`, 28,413,729 bytes; archive SHA-256 `4946005088566352ad253d8b56119aeca43c2a81d7dcb1db8a3c9d3ecb02cafc`; expires 11 December 2026. Debug validation APK only, not production-signed.
+- [Run #334](https://github.com/ErTapanJatakia/Eternia/actions/runs/47293193182) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47293193182/artifacts/15821200966).
+
+Integration milestones 238–239: reject malformed persisted save timestamps while preserving legacy-compatible timestamp absence; verify backup recovery and valid timestamp-absent envelope acceptance. Both passed Run #334.
