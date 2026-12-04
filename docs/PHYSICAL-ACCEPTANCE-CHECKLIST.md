@@ -99,9 +99,14 @@ Perform one comprehensive phone/tablet session. Do not use a valuable existing s
 
 ## Candidate refresh — Run #336 — 4 December 2026
 
-The current debug validation candidate is Run #336 (`47296274743`), tested on exact source SHA `64fb20bafda6e34035451dee3e71b74d99344917`. All 19 substantive Android Gate 0 stages passed. The exported APK passed minimum SDK 24, target SDK 36, game classification, landscape orientation, launcher/intent/icon checks and no-INTERNET-permission audit. Artifact `15822295660`, 28,413,733 bytes; archive SHA-256 `c895fe62207bac47fe78add117c8e8caef4157779f2a825c634d48869842be19`; expires 11 December 2026. Debug-only; not production-signed. This checklist now references the latest validated candidate; any subsequent source or documentation commit requires its own fresh full workflow before it becomes the new acceptance candidate.
+Superseded candidate: Run #336 (`47296274743`) on SHA `64fb20bafda6e34035451dee3e71b74d99344917`; retained as historical evidence only. Debug-only; not production-signed.
 
 
 ## Candidate refresh — Run #338 — 4 December 2026
 
-The current validated candidate is Run #338 (`47297153758`), tested on exact source SHA `ecdb2194657d15e2d336fdf6df6e0d1819e8781a`. All 19 substantive Android Gate 0 stages passed, including locale fallback and toggle regressions. Artifact `15821084982`, 28,414,289 bytes; archive SHA-256 `dbdf3ed2d0b61b5f41759afbf64616d0d24cb216847e3a036c92c9eb35f1f047`; APK SHA-256 `faa2e26626c39c6d3915eab69dc2ff2575460fbdb97ddf153b571b7cc86085c1`; expires 11 December 2026. Debug validation APK only; not production-signed. This supersedes the Run #336 candidate reference above. The owner’s single 24:00 IST physical acceptance remains pending.
+Superseded candidate: Run #338 (`47297153758`) on SHA `ecdb2194657d15e2d336fdf6df6e0d1819e8781a`; retained as historical evidence only. Debug-only; not production-signed.
+
+
+## Latest validated candidate — Run #343 — 4 December 2026
+
+Run #343 (`47306079587`) passed all 19 substantive Android Gate 0 stages on exact SHA `f95643f1bbd20ccf4959a383ef97b23db275d199`. Artifact `15826177234`, 28,414,678 bytes; archive SHA-256 `6ba0f8f08d8a3b0fd46862c79964c5160a109aa848332c5fcce8e10ef83730e4`; expires 11 December 2026. Debug validation APK only; not production-signed. This supersedes prior Run #336/#338 candidate references. The owner's single 24:00 IST physical acceptance remains pending; any later source or documentation commit requires its own full workflow before it becomes the latest acceptance candidate.

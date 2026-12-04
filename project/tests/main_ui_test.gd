@@ -26,6 +26,8 @@ func _run_tests() -> void:
 	await process_frame
 	var world_fx: Node = main.get("world_fx")
 	_expect(is_instance_valid(world_fx) and world_fx.process_mode == Node.PROCESS_MODE_PAUSABLE, "world ambience and transient effects pause with gameplay simulation")
+	var audio_manager: Node = main.get("audio_manager")
+	_expect(is_instance_valid(audio_manager) and audio_manager.process_mode == Node.PROCESS_MODE_PAUSABLE, "regional audio manager pauses with gameplay simulation")
 	_expect(str(main.get("localization").current_locale) == "en-IN", "unsupported saved locale falls back to English")
 	_expect(str(main.get("joystick_side")) == "left", "unsupported saved joystick side falls back to left")
 	_expect(bool(main.get("audio_enabled")), "malformed non-boolean saved audio setting safely defaults to enabled")
@@ -174,6 +176,12 @@ func _run_tests() -> void:
 	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "window focus loss recenters the joystick")
 	joystick.call("_input", owner_touch)
 	get_root().get_tree().paused = true
+	_expect(main.can_process(), "main input controller remains processable while the scene tree is paused")
+	_expect(not world_fx.can_process(), "world effects stop processing while the scene tree is paused")
+	_expect(not audio_manager.can_process(), "regional audio manager stops processing while the scene tree is paused")
+	var music_player: AudioStreamPlayer = audio_manager.get("music_player")
+	var effects_player: AudioStreamPlayer = audio_manager.get("effects_player")
+	_expect(not music_player.can_process() and not effects_player.can_process(), "regional music and sound effects inherit pause state")
 	var paused_drag := InputEventScreenDrag.new()
 	paused_drag.index = 11
 	paused_drag.position = touch_right + Vector2(20.0, 0.0)
