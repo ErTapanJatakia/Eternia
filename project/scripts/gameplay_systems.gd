@@ -70,6 +70,10 @@ func _spawn_enemies() -> void:
 
 
 func update_world(player_position: Vector2, delta: float) -> bool:
+	# Reject invalid frame input before it can poison cooldowns, enemy timers or
+	# positions. A paused/zero-length frame is a no-op, not a simulation tick.
+	if not is_finite(delta) or delta <= 0.0 or not is_finite(player_position.x) or not is_finite(player_position.y):
+		return false
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	var defeated_player := false
 	for i in range(enemies.size()):
