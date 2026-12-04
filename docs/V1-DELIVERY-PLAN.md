@@ -1365,3 +1365,27 @@ Artifact `eternia-gate0-debug-apk`, ID `15807410157`, size 28,382,379 bytes; arc
 | 173 | Re-run the complete Android gate on the PR head after Node.js 24 action migration; verify manifest and artifact integrity | Passed Run #250 on exact SHA `685cd86fb26781585899f6bab74f809cc6b74ac1`; all 18 substantive stages successful |
 
 PR #8 remains open and unmerged pending the one comprehensive physical acceptance at **24:00 IST on 4 December 2026**, defect remediation if needed, and final full Android validation.
+
+
+## Latest full Android Gate 0 validation — Run #256 — 4 December 2026
+
+Run #256 (`47263865630`) completed successfully against exact PR source SHA `85fb5b79dc7eb7e504472ad23827d26441669b00`. All 18 substantive stages passed, including project import/startup, save recovery and legacy compatibility, progression tuple integrity, gameplay state/bounds, responsive controls and modal overlays, English/Russian localization, offline/privacy policy, Android debug APK export, manifest audit and artifact upload.
+
+This run validates the correction to the responsive UI test fixture: the window-focus notification constant is now explicitly qualified as `Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT`. The existing joystick reset implementation clears both touch and mouse ownership, resets the knob, emits a zero direction and requests redraw. The responsive UI regression stage passed on this exact source SHA.
+
+Artifact `eternia-gate0-debug-apk`, ID `15806634759`, size 28,385,087 bytes; archive SHA-256 `38f121cc386d3d9cc69901c94d2868bdda36545e79115a932fabf5f166ccc6da`; expires 11 December 2026. This is a CI validation debug APK, not a production-signed release.
+
+- [Run #256](https://github.com/ErTapanJatakia/Eternia/actions/runs/47263865630)
+- [Run #256 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47263865630/artifacts/15806634759)
+
+### Integration milestones 174–176
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 174 | Multi-touch joystick ownership and pointer-release regression | Passed Run #252 on exact SHA `6d932d90e83fe21f0975b143e3f881b2cab53a8b` |
+| 175 | Clear stale joystick ownership on reset; verify fresh pointer reacquisition | Implementation present in `joystick.gd`; full Android gate passed Run #256 on exact SHA `85fb5b79dc7eb7e504472ad23827d26441669b00` |
+| 176 | Correct the UI test's window-focus notification constant reference | Passed Run #256 on exact SHA `85fb5b79dc7eb7e504472ad23827d26441669b00`; all 18 substantive stages successful |
+
+Run #255 (`47263096232`) failed at the responsive UI test fixture because the notification constant was unqualified; it did not reach Android export. The fixture correction was committed as `85fb5b79` and validated by the successful full Run #256. This distinction is retained in the CI history; Run #255 is not represented as a passing run.
+
+The latest completed full Android validation is Run #256. PR #8 remains open and unmerged pending the owner's single comprehensive physical phone/tablet acceptance at **24:00 IST on 4 December 2026**, remediation of any reported defects, and final full Android validation on the final candidate.
