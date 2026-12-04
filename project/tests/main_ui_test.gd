@@ -127,6 +127,10 @@ func _run_tests() -> void:
 	_expect(is_equal_approx(compact_world_scale.y, expected_fit_scale), "compact world uses the same aspect-preserving scale on Y")
 	_expect(is_equal_approx(compact_main.position.x, (915.0 - 1280.0 * expected_fit_scale) * 0.5), "compact world is horizontally centered within letterbox space")
 	_expect(is_equal_approx(compact_main.position.y, 0.0), "compact world fills compact viewport height without vertical cropping")
+	var compact_gate_screen_x := compact_main.position.x + 1120.0 * compact_world_scale.x
+	_expect(compact_gate_screen_x >= 0.0 and compact_gate_screen_x <= phone_size.x, "eastern progression gate remains visible inside compact viewport letterboxing")
+	var compact_world_right_edge := compact_main.position.x + 1280.0 * compact_world_scale.x
+	_expect(compact_world_right_edge <= phone_size.x, "complete world right edge remains inside compact viewport")
 	var compact_player: Node2D = compact_main.get("player")
 	compact_player.position = Vector2(5000.0, 5000.0)
 	compact_player.call("clamp_to_world_bounds")
