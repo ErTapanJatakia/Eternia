@@ -22,6 +22,9 @@ func play_action(action: String, duration: float = 0.24) -> void:
 	queue_redraw()
 
 func _process(delta: float) -> void:
+	# Reject invalid or paused frame input before changing animation or movement state.
+	if not is_finite(delta) or delta <= 0.0:
+		return
 	animation_clock += delta
 	var direction := Vector2(
 		float(Input.is_action_pressed("move_right")) - float(Input.is_action_pressed("move_left")),
