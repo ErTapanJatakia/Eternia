@@ -608,7 +608,7 @@ func _interact() -> void:
 func _attack() -> void:
 	if not world_active or paused:
 		return
-	var level_before := gameplay.level
+	var level_before: int = int(gameplay.level)
 	var result: Dictionary = gameplay.attack(player.position)
 	player.call("play_action", "attack")
 	audio_manager.play_effect("attack")
