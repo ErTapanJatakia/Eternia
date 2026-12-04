@@ -1077,3 +1077,23 @@ Latest source/test sequence:
 - `6eb903a88c9bf9e8e2a230941f2eae69d97cbdb0` — compact-viewport scale regression assertions.
 
 PR #8 remains open and unmerged. Run #222 still tests the earlier commit `24a7851`; it does not validate these later changes. The latest completed passing full Android workflow remains Run #218 on `99050c5`. A fresh full workflow on the latest code is required before merging.
+## Whole-world compact viewport alignment — supersedes background-only scaling — 4 December 2026
+
+Review of the simulation coordinate model showed that scaling only the regional background was insufficient: player/enemy positions, shards, guide and gate are authored in canonical 1280×720 coordinates. A compact viewport could clip world entities and make the eastern gate unreachable if the player were clamped to physical viewport dimensions. The implementation now applies one transform at the world-root Node2D, leaving the CanvasLayer HUD independent:
+
+| Deliverable | Status / evidence |
+|---|---|
+| World-root viewport transform | Implemented in `bc7e21bf705b4baf628e19c365620b6bac2d4eef`; derives X/Y scale from viewport dimensions and applies it to all world drawing and child entities |
+| Canonical player movement bounds | Implemented in `6b8b79117b6febde8a11909a3cce023897754db5`; player remains clamped to 28–1252 X and 155–692 Y in design coordinates |
+| Compact viewport regression | Implemented in `e9d1350eb9b1cbff2696c6c3bf87a68c35313d89`; checks 915×412 root scale and canonical player boundary behaviour |
+| HUD isolation | CanvasLayer remains outside the Node2D world transform; responsive UI layout remains governed by `_layout_interface()` |
+
+The earlier background-only scaling helper and its assertions were superseded by this world-root implementation. The renderer error guard remains active in the Android UI test. These changes are pending a fresh workflow; prior Run #222 did not test them and did not reach Android export.
+
+Current source/test sequence after the polygon coordinate correction:
+- `0c399abba1102043b5579e18d8c01413bedcc8d3` — intermediate viewport-derived background scale; superseded by whole-world transform.
+- `bc7e21bf705b4baf628e19c365620b6bac2d4eef` — single world-root transform for the canonical coordinate space.
+- `6b8b79117b6febde8a11909a3cce023897754db5` — canonical player world bounds.
+- `e9d1350eb9b1cbff2696c6c3bf87a68c35313d89` — compact viewport and player-bound regression coverage.
+
+PR #8 remains open and unmerged. The latest completed passing full Android workflow remains Run #218 on `99050c5`; Run #222 failed at the UI rendering gate on its earlier source. A new full Android workflow must validate the current branch head before merge.
