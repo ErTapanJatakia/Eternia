@@ -1,5 +1,7 @@
 extends Node2D
 
+const WORLD_WIDTH := 1280.0
+const WORLD_HEIGHT := 720.0
 const WORLD_MARGIN := 28.0
 const WORLD_TOP_BOUND := 155.0
 
@@ -8,9 +10,9 @@ var virtual_direction := Vector2.ZERO
 
 
 func clamp_to_world_bounds() -> void:
-	var viewport_bounds := get_viewport_rect().size
-	position.x = clampf(position.x, WORLD_MARGIN, viewport_bounds.x - WORLD_MARGIN)
-	position.y = clampf(position.y, WORLD_TOP_BOUND, viewport_bounds.y - WORLD_MARGIN)
+	# Player coordinates remain in canonical world space; the parent world root handles viewport scaling.
+	position.x = clampf(position.x, WORLD_MARGIN, WORLD_WIDTH - WORLD_MARGIN)
+	position.y = clampf(position.y, WORLD_TOP_BOUND, WORLD_HEIGHT - WORLD_MARGIN)
 
 
 func _process(delta: float) -> void:
