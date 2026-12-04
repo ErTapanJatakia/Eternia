@@ -393,7 +393,8 @@ func _run_tests() -> void:
 	_expect(player.virtual_direction == Vector2.RIGHT, "active joystick direction reaches the player")
 	var movement_origin := player.position
 	player.virtual_direction = Vector2(1.0, 1.0)
-	player.call("_process", 1.0)
+	for _frame in range(4):
+		player.call("_process", 0.25)
 	_expect(is_equal_approx(player.position.distance_to(movement_origin), 250.0), "diagonal virtual movement is normalized to the configured player speed")
 	player.virtual_direction = Vector2.ZERO
 	player.position = movement_origin
