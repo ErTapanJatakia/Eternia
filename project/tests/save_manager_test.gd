@@ -173,6 +173,19 @@ func _run_tests() -> void:
 	var coordinate_recovery := SAVE_MANAGER.load_game()
 	_expect(float(coordinate_recovery.get("player_position", {}).get("x", -1.0)) == 77.0, "nonnumeric coordinates are rejected and valid backup is used")
 
+	# Envelope timestamps are optional for legacy saves, but malformed values must
+	# not be silently accepted as trusted save metadata.
+	for invalid_timestamp in ["yesterday", -1, true]:
+		_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(78.0, ["shard_04"]))), "valid backup for malformed timestamp fixture written")
+		var timestamp_payload := _valid_payload(1.0, [])
+		timestamp_payload["saved_at_unix"] = invalid_timestamp
+		_expect(_write_text(SAVE_PATH, JSON.stringify(timestamp_payload)), "malformed timestamp primary fixture written")
+		var timestamp_recovery := SAVE_MANAGER.load_game()
+		_expect(float(timestamp_recovery.get("player_position", {}).get("x", -1.0)) == 78.0, "invalid saved_at_unix value is rejected and valid backup is recovered: " + str(invalid_timestamp))
+		_expect(SAVE_MANAGER._is_number(SAVE_MANAGER._read_valid_payload(BACKUP_PATH).get("saved_at_unix", 0)), "timestamp recovery leaves the valid backup readable")
+	_expect(_write_text(SAVE_PATH, JSON.stringify(_valid_payload(79.0, ["shard_04"]))), "timestamp-absent legacy-compatible primary fixture written")
+	_expect(float(SAVE_MANAGER.load_game().get("player_position", {}).get("x", -1.0)) == 79.0, "save envelopes without an optional timestamp remain backward compatible")
+
 	_expect(_write_text(BACKUP_PATH, JSON.stringify(_valid_payload(88.0, ["shard_04"]))), "valid backup for malformed-shard test written")
 	_expect(_write_text(SAVE_PATH, JSON.stringify({
 		"schema_version": 2,

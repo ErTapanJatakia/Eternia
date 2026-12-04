@@ -136,6 +136,12 @@ static func _read_valid_payload(path: String) -> Dictionary:
 	var version := int(version_number)
 	if version < 1 or version > SAVE_VERSION:
 		return {}
+	# The timestamp is optional for legacy/test fixtures, but if present it must
+	# retain the numeric epoch type written by this save manager.
+	if payload.has("saved_at_unix"):
+		var saved_at_value: Variant = payload.saved_at_unix
+		if not _is_number(saved_at_value) or float(saved_at_value) < 0.0:
+			return {}
 	var position_data: Variant = payload.get("player_position", {})
 	var shard_data: Variant = payload.get("collected_shards", [])
 	if not (position_data is Dictionary) or not (shard_data is Array):
