@@ -1317,3 +1317,32 @@ Run #248 artifact `eternia-gate0-debug-apk` is 28,382,378 bytes; archive SHA-256
 
 Run #248 reconfirmed package `com.eternia.game`, min SDK 24, target SDK 36, Android game classification, landscape orientation, exported launcher alias, MAIN/LAUNCHER intent, launcher icon resource and absence of INTERNET permission. The single owner physical acceptance remains scheduled for 24:00 IST; PR #8 remains open and unmerged until acceptance, defect closure and final candidate validation.
 
+
+
+## Latest candidate and CI action-runtime verification — 4 December 2026
+
+**Current PR head at this register update:** `1a214e007332a94797875efd51a10c0dd3bbe005`.
+
+Full Android Gate 0 Run #249 (`47259772177`) completed successfully against that exact SHA after updating the workflow to Node.js 24-compatible action majors:
+
+- `actions/checkout@v7`
+- `actions/setup-java@v6`
+- `android-actions/setup-android@v4`
+- `actions/upload-artifact@v6`
+
+All 18 substantive stages passed, including Godot import/startup, save recovery and progression tuple integrity, gameplay state/bounds, responsive UI/modal overlays, English/Russian localization, offline/privacy policy, Android debug APK export, manifest audit and artifact upload. Java remains Temurin 17; Android SDK package selection and artifact retention were not changed.
+
+Run #249 reconfirmed package `com.eternia.game`, min SDK 24, target SDK 36, Android game classification, landscape orientation, exported Godot launcher alias, MAIN/LAUNCHER intent, launcher icon resource and no INTERNET permission. Its job log contains no Node.js 20 deprecation warning and no `punycode` / `url.parse()` dependency deprecation warnings.
+
+Artifact `eternia-gate0-debug-apk`, ID `15804934854`, size 28,382,382 bytes; artifact archive SHA-256 `86fa99d2e5615e837b0181ee6f74c15c2c7d1372f4a654dd1a5c1b9ded5f2ce6`; APK SHA-256 `06e22bb809972be29aa9102efe9630156c7cbff2dfb54654a1509cb8edb74b2e`; expires 11 December 2026. This remains a CI validation debug APK, not the final RuStore production release.
+
+- [Run #249](https://github.com/ErTapanJatakia/Eternia/actions/runs/47259772177)
+- [Run #249 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47259772177/artifacts/15804934854)
+
+### Integration milestone 172
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 172 | Upgrade Android Gate 0 actions to Node.js 24-compatible majors and verify the complete workflow | Passed Run #249 on exact source SHA `1a214e007332a94797875efd51a10c0dd3bbe005`; all 18 stages successful, no prior Node.js 20/dependency deprecation warnings observed |
+
+PR #8 remains open and unmerged pending the owner's one comprehensive physical phone/tablet acceptance at **24:00 IST on 4 December 2026**, closure of any defects reported, and final full Android validation on the final candidate.
