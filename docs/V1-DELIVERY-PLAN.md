@@ -1021,3 +1021,19 @@ The Run #218 job log also exposed a renderer error in the compact SubViewport UI
 The new workflow log guard captures the UI test output and rejects `ERROR: Invalid polygon data`, `SCRIPT ERROR:` or `Parse Error:`. This prevents the previously observed renderer failure from being silently accepted by a green job.
 
 Run #219 (`47238236657`) started on `e78f9199c1179e9827badfd9244dcbe426d21242`, adding the exact level-99 save/load round-trip regression. It predates milestones 144–145 and cannot validate the rendering fix or log guard. A fresh workflow on the later runtime/workflow commit is required; do not attribute those fixes to Run #219.
+
+## Regression follow-up — Run #219 and round-trip assertion correction — 4 December 2026
+
+Run #219 (`47238236657`) completed with failure on test commit `e78f9199c1179e9827badfd9244dcbe426d21242`. The failure was isolated to the new test's direct whole-dictionary equality assertion after JSON save/load: the semantic save validator accepted the runtime-generated capped state, but serialized numeric representation made strict Variant/Dictionary equality too brittle. No evidence from this failure indicates a save write or validator rejection.
+
+The assertion has been replaced in `24a7851c7e659bc4635188504d4cb5f004dadd68` with explicit semantic comparisons for progression fields, all three inventory counters, enemy count, enemy health/alive flags and approximate enemy coordinates. The new round-trip test therefore checks persisted gameplay meaning rather than serialization representation.
+
+| # | Milestone | Status |
+|---:|---|---|
+| 142 | Runtime-generated level-99 state accepted by semantic save validation | Passed Run #218 |
+| 143 | Save/load round-trip preserves terminal progression, inventory and enemy state | Corrected semantic assertion committed in `24a7851`; pending fresh CI |
+| 144 | Scale regional environment geometry to compact viewport | Implemented in `a6459a3`; pending fresh CI |
+| 145 | Fail UI workflow on polygon triangulation/script/parse errors | Implemented in `e504336`; pending fresh CI |
+| 146 | Replace brittle serialized-dictionary equality with field-aware progression round-trip comparison | Implemented in `24a7851`; pending fresh CI |
+
+Run #218 remains the latest completed passing full Android workflow. Run #219 is a recorded failed test run and must remain visible in the validation history. The next successful full workflow must include the later commits to validate milestones 143–146 together.
