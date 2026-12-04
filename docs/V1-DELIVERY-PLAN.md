@@ -1501,3 +1501,21 @@ Artifact `eternia-gate0-debug-apk`, ID `15811061078`, size 28,403,761 bytes; arc
 | 199 | Re-run complete Android Gate 0 on the guide-interaction candidate | Passed Run #285; all 19 substantive stages and artifact upload successful |
 
 PR #8 remains open and unmerged. The latest exact PR head `fd49f56f20ac8dd23f19df1b766d75f69e47200e` has a complete passing Android Gate 0. The single comprehensive phone/tablet physical acceptance remains scheduled for **24:00 IST on 4 December 2026**; any resulting defects must be remediated and the final candidate revalidated before merge.
+
+
+## Latest creative integration and Android validation — Run #288 — 4 December 2026
+
+- Run #288 (`47275372194`) completed successfully on exact source SHA `949cd146320e9113ef738bf6e5203de9dc478171`. All 19 substantive Android Gate 0 stages passed, including Godot import/startup, save recovery and progression integrity, gameplay validation/bounds, responsive UI/modal tests, creative integration, English/Russian localization, offline/privacy checks, Android debug export, APK manifest audit and artifact upload.
+- Artifact `15812719666`, 28,404,260 bytes; archive SHA-256 `c4243556b095f1c81aeff82572e86bad54e76fecd2a0e1c00e70f560cf84abf7`; expires 11 December 2026. Debug validation APK only; not production-signed.
+- [Run #288](https://github.com/ErTapanJatakia/Eternia/actions/runs/47275372194) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47275372194/artifacts/15812719666).
+- Milestones 201–203: timed regional guide greeting gestures, cadence/idle/regional-variation regression, and full Android validation. All passed on the exact SHA above.
+
+## Gameplay simulation input hardening — 4 December 2026
+
+Static review found that the public gameplay tick accepted negative, zero, or non-finite frame deltas and non-finite player coordinates. While ordinary engine frame deltas are finite and positive, malformed values supplied by a future caller or regression fixture could corrupt cooldown/timer state. The simulation now fails closed before mutating state when the frame delta is non-finite or non-positive, or the player coordinates are non-finite. Regression coverage verifies negative, zero, NaN delta and NaN player coordinate rejection, plus unchanged cooldown and enemy positions.
+
+- `1b794d86a8041647c188ec09b1db8520625be713` — gameplay frame-input guard.
+- `25fbc596f89b7e273473336538b17e930ed6036b` — invalid-frame regression tests.
+- Milestones 204–205 are implemented; full Android validation on this newer head is pending. Do not attribute Run #288 to these later commits.
+
+PR #8 remains open and unmerged pending a fresh full Android Gate 0 on the current head and the owner's single comprehensive physical acceptance at 24:00 IST on 4 December 2026, plus defect closure and final release preparation.
