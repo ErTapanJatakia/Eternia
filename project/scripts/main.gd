@@ -746,13 +746,18 @@ func _exit_tree() -> void:
 
 
 func _world_viewport_scale(viewport_size: Vector2) -> Vector2:
-	return Vector2(maxf(viewport_size.x, 1.0) / 1280.0, maxf(viewport_size.y, 1.0) / 720.0)
+	# Preserve the authored world's aspect ratio; letterbox unused horizontal space
+	# instead of stretching characters, circles and polygon details on ultrawide phones.
+	var fit_scale := minf(maxf(viewport_size.x, 1.0) / 1280.0, maxf(viewport_size.y, 1.0) / 720.0)
+	return Vector2.ONE * fit_scale
 
 
 func _layout_world() -> void:
-	# All simulation and world drawing stay in the canonical 1280x720 space.
-	# Scale the Node2D world root once; the CanvasLayer HUD is not transformed.
-	scale = _world_viewport_scale(get_viewport_rect().size)
+	# All simulation and world drawing stay in canonical 1280x720 space.
+	# Fit and center the complete world; CanvasLayer HUD remains viewport-relative.
+	var viewport_size := get_viewport_rect().size
+	scale = _world_viewport_scale(viewport_size)
+	position = (viewport_size - Vector2(1280.0, 720.0) * scale) * 0.5
 	queue_redraw()
 
 
