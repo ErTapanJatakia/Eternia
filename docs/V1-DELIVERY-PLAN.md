@@ -1565,3 +1565,17 @@ Artifact eternia-gate0-debug-apk, ID 15813253604, size 28,405,658 bytes; archive
 | 207 | Verify malformed attack/interaction coordinates cannot mutate cooldown, enemy health, quest or region | Passed Run #294 gameplay validation stage |
 
 Run #294 supersedes the prior pending status for milestones 206–207. The next full-gate validation must still be repeated after any subsequent source changes; physical acceptance remains reserved for the agreed 2400H IST checkpoint.
+
+
+## World-effects input hardening — 4 December 2026
+
+Extended the invalid-frame and coordinate protections to the animated world-effects layer. The renderer now ignores non-finite or non-positive frame deltas before updating its animation clock or transient-effect ages. `trigger_effect()` rejects non-finite coordinates before adding an effect. Creative integration regressions verify that NaN/negative frame deltas leave the animation clock and effect age unchanged, and infinite/NaN effect coordinates do not add entries.
+
+- e50226e6c64411faef3012b5b4ba72f8a199e643 — guard world-effects updates and effect creation.
+- a2e1c00d363dcd0e20f51f3d70822d17de1dc4e0 — add creative integration regressions for invalid world-effects inputs.
+- Milestones 208–209 implemented; full Android CI pending.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 208 | Reject non-finite/non-positive world-effects frame deltas and non-finite effect coordinates | Implemented in e50226e; CI pending |
+| 209 | Verify invalid effects input leaves animation clock/effect ages intact and creates no malformed effect | Implemented in a2e1c00; CI pending |
