@@ -1037,3 +1037,25 @@ The assertion has been replaced in `24a7851c7e659bc4635188504d4cb5f004dadd68` wi
 | 146 | Replace brittle serialized-dictionary equality with field-aware progression round-trip comparison | Implemented in `24a7851`; pending fresh CI |
 
 Run #218 remains the latest completed passing full Android workflow. Run #219 is a recorded failed test run and must remain visible in the validation history. The next successful full workflow must include the later commits to validate milestones 143–146 together.
+
+## CI failure analysis and polygon coordinate correction — 4 December 2026
+
+| Run | Commit | Result | Root cause |
+|---|---|---|---|
+| #219 | `e78f919` | Failed | Initial round-trip regression used strict whole-dictionary equality after JSON serialization |
+| #220 | `a6459a3` | Cancelled | Superseded by the next push under the branch concurrency group |
+| #221 | `e504336` | Failed | This run still contained the pre-correction save-manager assertion from its tested commit; it is not evidence against the later semantic comparator |
+| #222 | `24a7851` | Failed | Save-manager and gameplay tests passed; the strengthened UI log guard correctly failed on two remaining polygon triangulation errors in `_draw_region_environment()` at `main.gd:771` |
+
+Run #222 established that the first viewport scaling change was incomplete. Although the canvas was scaled from 1280×720 design space to the current viewport, several polygon vertices still used `bounds.x` (the compact viewport width) as if it were a design-space coordinate. That mixed coordinate systems and produced invalid polygon geometry.
+
+Commit `5baba38d87510d0348ea3a24484d02cc1428900f` replaces every `bounds.x` and `bounds.y` reference inside `_draw_region_environment()` with the corresponding fixed design-space edge (1280 and 720). The routine has no remaining viewport-bound references in its authored environment geometry, and its canvas transform is restored before subsequent drawing.
+
+| # | Milestone | Status |
+|---:|---|---|
+| 143 | Terminal progression save/load semantic round-trip | Save-manager test passed in Run #222 |
+| 144 | Scale regional environment geometry to compact viewport | Initial scaling incomplete; coordinate-space correction committed in `5baba38`; pending full Android validation |
+| 145 | Fail UI workflow on polygon triangulation/script/parse errors | Guard is working as intended; it exposed the remaining polygon defect in Run #222 |
+| 146 | Compare persisted progression state semantically | Test passed in Run #222 |
+
+The latest completed passing full Android workflow remains Run #218 on `99050c5`. Run #222 did not reach Android export because the UI gate correctly stopped the workflow. The new source commit `5baba38` requires a fresh full workflow before any claim of recovery. No production or physical-device acceptance is inferred from these CI runs.
