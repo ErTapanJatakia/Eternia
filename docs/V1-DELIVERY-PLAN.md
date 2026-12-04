@@ -1006,3 +1006,18 @@ The latest completed full Android run remains Run #217 (`47236458218`) on `e2c95
 ## Check-run snapshot update — Run #218 — 4 December 2026
 
 GitHub Actions created Run #218 (`47237753142`) for commit `99050c5042a9c5b43d64c008ac314a8f23de8421` at 00:39:07Z. The run was reported `in_progress` at the latest status check. This run includes milestone 142's runtime-to-save-validator regression, but it does not include the later save/load round-trip test commit `e78f9199c1179e9827badfd9244dcbe426d21242`, authored at 00:39:42Z. The latest PR head is documentation commit `d19dbb414e868cfbe58fdc2ba598c45885627f2b`, authored at 00:40:16Z. No run for `e78f919` or `d19dbb4` was visible in the Actions run list at this check. Do not attribute either later commit to Run #218. Run #217 remains the latest completed passing full Android workflow.
+
+## Rendering defect remediation — milestones 144–145 — 4 December 2026
+
+Run #218 (`47237753142`) completed successfully on `99050c5042a9c5b43d64c008ac314a8f23de8421`. It executed the milestone-142 runtime-to-save-validator regression and completed all Android export and manifest checks. Artifact `15789547668`, 28,375,970 bytes; uploaded archive SHA-256 `2527332c327f9fae9fcc5b0e7de935dc19af1f1286888f96462d173f106a5988`; expires 11 December 2026. Debug validation artifact only.
+
+The Run #218 job log also exposed a renderer error in the compact SubViewport UI test: `Invalid polygon data, triangulation failed` at `main.gd:767` while drawing the Verdant Reach trail. The workflow had not treated that renderer error as a failure, so the run was green despite the visual defect.
+
+| # | Milestone | Status |
+|---:|---|---|
+| 144 | Scale all authored regional environment geometry from its 1280×720 design space to the current viewport and restore the canvas transform before HUD/grid/entity drawing | Implemented in `a6459a38b1bb5759e7ed1fa46bf065af0884836e`; pending full Android validation |
+| 145 | Make the Android UI regression step fail on Godot polygon triangulation errors, script errors or parse errors | Implemented in `e5043362532a89b686dd3a06b22701d9a2d701fe`; pending full Android validation |
+
+The new workflow log guard captures the UI test output and rejects `ERROR: Invalid polygon data`, `SCRIPT ERROR:` or `Parse Error:`. This prevents the previously observed renderer failure from being silently accepted by a green job.
+
+Run #219 (`47238236657`) started on `e78f9199c1179e9827badfd9244dcbe426d21242`, adding the exact level-99 save/load round-trip regression. It predates milestones 144–145 and cannot validate the rendering fix or log guard. A fresh workflow on the later runtime/workflow commit is required; do not attribute those fixes to Run #219.
