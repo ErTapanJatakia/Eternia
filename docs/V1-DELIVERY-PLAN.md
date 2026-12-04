@@ -1692,3 +1692,19 @@ Run #312 (`47279642576`) passed all 19 substantive stages on exact PR-head SHA `
 | 218 | Verify NaN virtual movement input preserves position and animation clock | Passed Run #312 creative integration stage |
 
 Run #312 validates the exact current player-controller candidate. This evidence refresh commit itself requires a new full workflow; do not attribute Run #312 to the following documentation-only commit. PR #8 remains open and unmerged pending the single comprehensive physical acceptance at 24:00 IST, any defect closure, and the final release gate.
+
+
+## Virtual joystick pointer-geometry hardening — 4 December 2026
+
+The virtual joystick now rejects non-finite pointer coordinates, non-finite/zero layout dimensions and non-finite pointer-vector lengths before division or direction emission. Invalid geometry resets pointer ownership and the knob to neutral. Valid large pointer offsets remain clamped to the configured joystick radius.
+
+- `6354c0d3eb8ee6fc81996e2334ee72fe7ce0750f` — validate pointer coordinates and joystick geometry.
+- `654d374dfde5358c0eb163ff9caafceb63734082` — test zero-sized controls, NaN pointer input and large finite pointer offsets.
+- Milestones 219–220 implemented; full Android Gate 0 validation pending.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 219 | Reject non-finite pointer coordinates and invalid joystick geometry before calculating direction | Implemented; CI pending |
+| 220 | Verify zero-size reset, NaN reset and finite radius clamping | Implemented; CI pending |
+
+Run #313 passed on exact documentation candidate SHA `b8618a860a135cbab2a202633635515bedb3f10c` (Run ID `47279915264`). Its debug validation artifact is `15814679309`, archive SHA-256 `e2a55f091b8f0c91d4ffeaf28bd26cbd4c09df1d12c5de1bc6a2768f3e7a5ebf`. The joystick commits above are newer than Run #313 and require a fresh full Android Gate 0.
