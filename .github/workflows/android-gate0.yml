@@ -169,6 +169,8 @@ jobs:
           "$aapt" dump xmltree "$apk" AndroidManifest.xml | tee "$manifest"
           grep -Fq "package: name='com.eternia.game'" "$badging"
           grep -Fq "application-label:'ETERNIA'" "$badging"
+          grep -Fq "sdkVersion:'24'" "$badging"
+          grep -Fq "targetSdkVersion:'36'" "$badging"
           if ! grep -Fq 'android.intent.action.MAIN' "$manifest"; then
             echo "::error::Exported APK manifest has no MAIN launch intent."
             exit 1
