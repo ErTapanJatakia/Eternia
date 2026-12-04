@@ -925,4 +925,15 @@ The latest passing Android workflow remains Run #211 (`47167108741`) on gameplay
 
 | # | Milestone | Status |
 |---:|---|---|
-| 136 | Clamp active enemy pursuit to the same regional coordinate bounds used by save validation; add regression coverage for all four world edges | Implemented in `00387ddabac29aa625e454b41e484b9b9f9c2117`; boundary tests added in `fcc7a0d02fb01f9d6dd6a3dc29d44a439d718878`; full Android Run #213 is in progress, so validation is not yet claimed |
+| 136 | Clamp active enemy pursuit to the same regional coordinate bounds used by save validation; add regression coverage for all four world edges | Passed — gameplay fix `00387ddabac29aa625e454b41e484b9b9f9c2117` and four-edge tests `fcc7a0d02fb01f9d6dd6a3dc29d44a439d718878`; full Android Run #213 (`47233773550`) passed all 17 substantive stages and cleanup |
+
+
+## Run #213 — enemy pursuit boundary regression and full Android gate passed — 4 December 2026
+
+Run #213 (`47233773550`) completed successfully on gameplay/test commit `fcc7a0d02fb01f9d6dd6a3dc29d44a439d718878`. All 17 substantive Android workflow stages and post-job cleanup passed.
+
+The gameplay regression verifies pursuing enemies are clamped at the left, right, top and bottom regional world limits. This keeps live simulation coordinates consistent with the coordinate bounds already enforced by save validation.
+
+The full gate also passed project import, startup smoke test, save backup recovery/legacy compatibility, gameplay validation and bounds, responsive controls/modal overlays, English/Russian localization parity, offline/privacy policy, Android debug APK export, manifest audit and artifact upload.
+
+Artifact `15788610227`, size 28,374,691 bytes; archive SHA-256 `5940b438a813481290ac4a125a53d7b491ab4b83f29a4d236811d2ff48a3cc74`; expires 11 December 2026. Debug validation APK only; not production-signed. The available artifact metadata exposes the archive digest; no separate APK checksum is asserted here.
