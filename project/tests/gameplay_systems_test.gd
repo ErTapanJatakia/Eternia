@@ -188,7 +188,7 @@ func _run_tests() -> void:
 	level_cap_systems._add_xp(100000)
 	_expect(level_cap_systems.level == 99, "large XP awards stop progression at the supported level cap")
 	_expect(level_cap_systems.xp_to_next == 5000 and level_cap_systems.xp < level_cap_systems.xp_to_next, "level-cap XP remains below the canonical save threshold")
-	var capped_xp_before := level_cap_systems.xp
+	var capped_xp_before: int = int(level_cap_systems.xp)
 	level_cap_systems._add_xp(1000)
 	_expect(level_cap_systems.level == 99 and level_cap_systems.xp == capped_xp_before, "additional XP cannot overflow the level cap")
 
