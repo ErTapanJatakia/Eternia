@@ -40,7 +40,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-014 | NPCs and interaction system | Five regional guides integrated; richer behaviour pending | Localized guide identities and proximity interaction are implemented; schedules, advanced behaviours and NPC animation remain |
 | E-015 | Dialogue and narrative system | 15 localized regional dialogue variants per language integrated; branching pending | Each region has introduction, hunt reminder and completion dialogue; choices and branching narrative remain |
 | E-016 | Combat mechanics | Core melee combat, range, cooldown, damage and armour mitigation integrated | Gameplay regression covers attack cadence, damage, defeat rewards and equipment effects; animation/balance polish remains |
-| E-017 | Enemy behaviours and encounters | Three-enemy regional encounters and pursuit/contact damage integrated | Aggro range, idle behaviour, cooldown recovery, regional rewards and respawn covered by automated tests; distinct archetypes/advanced AI remain |
+| E-017 | Enemy behaviours and encounters | Three-enemy regional encounters and pursuit/contact damage integrated; pursuit is now clamped to regional world bounds (Run #213 validation pending) | Aggro range, idle behaviour, cooldown recovery, regional rewards, respawn and four-direction pursuit-boundary regression coverage; distinct archetypes/advanced AI remain |
 | E-018 | Character progression and abilities | XP, levels, thresholds and level-up ration rewards integrated; abilities pending | Automated gameplay tests cover multiple level-ups and reward thresholds; ability unlocks remain |
 | E-019 | Inventory and equipment | Inventory/equipment UI physically accepted in PR #5; upgrade economy integrated | PR #5 9/9 acceptance; tiered weapon/armour costs, deductions, maximum tiers and effects covered by automated tests |
 | E-020 | Quests and objectives | Quest Journal UI accepted; regional quest loop integrated; richer chains pending | Journal UI accepted in PR #5; regional guide → hunt → gate progression and portal gating integrated; branching/multi-stage quests remain |
@@ -919,3 +919,10 @@ The latest passing Android workflow remains Run #211 (`47167108741`) on gameplay
 | # | Milestone | Status |
 |---:|---|---|
 | 135 | Align register evidence for landscape/game classification, localization, accessibility, privacy and packaged icon checks with the latest full passing Android run | Updated to Run #211 where that run executes the same regression and APK manifest gates; no new runtime code introduced |
+
+
+## Integration tracker update — milestone 136 — enemy pursuit world-boundary safety — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 136 | Clamp active enemy pursuit to the same regional coordinate bounds used by save validation; add regression coverage for all four world edges | Implemented in `00387ddabac29aa625e454b41e484b9b9f9c2117`; boundary tests added in `fcc7a0d02fb01f9d6dd6a3dc29d44a439d718878`; full Android Run #213 is in progress, so validation is not yet claimed |
