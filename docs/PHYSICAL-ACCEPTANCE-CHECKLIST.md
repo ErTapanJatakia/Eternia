@@ -2,7 +2,7 @@
 
 **Target session:** 24:00 IST, 4 December 2026  
 **Candidate:** PR #8 — `v1/regional-world-environments`  
-**Current code validation:** Run #211 passed all 17 substantive Android workflow stages and cleanup.  
+**Current code validation:** Run #236 passed the complete Android Gate 0 workflow on source/test commit `45a3e27a18f165a229674921dcfa2a2f4700b2c2`; the candidate debug APK artifact is listed below.  
 **Acceptance status:** Not yet owner-accepted. Automated CI is not a substitute for this device session.
 
 Perform one comprehensive phone/tablet session. Do not use a valuable existing save for destructive corruption tests; use a copied/test profile or controlled test data. Record Pass / Fail / Not applicable and a short note for each item. If any defect is found, leave PR #8 open, report the item number and observed behaviour, and engineering will fix and rerun the affected regression before merge.
@@ -86,7 +86,7 @@ Perform one comprehensive phone/tablet session. Do not use a valuable existing s
 |---|---|
 | Device model / Android version | |
 | Screen resolution / density | |
-| APK artifact / checksum | Run #211 artifact 15757241761; archive SHA-256 `58108742f9456903549212c85f66eff7690b6ed972235f6ff11157e69ce2295f`; APK SHA-256 `bf8d73ccad0da48033a209546e7672bf79bb0ca4138eacb5f5cbf5490eb69a61` |
+| APK artifact / checksum | Run #236 artifact 15794611378; archive SHA-256 `a569e11a9e6388758718450471f45edbd2fd6f85bd135c45c4e2dc9fb39af52e`; artifact expires 11 Dec 2026. Extracted APK SHA-256 is available in the artifact's `SHA256SUMS.txt`. |
 | Date/time (IST) | |
 | Passed items | |
 | Failed items | |
