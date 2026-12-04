@@ -17,6 +17,8 @@ const ENEMY_PALETTES := [
 ]
 
 func _process(delta: float) -> void:
+	if not is_finite(delta) or delta <= 0.0:
+		return
 	elapsed += delta
 	for index in range(transient_effects.size() - 1, -1, -1):
 		transient_effects[index]["age"] = float(transient_effects[index].get("age", 0.0)) + delta
@@ -25,6 +27,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func trigger_effect(point: Vector2, kind: String) -> void:
+	if not is_finite(point.x) or not is_finite(point.y):
+		return
 	transient_effects.append({"position": point, "kind": kind, "age": 0.0, "duration": 0.48})
 	queue_redraw()
 
