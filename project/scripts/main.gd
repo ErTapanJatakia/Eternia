@@ -743,6 +743,10 @@ func _exit_tree() -> void:
 
 
 
+func _region_environment_scale(bounds: Vector2) -> Vector2:
+	return Vector2(maxf(bounds.x, 1.0) / 1280.0, maxf(bounds.y, 1.0) / 720.0)
+
+
 func _draw_region_environment(bounds: Vector2) -> void:
 	var region_index: int = int(gameplay.region_index)
 	var verdant := Color(0.035, 0.105, 0.075)
@@ -753,7 +757,7 @@ func _draw_region_environment(bounds: Vector2) -> void:
 	var ground: Color = [verdant, frost, ashen, drowned, celestial][clampi(region_index, 0, 4)]
 	# Environment geometry is authored in the 1280x720 world coordinate space.
 	# Scale it as one canvas item so compact viewports cannot create self-intersecting polygons.
-	var environment_scale := Vector2(1280.0 / 1280.0, 720.0 / 720.0)
+	var environment_scale := _region_environment_scale(bounds)
 	draw_set_transform(Vector2.ZERO, 0.0, environment_scale)
 	draw_rect(Rect2(Vector2.ZERO, Vector2(1280.0, 720.0)), ground, true)
 
