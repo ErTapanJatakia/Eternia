@@ -156,7 +156,7 @@ func _run_tests() -> void:
 	_expect(int(joystick.get("_active_touch")) == -1, "application pause clears active touch ownership")
 	_expect(restored_player.virtual_direction == Vector2.ZERO, "application pause stops residual player movement")
 	joystick.call("_input", owner_touch)
-	joystick.call("_notification", NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	joystick.call("_notification", Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
 	_expect(int(joystick.get("_active_touch")) == -1, "window focus loss clears active touch ownership")
 	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "window focus loss recenters the joystick")
 	joystick.call("_input", owner_touch)
