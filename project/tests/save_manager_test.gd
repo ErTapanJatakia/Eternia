@@ -1,6 +1,7 @@
 extends SceneTree
 
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
+const GAMEPLAY := preload("res://scripts/gameplay_systems.gd")
 const SAVE_PATH := "user://eternia_save.json"
 const BACKUP_PATH := SAVE_PATH + ".bak"
 const TEMP_PATH := SAVE_PATH + ".tmp"
@@ -39,6 +40,23 @@ func _run_tests() -> void:
 		]
 	}
 	_expect(SAVE_MANAGER._is_valid_gameplay_state(canonical_progression_state), "canonical level-12 progression and consistent live/defeated enemies remain valid")
+
+	# Cross-module regression: the runtime's terminal level-99 state must be
+	# accepted by the save validator after a large XP award.
+	var capped_progression = GAMEPLAY.new()
+	capped_progression.level = 98
+	capped_progression.xp = 0
+	capped_progression.xp_to_next = 4950
+	capped_progression._add_xp(100000)
+	var capped_progression_state: Dictionary = capped_progression.to_dict()
+	_expect(capped_progression.level == 99 and capped_progression.xp_to_next == 5000, "large XP award produces the supported terminal level and threshold")
+	_expect(capped_progression.xp >= 0 and capped_progression.xp < capped_progression.xp_to_next, "terminal XP remains below the level-99 threshold")
+	_expect(SAVE_MANAGER._is_valid_gameplay_state(capped_progression_state), "runtime-generated level-99 state is accepted by semantic save validation")
+	capped_progression._add_xp(1000)
+	_expect(capped_progression.to_dict() == capped_progression_state, "additional XP cannot mutate the saveable terminal progression state")
+	var invalid_terminal_state: Dictionary = capped_progression_state.duplicate(true)
+	invalid_terminal_state["xp"] = invalid_terminal_state["xp_to_next"]
+	_expect(not SAVE_MANAGER._is_valid_gameplay_state(invalid_terminal_state), "semantic save validation rejects terminal XP at or above the threshold")
 	_expect(not SAVE_MANAGER.save_game(Vector2(INF, 200.0), [], {}), "save refuses infinite player coordinates")
 	_expect(not FileAccess.file_exists(SAVE_PATH), "rejected non-finite save does not create a primary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(100.0, 200.0), ["shard_00"], {"schema_version": 4}), "initial save succeeds")
