@@ -1104,3 +1104,14 @@ The compact SubViewport regression now iterates through all five region indices,
 - Test commit: `5a93cc6daaabde1a92e23e413dba415cee65bdd6`.
 - Scope: all five procedural regional environments at 915×412, shared world-root scale, canonical player bounds, and independent responsive HUD.
 - Status: committed; pending CI execution. The source-level assertions are not a substitute for a passing Godot render test.
+## Integration process tracker — milestones 147–151 — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 147 | Derive regional background scale from compact viewport dimensions | Implemented initially, then superseded; background-only scaling did not align entities or simulation bounds |
+| 148 | Apply one viewport transform to the canonical 1280×720 world root while keeping the CanvasLayer HUD independent | Implemented in `bc7e21bf705b4baf628e19c365620b6bac2d4eef`; pending CI |
+| 149 | Keep player movement clamping in canonical 1280×720 world coordinates so the gate remains reachable on compact screens | Implemented in `6b8b79117b6febde8a11909a3cce023897754db5`; pending CI |
+| 150 | Exercise all five regional environment renders at 915×412 and retain polygon/script/parse error rejection | Implemented in `5a93cc6daaabde1a92e23e413dba415cee65bdd6`; pending CI |
+| 151 | Update v1 delivery evidence and keep all validation claims tied to the exact tested SHA | Recorded in `ec51964eea48c8a7fba15461a19cfc87d8cde7ee`; pending workflow evidence |
+
+Milestones 148–150 are not marked passed until a full workflow executes the current code and test commits. The prior latest full pass is Run #218 on `99050c5`; Run #222 is the latest completed attempt and failed at the UI gate on older source.
