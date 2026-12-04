@@ -61,6 +61,10 @@ func _run() -> void:
 	root.add_child(fx)
 	await process_frame
 	_expect(fx.has_method("_draw"), "animated world art renderer is available")
+	fx.call("trigger_effect", Vector2(120, 140), "hit")
+	_expect((fx.get("transient_effects") as Array).size() == 1, "combat impact creates an animated visual effect")
+	fx.call("_process", 0.6)
+	_expect((fx.get("transient_effects") as Array).is_empty(), "transient visual effects expire and release their state")
 	audio.queue_free()
 	player.queue_free()
 	fx.queue_free()
