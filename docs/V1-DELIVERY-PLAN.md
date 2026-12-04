@@ -1153,3 +1153,7 @@ Source review found that the main scene requested a complete redraw on every act
 ### Redraw regression follow-up
 
 Static source review of milestone 153 caught a missing `queue_redraw()` statement in the enemy-movement branch before CI execution. The branch now explicitly queues a redraw when dictionary-backed enemy positions change; unchanged positions do not redraw. Corrective commit: `1b66bcb321a98e82b163b9504881e4e23ecbdbee`. The regression test remains in `4d8f780`. This fix is pending the first full workflow on the updated source.
+
+### Milestone 157 — compact viewport assertion type correction (4 December 2026)
+
+Run #235 (47244105178) reached the responsive UI test and caught two GDScript parse errors: inferred types could not be resolved for the derived compact gate and world-right-edge screen coordinates. This was a test-fixture typing issue, not a gameplay/runtime failure. Commit 45a3e27a18f165a229674921dcfa2a2f4700b2c2 now declares both derived values explicitly as float. A fresh full Android workflow is running as Run #236 (47244989893) against that exact SHA. Until it completes, the compact-world geometry, five-region render, redraw regression, Android export and manifest audit remain unvalidated on the current candidate. PR #8 remains open and unmerged.
