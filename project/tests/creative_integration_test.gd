@@ -30,6 +30,14 @@ func _run() -> void:
 	_expect(music.loop_mode == AudioStreamWAV.LOOP_FORWARD and music.loop_end > 0, "regional music is configured as a seamless loop")
 	var effect = audio.call("_make_tone", 440.0, 660.0, 0.1)
 	_expect(effect is AudioStreamWAV and effect.data.size() > 0, "sound effect waveform is generated offline")
+	var region_hashes: Array[PackedByteArray] = []
+	for region in range(5):
+		var regional_music: AudioStreamWAV = audio.call("_make_music", region)
+		region_hashes.append(regional_music.data)
+	_expect(region_hashes[0] != region_hashes[1] and region_hashes[1] != region_hashes[2] and region_hashes[2] != region_hashes[3] and region_hashes[3] != region_hashes[4], "each of the five regions has a distinct original music waveform")
+	for kind in ["attack", "hit", "interact", "collect", "portal", "level", "defeat"]:
+		audio.call("play_effect", kind)
+		_expect(audio.effects_player.stream is AudioStreamWAV, "sound event profile generates a playable waveform: " + kind)
 	audio.call("set_region", 2)
 	_expect(int(audio.get("current_region")) == 2, "audio manager selects the active regional soundscape")
 	audio.call("set_enabled", false)
