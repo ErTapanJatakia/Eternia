@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest source commit at this register refresh is `21b721b5d89e8c3fa3940ab65f2cfac0e8e3e6c6`. Full Android Gate 0 Run #246 (`47256639221`) passed on `c9285754260f03828ab5811539f3d8219e49fafc`; Run #247 (`47257778084`) passed on `fbfa596bd535fd921905e89b0bf171bbd215b8b5`; and Run #248 (`47259504267`) passed on `21b721b5d89e8c3fa3940ab65f2cfac0e8e3e6c6`. Each run completed the substantive Android regression, export and manifest audit. Run #248 is the latest full gate on the current PR head at this refresh. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no physical device acceptance is requested before then.
+**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; current PR head is `1fb9e2ee2447c22eef58ffc3804fa9286f31cd6e`. Full Android Gate 0 Run #257 (`47264163493`) passed all 18 substantive stages on that exact SHA, including source regression, Android debug export, APK manifest audit and artifact upload. Run #256 (`47263865630`) also passed on its exact tested SHA `85fb5b79dc7eb7e504472ad23827d26441669b00`. Run #257 is the latest completed full gate and validates the current PR head. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no interim physical device acceptance is requested.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -1389,3 +1389,24 @@ Artifact `eternia-gate0-debug-apk`, ID `15806634759`, size 28,385,087 bytes; arc
 Run #255 (`47263096232`) failed at the responsive UI test fixture because the notification constant was unqualified; it did not reach Android export. The fixture correction was committed as `85fb5b79` and validated by the successful full Run #256. This distinction is retained in the CI history; Run #255 is not represented as a passing run.
 
 The latest completed full Android validation is Run #256. PR #8 remains open and unmerged pending the owner's single comprehensive physical phone/tablet acceptance at **24:00 IST on 4 December 2026**, remediation of any reported defects, and final full Android validation on the final candidate.
+
+
+## Latest full Android Gate 0 validation — Run #257 — 4 December 2026
+
+Run #257 (`47264163493`) completed successfully on exact PR-head source SHA `1fb9e2ee2447c22eef58ffc3804fa9286f31cd6e`. All 18 substantive stages passed: checkout, Java 17, Android SDK/export components, Godot and matching templates, project import, startup/script-error guard, save recovery and legacy compatibility, progression tuple integrity, gameplay validation/bounds, responsive controls/modal overlays, English/Russian localization, offline/privacy policy, Android debug export, APK manifest audit and artifact upload.
+
+The APK manifest audit and upload stages passed. Artifact `eternia-gate0-debug-apk`, ID `15807523593`, size 28,385,086 bytes; archive SHA-256 `d4c1d9809999f4182877085a07b4212c76c98b5e9daef23c4049cfb69ae1b309`; expires 11 December 2026. Debug validation APK only; not production-signed.
+
+- [Run #257](https://github.com/ErTapanJatakia/Eternia/actions/runs/47264163493)
+- [Run #257 artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47264163493/artifacts/15807523593)
+
+### Integration milestones 177–180
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 177 | Record Run #256 full Android evidence in the delivery register | Recorded in PR evidence update; exact tested SHA `85fb5b79dc7eb7e504472ad23827d26441669b00` |
+| 178 | Refresh PR #8 description with Run #256 evidence and merge/physical-acceptance gate | Updated; PR #8 remains open/unmerged |
+| 179 | Run the complete Android Gate 0 against the documentation-updated candidate | Passed Run #257 on exact SHA `1fb9e2ee2447c22eef58ffc3804fa9286f31cd6e`; all 18 substantive stages successful |
+| 180 | Refresh the v1 delivery register with Run #257 exact-SHA and artifact evidence | In progress in this documentation commit; full Android validation will run on the resulting commit |
+
+Run #257 is the latest completed passing full Android gate and tests the current PR head. This new register refresh is documentation-only; its commit SHA must not be described as tested until the next workflow completes. PR #8 remains open and unmerged pending the owner's one comprehensive 52-point phone/tablet physical acceptance at **24:00 IST on 4 December 2026**, remediation of any reported defects, and final full Android validation on the final candidate.
