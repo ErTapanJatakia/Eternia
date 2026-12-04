@@ -1,0 +1,50 @@
+extends SceneTree
+
+const PLAYER_SCRIPT := preload("res://scripts/player.gd")
+const AUDIO_SCRIPT := preload("res://scripts/audio_manager.gd")
+const FX_SCRIPT := preload("res://scripts/world_fx.gd")
+
+var failed := false
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _run() -> void:
+	var player := Node2D.new()
+	player.set_script(PLAYER_SCRIPT)
+	root.add_child(player)
+	player.call("play_action", "attack")
+	_expect(str(player.get("action_state")) == "attack", "player attack animation state is activated")
+	_expect(float(player.get("action_remaining")) > 0.0, "attack animation has a bounded active duration")
+	player.call("play_action", "hit")
+	_expect(str(player.get("action_state")) == "hit", "player hit reaction state is activated")
+	var audio = AUDIO_SCRIPT.new()
+	root.add_child(audio)
+	await process_frame
+	var music = audio.call("_make_music", 0)
+	_expect(music is AudioStreamWAV, "procedural regional music is generated offline")
+	_expect(music.loop_mode == AudioStreamWAV.LOOP_FORWARD and music.loop_end > 0, "regional music is configured as a seamless loop")
+	var effect = audio.call("_make_tone", 440.0, 660.0, 0.1)
+	_expect(effect is AudioStreamWAV and effect.data.size() > 0, "sound effect waveform is generated offline")
+	audio.call("set_region", 2)
+	_expect(int(audio.get("current_region")) == 2, "audio manager selects the active regional soundscape")
+	audio.call("set_enabled", false)
+	_expect(not bool(audio.get("enabled")), "master mute disables audio playback")
+	audio.call("set_enabled", true)
+	_expect(bool(audio.get("enabled")), "master audio can be restored after mute")
+	var fx := Node2D.new()
+	fx.set_script(FX_SCRIPT)
+	root.add_child(fx)
+	await process_frame
+	_expect(fx.has_method("_draw"), "animated world art renderer is available")
+	audio.queue_free()
+	player.queue_free()
+	fx.queue_free()
+	await process_frame
+	print("ETERNIA original art, animation and audio tests completed.")
+	quit(1 if failed else 0)
+
+func _expect(condition: bool, description: String) -> void:
+	if not condition:
+		failed = true
+		push_error("Creative integration test failed: " + description)
