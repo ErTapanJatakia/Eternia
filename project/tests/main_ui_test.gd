@@ -318,8 +318,10 @@ func _run_tests() -> void:
 	main.call("_show_inventory")
 	var gameplay_systems = main.get("gameplay")
 	var paused_enemy_position: Vector2 = gameplay_systems.enemies[0].position
-	main.call("_process", 1.0)
+	main.set("autosave_elapsed", 4.5)
+	main.call("_process", 10.0)
 	_expect(gameplay_systems.enemies[0].position == paused_enemy_position, "gameplay simulation remains paused while modal input is enabled")
+	_expect(is_equal_approx(float(main.get("autosave_elapsed")), 4.5), "modal pause does not advance the active-play autosave timer")
 	var overlay_cancel := InputEventKey.new()
 	overlay_cancel.keycode = KEY_ESCAPE
 	overlay_cancel.pressed = true
@@ -456,6 +458,9 @@ func _run_tests() -> void:
 	_expect(not SAVE_MANAGER.load_game().is_empty(), "successful Save and Return retry leaves a recoverable journey")
 
 	main.call("_show_title")
+	main.set("autosave_elapsed", 3.0)
+	main.call("_process", 20.0)
+	_expect(is_equal_approx(float(main.get("autosave_elapsed")), 3.0), "title screen does not advance the active-play autosave timer")
 	main.queue_free()
 	await process_frame
 	_cleanup_save_files()
