@@ -23,7 +23,7 @@ func play_action(action: String, duration: float = 0.24) -> void:
 
 func _process(delta: float) -> void:
 	# Reject invalid or paused frame input before changing animation or movement state.
-	if not is_finite(delta) or delta <= 0.0:
+	if not is_finite(delta) or delta <= 0.0 or not is_finite(move_speed) or move_speed < 0.0:
 		return
 	animation_clock += delta
 	var direction := Vector2(
@@ -31,6 +31,8 @@ func _process(delta: float) -> void:
 		float(Input.is_action_pressed("move_down")) - float(Input.is_action_pressed("move_up"))
 	)
 	direction += virtual_direction
+	if not is_finite(direction.x) or not is_finite(direction.y):
+		return
 	if direction.length_squared() > 1.0:
 		direction = direction.normalized()
 	position += direction * move_speed * delta
