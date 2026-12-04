@@ -19,7 +19,11 @@ const FORBIDDEN_RUNTIME_APIS := [
 	"UDPServer",
 	"UPNP",
 	"ENetMultiplayerPeer",
-	"WebRTCPeerConnection"
+	"WebRTCPeerConnection",
+	"OS.execute",
+	"JavaClassWrapper",
+	"ClassDB.instantiate",
+	"Engine.get_singleton"
 ]
 const FORBIDDEN_SERVICE_MARKERS := [
 	"Firebase",
@@ -61,6 +65,8 @@ func _run_tests() -> void:
 
 	_expect(_contains_marker("httpclient", "HTTPClient"), "Offline-policy detector catches lowercase network API markers")
 	_expect(_contains_marker("aDmOb", "AdMob"), "Offline-policy detector catches mixed-case service markers")
+	_expect(_contains_marker("os.ExEcUtE", "OS.execute"), "Offline-policy detector catches mixed-case process execution markers")
+	_expect(_contains_marker("javaclasswrapper", "JavaClassWrapper"), "Offline-policy detector catches Android Java bridge markers")
 
 	for script_path in runtime_scripts:
 		var source := _read_file(script_path)
