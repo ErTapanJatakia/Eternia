@@ -1272,3 +1272,22 @@ GitHub Actions Run #239 completed successfully:
 |---:|---|---|
 | 164 | Make forbidden network/service marker matching case-insensitive and add lowercase/mixed-case detector fixtures | Passed Run #239 (`47249091163`) on `64715d2` |
 
+
+
+## Additional offline execution-surface hardening — milestone 165 — 4 December 2026
+
+Expanded the case-insensitive offline-policy denylist beyond network transport classes to cover script-level process execution and dynamic platform access:
+- `OS.execute`
+- `JavaClassWrapper`
+- `ClassDB.instantiate`
+- `Engine.get_singleton`
+
+Added mixed-case process-execution and Java bridge detector fixtures. This is a preventative static policy control for an offline-only game; it does not imply any such API was present or exploited.
+
+- Source/test commit: `34421cfea613ce490d47708e5cf434e7dc72ac9b`.
+- Status: implemented; Run #240 is in progress.
+- Run #239 validates milestone 164 on `64715d2`, not this expanded denylist.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 165 | Expand offline-policy denylist to process execution and dynamic platform bridge APIs, with detector fixtures | Implemented in `34421cf`; Run #240 pending |
