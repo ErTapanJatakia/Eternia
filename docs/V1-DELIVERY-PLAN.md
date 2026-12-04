@@ -1115,3 +1115,14 @@ The compact SubViewport regression now iterates through all five region indices,
 | 151 | Update v1 delivery evidence and keep all validation claims tied to the exact tested SHA | Recorded in `ec51964eea48c8a7fba15461a19cfc87d8cde7ee`; pending workflow evidence |
 
 Milestones 148–150 are not marked passed until a full workflow executes the current code and test commits. The prior latest full pass is Run #218 on `99050c5`; Run #222 is the latest completed attempt and failed at the UI gate on older source.
+## Aspect-ratio preservation follow-up — 4 December 2026
+
+A further compact-layout review identified that independently scaling X and Y to fill a 915×412 viewport would distort the authored world (for example, circular characters/portals and environmental details would become elliptical). The world-root transform now uses a uniform fit scale and centers the 1280×720 world horizontally, preserving the original 16:9 geometry without vertical cropping. The viewport-relative CanvasLayer HUD remains independent.
+
+- Runtime fix: `aa2369c51b9015e22cf0f2c944cb4d2340c9c5a9`.
+- Regression update: `d621f733b9979c847dfc20964e27b9bef6e77799`.
+- At 915×412, expected uniform scale is `412/720`; horizontal letterbox offset is `(915 - 1280 × (412/720))/2`; vertical offset is zero.
+- Player movement remains in canonical world coordinates, so the eastern gate remains reachable and the player is not clamped to the physical viewport dimensions.
+- The five-region compact render regression remains in place.
+
+This supersedes the earlier non-uniform X/Y world-root scaling recorded under milestones 148–150. The corrected aspect-preserving implementation and updated regression are committed but still require a fresh workflow. No render, export or physical-device pass is claimed.
