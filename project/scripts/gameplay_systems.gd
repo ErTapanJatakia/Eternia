@@ -12,6 +12,7 @@ const REGIONS := [
 ]
 
 const PLAYER_MAX_HEALTH := 100
+const MAX_SIMULATION_DELTA := 0.25
 const ENEMY_AGGRO_RANGE := 290.0
 const ENEMY_ATTACK_RANGE := 46.0
 const PLAYER_ATTACK_RANGE := 96.0
@@ -72,7 +73,7 @@ func _spawn_enemies() -> void:
 func update_world(player_position: Vector2, delta: float) -> bool:
 	# Reject invalid frame input before it can poison cooldowns, enemy timers or
 	# positions. A paused/zero-length frame is a no-op, not a simulation tick.
-	if not is_finite(delta) or delta <= 0.0 or not is_finite(player_position.x) or not is_finite(player_position.y):
+	if not is_finite(delta) or delta <= 0.0 or delta > MAX_SIMULATION_DELTA or not is_finite(player_position.x) or not is_finite(player_position.y) or player_position.x < 28.0 or player_position.x > 1252.0 or player_position.y < 155.0 or player_position.y > 692.0:
 		return false
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	var defeated_player := false
