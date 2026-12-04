@@ -1255,3 +1255,20 @@ The recursive scanner now normalizes both runtime source and forbidden markers t
 | # | Milestone | Status / evidence |
 |---:|---|---|
 | 164 | Make forbidden network/service marker matching case-insensitive and add lowercase/mixed-case detector fixtures | Implemented in `64715d2`; pending CI |
+
+
+## Case-insensitive offline-policy verification — Run #239 — 4 December 2026
+
+GitHub Actions Run #239 completed successfully:
+- Run ID: `47249091163`; job `Build offline Android debug APK` completed / success.
+- Exact tested source/test SHA: `64715d2d4d23ac4e726ab9b0bb0ffd5e75b6a99f`.
+- The offline/privacy test completed with `ETERNIA offline and privacy policy tests completed.`; recursive discovery and lowercase/mixed-case detector fixtures passed.
+- Godot startup, save-manager tests, gameplay validation, responsive UI/render guard, localization parity, Android export and artifact upload completed successfully.
+- Exported APK manifest assertions passed: minimum SDK 24, target SDK 36, package `com.eternia.game`, Android game classification, landscape orientation, launcher alias/MAIN/LAUNCHER/icon, and no INTERNET permission.
+- Artifact ID `15797715829`, `eternia-gate0-debug-apk`, 28,380,286 bytes; archive SHA-256 `2de4966c5544c4af0d8a8ab25da1633c6fdb4623f84e3d268790b7e40e21b899`; expires 11 December 2026.
+- Debug validation APK only; not production-signed.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 164 | Make forbidden network/service marker matching case-insensitive and add lowercase/mixed-case detector fixtures | Passed Run #239 (`47249091163`) on `64715d2` |
+
