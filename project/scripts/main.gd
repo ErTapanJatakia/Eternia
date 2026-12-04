@@ -57,7 +57,7 @@ var overlay_title: Label
 var overlay_body: Label
 var overlay_close_button: Button
 var overlay_mode := ""
-var audio_manager: Node
+var audio_manager
 var audio_enabled := true
 var sound_button: Button
 var hud_sound_button: Button
@@ -72,8 +72,9 @@ func _ready() -> void:
 	_load_settings()
 	audio_manager = AUDIO_SCRIPT.new()
 	audio_manager.name = "OfflineAudioManager"
-	audio_manager.set_enabled(audio_enabled)
+	audio_manager.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(audio_manager)
+	audio_manager.set_enabled(audio_enabled)
 	localization.load_locale(localization.current_locale)
 	_register_input_actions()
 	_build_world()
@@ -179,6 +180,8 @@ func _build_interface() -> void:
 	hud_language_button.size = hud_language_button.custom_minimum_size
 	hud_language_button.pressed.connect(_change_language)
 	pause_button = _make_button(game_hud)
+	pause_button.custom_minimum_size = Vector2(150, 44)
+	pause_button.size = pause_button.custom_minimum_size
 	pause_button.pressed.connect(_toggle_pause)
 	hud_sound_button = _make_button(game_hud)
 	hud_sound_button.custom_minimum_size = Vector2(112, 44)
@@ -391,7 +394,7 @@ func _layout_interface() -> void:
 	continue_button.position = Vector2(54, title_menu_start_y + title_menu_spacing)
 	language_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 2.0)
 	joystick_side_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 3.0)
-	sound_button.position = Vector2(54, title_menu_start_y + title_menu_spacing * 4.0)
+	sound_button.position = Vector2(54.0 + joystick_side_button.get_combined_minimum_size().x + 14.0, title_menu_start_y + title_menu_spacing * 3.0)
 	hud_language_button.position = Vector2(34, 34)
 	progress_label.position = Vector2(size.x - 300, 34)
 	objective_label.position = Vector2(size.x - 360, 82)
@@ -399,7 +402,7 @@ func _layout_interface() -> void:
 	# Keep Pause beside the language control; the right edge is reserved for
 	# progress and objective information on both phone and tablet layouts.
 	pause_button.position = Vector2(220, 34)
-	hud_sound_button.position = Vector2(410, 34)
+	hud_sound_button.position = Vector2(390, 34)
 	# Measure localized action labels on both joystick sides. The controls
 	# share a measured column when the joystick is right; with a left joystick,
 	# the action row is anchored to the right edge with explicit separation.
