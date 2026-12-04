@@ -1181,3 +1181,16 @@ Verified from the completed job log:
 | 160 | Complete full Android Gate 0 after the compact-world and redraw changes, including offline policy, export and APK manifest audit | Passed Run #236 (`47244989893`) |
 
 The prior pending statements for milestones 152–157 are superseded by this evidence. Run #236 tests `45a3e27`; the documentation-only PR head may be later and is not misrepresented as the tested SHA. PR #8 remains open and unmerged pending the owner's single 52-point physical acceptance session at 24:00 IST on 4 December 2026 and resolution of any resulting defects.
+
+
+## Android manifest audit hardening — milestone 161 — 4 December 2026
+
+A post-pass review compared the manifest-audit workflow assertions with its success message and found that the log claimed min SDK 24 / target SDK 36 verification without explicitly asserting the two values in `aapt dump badging`. The audit now has explicit fail-closed checks for `sdkVersion:'24'` and `targetSdkVersion:'36'`, in addition to package, app label, game classification, landscape orientation, launcher alias, icon resource and INTERNET-permission checks.
+
+- Workflow change: `d1b33b995fd72979239f4bb335a873a80e8643bb`.
+- Status: implemented; requires the next Android Gate 0 run to prove the new assertions against the exported APK.
+- Run #236 remains a valid successful run for the prior workflow revision; it does not validate this new audit assertion.
+
+| # | Milestone | Status |
+|---:|---|---|
+| 161 | Make Android APK manifest audit explicitly assert min SDK 24 and target SDK 36 rather than only reporting those values in the success message | Implemented in `d1b33b9`; pending CI |
