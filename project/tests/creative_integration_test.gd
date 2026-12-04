@@ -31,6 +31,10 @@ func _run() -> void:
 	_expect(player.position == player_position_before_invalid_delta, "invalid player frame deltas do not move the player")
 	_expect(is_equal_approx(float(player.get("animation_clock")), player_clock_before_invalid_delta), "invalid player frame deltas do not advance animation time")
 	_expect(is_equal_approx(float(player.get("action_remaining")), player_action_before_invalid_delta), "invalid player frame deltas do not consume action animation time")
+	player.set("virtual_direction", Vector2(NAN, 0.0))
+	player.call("_process", 0.1)
+	_expect(player.position == player_position_before_invalid_delta, "non-finite virtual movement input cannot corrupt player position")
+	_expect(is_equal_approx(float(player.get("animation_clock")), player_clock_before_invalid_delta), "non-finite virtual movement input is rejected before animation mutation")
 	var audio = AUDIO_SCRIPT.new()
 	root.add_child(audio)
 	await process_frame
