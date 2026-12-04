@@ -69,6 +69,14 @@ func _run_tests() -> void:
 	_expect(SAVE_MANAGER.save_game(Vector2(-1000.0, 10000.0), [], {"schema_version": 4}), "finite out-of-bounds save fixture is prepared")
 	main.call("_continue_game")
 	var restored_player: Node2D = main.get("player")
+	main.set("autosave_elapsed", 4.5)
+	var invalid_tick_player_position: Vector2 = restored_player.position
+	var invalid_tick_enemy_position: Vector2 = main.get("gameplay").enemies[0].position
+	main.call("_process", NAN)
+	main.call("_process", -0.1)
+	_expect(is_equal_approx(float(main.get("autosave_elapsed")), 4.5), "invalid gameplay frame deltas do not poison the autosave timer")
+	_expect(restored_player.position == invalid_tick_player_position, "invalid gameplay frame deltas do not move the player")
+	_expect(main.get("gameplay").enemies[0].position == invalid_tick_enemy_position, "invalid gameplay frame deltas do not move enemies")
 	_expect(is_equal_approx(restored_player.position.x, 28.0), "continuing a journey immediately clamps the saved player X coordinate")
 	_expect(is_equal_approx(restored_player.position.y, viewport_size.y - 28.0), "continuing a journey immediately clamps the saved player Y coordinate")
 	restored_player.position = Vector2(640.0, 390.0)
