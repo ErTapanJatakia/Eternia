@@ -982,3 +982,13 @@ The tested commit `e2c95c2020b76ba52e1daeeb32fdffdf710af472` is an ancestor of t
 ## Documentation alignment — latest automated evidence
 
 The latest completed full Android workflow is Run #217, superseding Run #213 as the latest passing evidence. Run #217 tested `e2c95c2`; the branch head is later and documentation-only. Keep the distinction explicit in release evidence. No interim physical acceptance is requested before the owner's single comprehensive session at **24:00 IST on 4 December 2026**.
+
+## Integration tracker update — milestone 142 — runtime-to-save terminal progression contract — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 142 | Add cross-module regression proving a large runtime XP award produces a level-99 gameplay snapshot accepted by semantic save validation, while further XP cannot mutate that terminal snapshot and threshold-equal XP is rejected | Test committed in `99050c5042a9c5b43d64c008ac314a8f23de8421`; awaiting a fresh full Android workflow result |
+
+The new test in `project/tests/save_manager_test.gd` exercises the actual `GAMEPLAY.to_dict()` output after progression from level 98 with a large XP award. It verifies the terminal level and threshold, confirms the XP remains below the threshold, passes the resulting runtime snapshot to `SAVE_MANAGER._is_valid_gameplay_state()`, verifies subsequent XP leaves the terminal snapshot unchanged, and confirms the validator rejects a terminal XP value equal to its threshold. This is cross-module regression coverage; no runtime behaviour or save schema was changed.
+
+Run #217 remains the latest completed full Android workflow and passed on `e2c95c2`. The new test commit `99050c5` is now the PR head; GitHub currently reports no workflow run or commit status for this commit. Do not claim the new cross-module test has passed until a run explicitly tests this commit. PR #8 remains open and mergeable, and stays unmerged pending final acceptance and final-candidate validation.
