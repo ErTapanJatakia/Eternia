@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest observed PR head is `fd49f56f20ac8dd23f19df1b766d75f69e47200e`. Full Android Gate 0 Run #283 (`47270025871`) passed all 19 substantive stages on exact tested SHA `cf098ae24b065c8ef260f59144630a2c5447df96`, including the corrected sound-profile runtime contract, seven sound-event regression, five distinct regional music waveforms, English/Russian localization, offline/privacy policy, Android debug export, manifest audit and artifact upload. Artifact ID `15810796434` (28,403,083 bytes; archive SHA-256 `08212370d7daa9d2ff259f35ec20b3f80e7482f7cd82100b4b7588438e842505`; expires 11 December 2026). Follow-up proximity-aware regional guide gaze and interaction cue tests passed in Run #285 (`47270347944`) on exact SHA `fd49f56f20ac8dd23f19df1b766d75f69e47200e`; all 19 substantive stages passed and artifact ID `15811061078` was uploaded (28,403,761 bytes; archive SHA-256 `7dabc1f5f205630502f1cfefe9e8a6edc3852fa2f2e52031bd4480dc7463ab77`). Both artifacts are debug validation APKs, not production-signed releases. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no interim physical device acceptance is requested.
+**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; exact current head at the latest completed check is `0ecb3fb56cf71d5b14a6d8cadebdf7e191e3c9e4`. Full Android Gate 0 Run #306 (`47278996512`) passed all 19 substantive stages on that exact SHA, including project import/startup, save recovery and progression integrity, gameplay bounds, responsive UI, creative integration, English/Russian localization, offline/privacy checks, Android debug export, manifest audit and artifact upload. Artifact ID `15814418126` (28,407,556 bytes; archive SHA-256 `1a3d3c2e09ce590680279431e6102a917d29d2cd9c9dba82d3691d16750cdc55`; expires 11 December 2026). This is a debug validation APK, not a production-signed release. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**; no interim physical device acceptance is requested.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -25,7 +25,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; full Android Gate 0 passed Runs #246, #247 and #248 | Latest Run #248 validated the current PR head, all source regressions, APK export, package/launcher/icon/permission audit, and explicit min SDK 24 / target SDK 36 assertions |
+| E-002 | Godot Android export pipeline | Operational; Run #306 passed all 19 substantive stages on exact SHA `0ecb3fb56cf71d5b14a6d8cadebdf7e191e3c9e4` | Android export, package/launcher/icon/permission audit, min SDK 24 and target SDK 36 assertions passed; artifact `15814418126` is debug-only |
 | E-003 | Landscape orientation | Explicit game category and landscape orientation verified in exported APK through Run #248 | Workflow confirms Android `appCategory=game`, `isGame=true` and `screenOrientation=landscape`; physical tablet orientation acceptance pending |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Owner input | Confirm final application identity/package and store identity before release freeze |
@@ -51,7 +51,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Full save integrity regression passed through Run #248; physical acceptance pending | Runs #246–#248 validate malformed inventory/enemy fallback, XP invariants, enemy alive/health consistency, full progression tuple integrity and title-screen save preservation |
 | E-027 | Security and privacy review | Runs #246–#248 offline/manifest gates passed; final production release review pending | Recursive case-insensitive runtime-script scan, prohibited network/process/platform APIs and tracking markers, no INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, game category and landscape verified; bilingual privacy draft prepared |
-| E-028 | Full regression and device testing | Full Android regression passed Run #283 on `cf098ae` and Run #285 on current PR head `fd49f56`; 52-point physical acceptance pending | Both gates passed all 19 substantive stages, including export, manifest audit and artifact upload; one comprehensive physical acceptance remains scheduled for 24:00 IST |
+| E-028 | Full regression and device testing | Full Android regression passed Run #306 on exact SHA `0ecb3fb56cf71d5b14a6d8cadebdf7e191e3c9e4`; 52-point physical acceptance pending | All 19 substantive stages passed, including export, manifest audit and artifact upload; one comprehensive physical acceptance remains scheduled for 24:00 IST |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #211 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
 | E-031 | Privacy policy and store documentation | Bilingual technical privacy-policy draft prepared; owner/legal review and publisher contact details pending | `docs/PRIVACY-POLICY-DRAFT.md` describes offline/local-save data practices in English and Russian; placeholders intentionally remain for legal publisher identity, contact and effective date |
@@ -1637,3 +1637,29 @@ This is an Android debug validation APK, not a production-signed release. The ca
 |---:|---|---|
 | 212 | Validate transient effect event kinds and clamp world coordinates | Passed Run #305 creative integration stage |
 | 213 | Bound transient effect storage to 32 and verify burst handling | Passed Run #305 creative integration stage |
+
+
+## Player-controller invalid-frame hardening — 4 December 2026
+
+The player controller now rejects non-finite and non-positive frame deltas before changing animation time, action-animation countdown, movement or position. Creative integration coverage injects NaN and negative deltas while movement input and a hit animation are active, then verifies player position, animation clock and action duration remain unchanged.
+
+- `78151ccca8c314dd17c7aa983a354da681cbef60` — guard player-controller frame updates.
+- `c548e16abe271ac0693a7b8d8839defb1e1d1126` — add invalid player-frame regression checks.
+- Milestones 215–216 implemented; full Android validation on this newer source is pending.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 214 | Refresh the delivery-plan candidate record and validate its exact source | Passed Run #306 on exact SHA `0ecb3fb56cf71d5b14a6d8cadebdf7e191e3c9e4` |
+| 215 | Reject non-finite/non-positive frame deltas before player animation and movement mutation | Implemented in `78151cc`; CI pending |
+| 216 | Verify invalid player deltas preserve position, animation clock and active action duration | Implemented in `c548e16`; CI pending |
+
+## Full Android Gate 0 validation — Run #306 — 4 December 2026
+
+Run #306 (`47278996512`) passed all 19 substantive stages on exact PR-head SHA `0ecb3fb56cf71d5b14a6d8cadebdf7e191e3c9e4`. All stages, including the creative integration suite, Android debug export, manifest audit and artifact upload, completed successfully.
+
+- [Run #306](https://github.com/ErTapanJatakia/Eternia/actions/runs/47278996512)
+- Artifact `eternia-gate0-debug-apk`, ID `15814418126`, size 28,407,556 bytes.
+- Artifact archive SHA-256: `1a3d3c2e09ce590680279431e6102a917d29d2cd9c9dba82d3691d16750cdc55`.
+- Artifact expiry: 11 December 2026.
+
+Run #306 validates the source through milestone 214, not the later player-controller hardening commits. The next full Android Gate 0 must validate the exact new head before the physical acceptance/release gate. PR #8 remains open and unmerged.
