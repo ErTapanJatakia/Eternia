@@ -4,6 +4,7 @@ const WORLD_WIDTH := 1280.0
 const WORLD_HEIGHT := 720.0
 const WORLD_MARGIN := 28.0
 const WORLD_TOP_BOUND := 155.0
+const MAX_SIMULATION_DELTA := 0.25
 
 @export var move_speed: float = 250.0
 var virtual_direction := Vector2.ZERO
@@ -23,7 +24,7 @@ func play_action(action: String, duration: float = 0.24) -> void:
 
 func _process(delta: float) -> void:
 	# Reject invalid or paused frame input before changing animation or movement state.
-	if not is_finite(delta) or delta <= 0.0 or not is_finite(move_speed) or move_speed < 0.0:
+	if not is_finite(delta) or delta <= 0.0 or delta > MAX_SIMULATION_DELTA or not is_finite(move_speed) or move_speed < 0.0:
 		return
 	var direction := Vector2(
 		float(Input.is_action_pressed("move_right")) - float(Input.is_action_pressed("move_left")),
