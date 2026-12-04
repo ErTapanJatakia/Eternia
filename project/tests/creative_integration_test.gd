@@ -3,6 +3,7 @@ extends SceneTree
 const PLAYER_SCRIPT := preload("res://scripts/player.gd")
 const AUDIO_SCRIPT := preload("res://scripts/audio_manager.gd")
 const FX_SCRIPT := preload("res://scripts/world_fx.gd")
+const MAIN_SCENE := preload("res://scenes/main.tscn")
 
 var failed := false
 
@@ -32,6 +33,18 @@ func _run() -> void:
 	_expect(not bool(audio.get("enabled")), "master mute disables audio playback")
 	audio.call("set_enabled", true)
 	_expect(bool(audio.get("enabled")), "master audio can be restored after mute")
+	var main: Node = MAIN_SCENE.instantiate()
+	root.add_child(main)
+	await process_frame
+	main.call("_toggle_audio")
+	var persisted := ConfigFile.new()
+	_expect(persisted.load("user://eternia_settings.cfg") == OK, "audio preference settings file is saved")
+	_expect(not bool(persisted.get_value("audio", "enabled", true)), "master mute preference persists across launches")
+	main.call("_toggle_audio")
+	persisted.load("user://eternia_settings.cfg")
+	_expect(bool(persisted.get_value("audio", "enabled", false)), "audio preference can be re-enabled and persisted")
+	main.queue_free()
+	await process_frame
 	var fx := Node2D.new()
 	fx.set_script(FX_SCRIPT)
 	root.add_child(fx)
