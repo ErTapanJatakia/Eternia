@@ -309,6 +309,16 @@ func _run_tests() -> void:
 	_expect(lower_bound_systems.enemies[0].position.x == GAMEPLAY.ENEMY_MIN_POSITION.x, "enemy pursuit clamps the left world boundary")
 	_expect(lower_bound_systems.enemies[0].position.y == GAMEPLAY.ENEMY_MIN_POSITION.y, "enemy pursuit clamps the top world boundary")
 
+	# Every authored regional spawn point must fit inside the simulation/save bounds.
+	var spawn_bounds_systems = GAMEPLAY.new()
+	for region_index in range(GAMEPLAY.REGIONS.size()):
+		spawn_bounds_systems.region_index = region_index
+		spawn_bounds_systems._spawn_enemies()
+		for enemy_index in range(spawn_bounds_systems.enemies.size()):
+			var spawn_position: Vector2 = spawn_bounds_systems.enemies[enemy_index].position
+			_expect(spawn_position.x >= GAMEPLAY.ENEMY_MIN_POSITION.x and spawn_position.x <= GAMEPLAY.ENEMY_MAX_POSITION.x, "regional enemy spawn X coordinate stays within world bounds: region " + str(region_index))
+			_expect(spawn_position.y >= GAMEPLAY.ENEMY_MIN_POSITION.y and spawn_position.y <= GAMEPLAY.ENEMY_MAX_POSITION.y, "regional enemy spawn Y coordinate stays within world bounds: region " + str(region_index))
+
 	print("ETERNIA gameplay-state validation tests completed.")
 	quit(1 if failed else 0)
 
