@@ -24,6 +24,8 @@ func _run_tests() -> void:
 	var main: Node = MAIN_SCENE.instantiate()
 	root.add_child(main)
 	await process_frame
+	var world_fx: Node = main.get("world_fx")
+	_expect(is_instance_valid(world_fx) and world_fx.process_mode == Node.PROCESS_MODE_PAUSABLE, "world ambience and transient effects pause with gameplay simulation")
 	_expect(str(main.get("localization").current_locale) == "en-IN", "unsupported saved locale falls back to English")
 	_expect(str(main.get("joystick_side")) == "left", "unsupported saved joystick side falls back to left")
 	_expect(bool(main.get("audio_enabled")), "malformed non-boolean saved audio setting safely defaults to enabled")

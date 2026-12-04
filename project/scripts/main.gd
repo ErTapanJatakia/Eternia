@@ -109,6 +109,9 @@ func _build_world() -> void:
 	world_fx = Node2D.new()
 	world_fx.name = "AnimatedWorldFX"
 	world_fx.set_script(WORLD_FX_SCRIPT)
+	# Keep ambient animation and transient effects synchronized with the
+	# pause state; the main scene itself must remain ALWAYS for pause UI.
+	world_fx.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(world_fx)
 	player = Node2D.new()
 	player.name = "Wayfarer"
