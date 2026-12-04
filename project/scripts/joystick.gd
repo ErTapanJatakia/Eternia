@@ -63,11 +63,23 @@ func _to_local_position(screen_position: Vector2) -> Vector2:
 
 
 func _update_stick(local_position: Vector2) -> void:
+	# Pointer coordinates and layout dimensions can become invalid during
+	# viewport transitions; never let them produce a NaN joystick direction.
+	if not is_finite(local_position.x) or not is_finite(local_position.y):
+		reset_stick()
+		return
+	if not is_finite(size.x) or not is_finite(size.y) or size.x <= 0.0 or size.y <= 0.0:
+		reset_stick()
+		return
 	var center := size * 0.5
 	var offset := local_position - center
 	var max_distance := minf(size.x, size.y) * 0.38
-	if offset.length() > max_distance:
-		offset = offset.normalized() * max_distance
+	var offset_length := offset.length()
+	if not is_finite(offset_length) or max_distance <= 0.0:
+		reset_stick()
+		return
+	if offset_length > max_distance:
+		offset = offset / offset_length * max_distance
 	_knob_offset = offset
 	var strength := clampf(offset.length() / max_distance, 0.0, 1.0)
 	var direction := Vector2.ZERO
