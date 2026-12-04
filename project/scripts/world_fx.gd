@@ -99,7 +99,7 @@ func _draw_enemy(point: Vector2, region: int, aggressive: bool) -> void:
 	var body: Color = ENEMY_PALETTES[region]
 	var bob := sin(elapsed * (5.0 if aggressive else 2.2) + point.x * 0.01) * (3.0 if aggressive else 1.5)
 	var p := point + Vector2(0,bob)
-	draw_ellipse(p+Vector2(0,18),Vector2(20,7),Color(0.0,0.0,0.0,0.3))
+	_draw_ellipse_shape(p+Vector2(0,18),Vector2(20,7),Color(0.0,0.0,0.0,0.3))
 	draw_colored_polygon(PackedVector2Array([p+Vector2(-17,0),p+Vector2(-12,-17),p+Vector2(0,-23),p+Vector2(12,-17),p+Vector2(17,0),p+Vector2(11,15),p+Vector2(-11,15)]),body)
 	draw_arc(p,19.0,0.0,TAU,32,body.lightened(0.48),2.0)
 	draw_colored_polygon(PackedVector2Array([p+Vector2(-12,-14),p+Vector2(-20,-28),p+Vector2(-5,-22)]),body.darkened(0.12))
