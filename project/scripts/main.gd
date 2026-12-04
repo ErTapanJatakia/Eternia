@@ -696,11 +696,18 @@ func _update_progress() -> void:
 func _process(_delta: float) -> void:
 	if not world_active or paused or get_tree().paused:
 		return
+	var enemy_positions_before: Array[Vector2] = []
+	for enemy in gameplay.enemies:
+		enemy_positions_before.append(enemy.get("position", Vector2.ZERO))
 	var player_defeated: bool = gameplay.update_world(player.position, _delta)
 	if player_defeated:
 		player.position = Vector2(640.0, 390.0)
 		notice_label.text = localization.text_for("player_recovered")
 		_save_game()
+		queue_redraw()
+	elif _enemy_positions_changed(enemy_positions_before):
+		# The world background is static; redraw its procedural geometry only
+		# while dictionary-backed enemies actually move or another event changes it.
 	if gameplay.player_health != last_health:
 		last_health = gameplay.player_health
 		_refresh_systems_text()
@@ -718,7 +725,16 @@ func _process(_delta: float) -> void:
 	if autosave_elapsed >= AUTOSAVE_INTERVAL_SECONDS:
 		autosave_elapsed = 0.0
 		_save_game()
-	queue_redraw()
+
+
+func _enemy_positions_changed(previous_positions: Array[Vector2]) -> bool:
+	if previous_positions.size() != gameplay.enemies.size():
+		return true
+	for index in range(previous_positions.size()):
+		var current_position: Vector2 = gameplay.enemies[index].get("position", Vector2.ZERO)
+		if not previous_positions[index].is_equal_approx(current_position):
+			return true
+	return false
 
 
 func _notification(what: int) -> void:
