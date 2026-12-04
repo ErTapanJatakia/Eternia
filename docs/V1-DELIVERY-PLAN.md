@@ -1579,3 +1579,17 @@ Extended the invalid-frame and coordinate protections to the animated world-effe
 |---:|---|---|
 | 208 | Reject non-finite/non-positive world-effects frame deltas and non-finite effect coordinates | Implemented in e50226e; CI pending |
 | 209 | Verify invalid effects input leaves animation clock/effect ages intact and creates no malformed effect | Implemented in a2e1c00; CI pending |
+
+
+## Main-loop and autosave input hardening — 4 December 2026
+
+The active gameplay `_process()` now rejects non-finite and non-positive frame deltas before simulation, collection checks or autosave accounting. This closes the remaining cross-layer path where an invalid tick could leave the gameplay simulation unchanged but poison `autosave_elapsed`. Main UI integration coverage injects NaN and negative deltas during an active journey and verifies player position, enemy position and autosave timing remain unchanged.
+
+- 238095c1cf4ade58d9a27c7a7276b4e81ad6ccb4 — guard the main gameplay loop before simulation and autosave processing.
+- 5912c4f4f62b460f6fd9ada0d7a7090e004f8220 — add invalid-frame main-loop regression tests.
+- Milestones 210–211 implemented; CI pending.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 210 | Reject invalid frame deltas before main gameplay loop and autosave timer | Implemented in 238095c; CI pending |
+| 211 | Verify NaN/negative frame deltas preserve player, enemy and autosave state | Implemented in 5912c4; CI pending |
