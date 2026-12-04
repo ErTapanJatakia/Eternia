@@ -179,6 +179,19 @@ func _run_tests() -> void:
 	_expect(str(blocked_attack.get("key", "")) == "attack_wait", "melee attack cooldown blocks repeated attacks")
 	_expect(int(cooldown_systems.enemies[0].health) == 2, "blocked attack does not apply additional damage")
 
+	# Level 99 is the supported save-schema ceiling; overflow XP must not
+	# produce a level-100 state or allow further progression past the cap.
+	var level_cap_systems = GAMEPLAY.new()
+	level_cap_systems.level = 98
+	level_cap_systems.xp = 0
+	level_cap_systems.xp_to_next = 4950
+	level_cap_systems._add_xp(100000)
+	_expect(level_cap_systems.level == 99, "large XP awards stop progression at the supported level cap")
+	_expect(level_cap_systems.xp_to_next == 5000 and level_cap_systems.xp < level_cap_systems.xp_to_next, "level-cap XP remains below the canonical save threshold")
+	var capped_xp_before := level_cap_systems.xp
+	level_cap_systems._add_xp(1000)
+	_expect(level_cap_systems.level == 99 and level_cap_systems.xp == capped_xp_before, "additional XP cannot overflow the level cap")
+
 	# Regression checks for progression rewards, crafting costs and healing limits.
 	var progression_systems = GAMEPLAY.new()
 	progression_systems._add_xp(100)
