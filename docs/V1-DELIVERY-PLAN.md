@@ -1620,3 +1620,20 @@ Transient world effects now accept only the known `hit`, `collect` and `portal` 
 - `6fdaf37863995fe6301ac4c76ad128899ea80099` — validate and bound transient effect creation.
 - `804f993ce40a628a5018a1f34e4a39589413c15d` — add event-kind, coordinate and burst-cap regressions.
 - Milestones 212–213 are implemented; fresh full Android CI is pending.
+
+
+## Full Android Gate 0 validation — Run #305 — 4 December 2026
+
+Run #305 (`47278417637`) passed all 19 substantive stages on exact PR-head SHA `82f75074fd0a02b106635b6f671814bf2b73b485`. The validation includes the bounded transient-effect event implementation and regression coverage (milestones 212–213), as well as the previously validated world-effects and main-loop invalid-input guards (milestones 208–211).
+
+- [Run #305](https://github.com/ErTapanJatakia/Eternia/actions/runs/47278417637)
+- Artifact `eternia-gate0-debug-apk`, ID `15814771229`, size 28,407,563 bytes.
+- Artifact archive SHA-256: `7865fa95f54710155f000aadc0f6712eeebc732ee7e854bbc438cbe4de10be79`.
+- Artifact expiry: 11 December 2026.
+
+This is an Android debug validation APK, not a production-signed release. The candidate is now fully validated by CI on the exact PR head. Physical acceptance and final release gates remain outstanding; PR #8 remains open and unmerged.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 212 | Validate transient effect event kinds and clamp world coordinates | Passed Run #305 creative integration stage |
+| 213 | Bound transient effect storage to 32 and verify burst handling | Passed Run #305 creative integration stage |
