@@ -22,6 +22,15 @@ func _run() -> void:
 	_expect(float(player.get("action_remaining")) > 0.0, "attack animation has a bounded active duration")
 	player.call("play_action", "hit")
 	_expect(str(player.get("action_state")) == "hit", "player hit reaction state is activated")
+	player.set("virtual_direction", Vector2(1.0, 0.0))
+	var player_position_before_invalid_delta: Vector2 = player.position
+	var player_clock_before_invalid_delta: float = float(player.get("animation_clock"))
+	var player_action_before_invalid_delta: float = float(player.get("action_remaining"))
+	player.call("_process", NAN)
+	player.call("_process", -0.1)
+	_expect(player.position == player_position_before_invalid_delta, "invalid player frame deltas do not move the player")
+	_expect(is_equal_approx(float(player.get("animation_clock")), player_clock_before_invalid_delta), "invalid player frame deltas do not advance animation time")
+	_expect(is_equal_approx(float(player.get("action_remaining")), player_action_before_invalid_delta), "invalid player frame deltas do not consume action animation time")
 	var audio = AUDIO_SCRIPT.new()
 	root.add_child(audio)
 	await process_frame
