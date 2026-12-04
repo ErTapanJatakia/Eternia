@@ -129,6 +129,15 @@ func _run_tests() -> void:
 	compact_player.call("clamp_to_world_bounds")
 	_expect(is_equal_approx(compact_player.position.x, 1252.0), "compact viewport retains canonical world-space player X boundary")
 	_expect(is_equal_approx(compact_player.position.y, 692.0), "compact viewport retains canonical world-space player Y boundary")
+	var compact_gameplay = compact_main.get("gameplay")
+	for region_index in range(5):
+		compact_gameplay.region_index = region_index
+		compact_main.queue_redraw()
+		await process_frame
+		_expect(int(compact_gameplay.region_index) == region_index, "compact viewport renders regional environment fixture " + str(region_index + 1))
+	compact_gameplay.region_index = 0
+	compact_main.queue_redraw()
+	await process_frame
 	compact_main.call("_show_title")
 	compact_main.call("_layout_interface")
 	var title_buttons: Array[Control] = [
