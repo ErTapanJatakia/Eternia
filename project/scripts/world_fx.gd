@@ -97,6 +97,11 @@ func guide_is_engaged(player_position: Vector2, guide_position: Vector2) -> bool
 	return player_position.distance_to(guide_position) <= 105.0
 
 
+func guide_gesture_active(at_time: float, region: int) -> bool:
+	var regional_offset := float(clampi(region, 0, 4)) * 1.35
+	return fposmod(maxf(0.0, at_time) + regional_offset, 8.0) < 1.2
+
+
 func _draw_guide(point: Vector2, region: int, player_position: Vector2, engaged: bool) -> void:
 	var colors: Array = GUIDE_PALETTES[region]
 	var bob := sin(elapsed * 2.0) * 2.0
@@ -112,8 +117,13 @@ func _draw_guide(point: Vector2, region: int, player_position: Vector2, engaged:
 	draw_arc(p+Vector2(0,-8), 13.0, PI, TAU, 24, colors[0], 4.0)
 	var gaze := (player_position - point).normalized()
 	var gaze_offset := Vector2(clampf(gaze.x, -1.0, 1.0) * 2.0, clampf(gaze.y, -1.0, 1.0) * 1.2)
+	var gesturing := not engaged and guide_gesture_active(elapsed, region)
+	var wave := sin(elapsed * 8.0) * 5.0 if gesturing else 0.0
 	draw_line(p+Vector2(-10,18),p+Vector2(-22,27+sin(elapsed*2.0)*3.0),colors[1],5.0)
-	draw_line(p+Vector2(10,18),p+Vector2(21,26-sin(elapsed*2.0)*3.0),colors[1],5.0)
+	var right_hand := p + (Vector2(25, 10.0 + wave) if gesturing else Vector2(21,26-sin(elapsed*2.0)*3.0))
+	draw_line(p+Vector2(10,18),right_hand,colors[1],5.0)
+	if gesturing:
+		draw_circle(right_hand, 3.0, Color(1.0, 0.88, 0.58, 0.82))
 	draw_circle(p+Vector2(-4,-9)+gaze_offset,1.4,Color(0.12,0.16,0.18))
 	draw_circle(p+Vector2(4,-9)+gaze_offset,1.4,Color(0.12,0.16,0.18))
 
