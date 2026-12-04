@@ -32,6 +32,17 @@ func _run_tests() -> void:
 			_expect(not english_value.strip_edges().is_empty(), "English translation is non-empty: " + str(key))
 			_expect(not russian_value.strip_edges().is_empty(), "Russian translation is non-empty: " + str(key))
 			_expect(english_value.count("%") == russian_value.count("%"), "Format placeholder count matches across locales: " + str(key))
+	var localization = preload("res://scripts/localization.gd").new()
+	localization.load_locale("fr-FR")
+	_expect(localization.current_locale == "en-IN", "Unsupported locale request safely falls back to English (India)")
+	_expect(not localization.strings.is_empty(), "Fallback locale loads usable translation strings")
+	_expect(localization.text_for("__missing_localization_key__") == "__missing_localization_key__", "Unknown translation keys return the key instead of an empty string")
+	localization.toggle_locale()
+	_expect(localization.current_locale == "ru-RU", "Locale toggle switches from English (India) to Russian")
+	_expect(not localization.strings.is_empty(), "Russian locale toggle loads usable translation strings")
+	localization.toggle_locale()
+	_expect(localization.current_locale == "en-IN", "Locale toggle returns from Russian to English (India)")
+
 	print("ETERNIA localization parity tests completed.")
 	quit(1 if failed else 0)
 

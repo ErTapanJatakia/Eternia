@@ -433,3 +433,12 @@ Run #210 (`47166264570`) passed all 17 substantive Android workflow stages and c
 All previous save/gameplay/UI/localization/offline/privacy and Android manifest checks passed. Manifest confirms `com.eternia.game`, `ETERNIA`, min SDK 24, target SDK 36, game category, `isGame=true`, landscape orientation, launcher alias/icon and no INTERNET permission.
 
 Artifact `15756586821`, 28,373,436 bytes; archive SHA-256 `6b7aaea350983453f389c8dbbf80ea98a066ab418c2ef966ecc5849257025997`; APK SHA-256 `1f023c862b99fcd38b929443e94c349487d257d2250eee91d3b768226c17b5f7`. Debug validation APK only; not production-signed.
+
+
+## 15. Latest candidate evidence and remaining security boundary — 4 December 2026
+
+Run #336 (`47296274743`) passed all 19 substantive Android Gate 0 stages on exact source SHA `64fb20bafda6e34035451dee3e71b74d99344917`. The workflow re-ran the offline/privacy runtime policy scan and inspected the exported Android APK manifest; package identity, label, minimum SDK 24, target SDK 36, landscape/game classification and launcher resources passed, and the APK did not declare `android.permission.INTERNET`. Artifact `15822295660` is a debug validation APK, not a production-signed release. Archive SHA-256: `c895fe62207bac47fe78add117c8e8caef4157779f2a825c634d48869842be19`.
+
+The offline policy test recursively scans every GDScript file under `project/scripts` for network, process-execution, Java bridge and tracking/advertising API markers. The post-export manifest check independently verifies the actual packaged permission list. These controls reduce accidental integration risk but are not a formal penetration test, dependency provenance audit or legal privacy opinion. Before publication, repeat the manifest/permission audit on the final production-signed APK and review the complete exported dependency/resource inventory. Local save files remain unencrypted and unauthenticated by design; do not store secrets in them.
+
+The source review also identified a useful localization regression gap: fallback behaviour for unsupported locale identifiers and missing translation keys was implemented but not directly asserted. Additional tests are being added for those behaviours and both directions of locale toggling; these tests are not validated until a fresh full Android workflow passes on their exact commit.
