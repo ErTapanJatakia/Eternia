@@ -751,7 +751,11 @@ func _draw_region_environment(bounds: Vector2) -> void:
 	var drowned := Color(0.025, 0.095, 0.12)
 	var celestial := Color(0.055, 0.045, 0.14)
 	var ground: Color = [verdant, frost, ashen, drowned, celestial][clampi(region_index, 0, 4)]
-	draw_rect(Rect2(Vector2.ZERO, bounds), ground, true)
+	# Environment geometry is authored in the 1280x720 world coordinate space.
+	# Scale it as one canvas item so compact viewports cannot create self-intersecting polygons.
+	var environment_scale := Vector2(bounds.x / 1280.0, bounds.y / 720.0)
+	draw_set_transform(Vector2.ZERO, 0.0, environment_scale)
+	draw_rect(Rect2(Vector2.ZERO, Vector2(1280.0, 720.0)), ground, true)
 
 	match region_index:
 		0:
@@ -832,6 +836,9 @@ func _draw_region_environment(bounds: Vector2) -> void:
 				draw_circle(star, 3.5, Color(0.85, 0.83, 1.0, 0.78))
 			draw_polyline(PackedVector2Array([Vector2(150, 240), Vector2(330, 300), Vector2(500, 210), Vector2(670, 235), Vector2(820, 190), Vector2(1130, 245)]), Color(0.56, 0.52, 0.88, 0.42), 2.0)
 			draw_polyline(PackedVector2Array([Vector2(330, 300), Vector2(390, 510), Vector2(600, 590), Vector2(920, 505), Vector2(1040, 590)]), Color(0.56, 0.52, 0.88, 0.32), 2.0)
+
+	# Do not leak the environment scale into the HUD, grid, shards or entities.
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _draw_tree_cluster(center: Vector2, scale: float) -> void:
