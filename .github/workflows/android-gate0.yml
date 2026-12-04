@@ -135,6 +135,12 @@ jobs:
             exit 1
           fi
 
+      - name: Test original art, animation, audio and persisted mute settings
+        working-directory: project
+        run: |
+          set -euo pipefail
+          godot --headless --path . --script res://tests/creative_integration_test.gd
+
       - name: Test English and Russian localization parity
         working-directory: project
         run: |
