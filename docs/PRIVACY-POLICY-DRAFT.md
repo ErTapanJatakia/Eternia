@@ -3,7 +3,7 @@
 > **Draft status:** Engineering draft for publisher/owner and legal review. This is not an approved legal policy and must not be submitted to RuStore or published until the publisher identity, contact details, jurisdictional requirements and final production build have been confirmed.
 
 **App:** ETERNIA  
-**Package:** `com.eternia.game` (current engineering identity; final store identity remains subject to owner confirmation)  
+**Package:** `com.eternia.game` (owner-confirmed Android application identity)  
 **Publisher:** [Insert legal publisher/developer name]  
 **Contact:** [Insert monitored privacy/support email]  
 **Effective date:** [Insert publication date]  

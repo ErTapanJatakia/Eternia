@@ -1,13 +1,13 @@
 # ETERNIA — RuStore Listing Metadata Draft
 
-> **Status:** Draft for owner review only. Not a submission-ready listing. Confirm the final publisher account, package identity, version, age/content questionnaire, platform character limits and store policy requirements before entering this metadata in RuStore.
+> **Status:** Draft for owner review only. Not a submission-ready listing. Confirm the final publisher account, release version, age/content questionnaire, platform character limits and store policy requirements before entering this metadata in RuStore.
 
 ## App identity
 
 | Field | Draft value | Owner action |
 |---|---|---|
 | App title | ETERNIA (7 characters) | Confirm final brand spelling; RuStore limit is 30 characters |
-| Package | `com.eternia.game` | Confirm final package/store identity |
+| Package | `com.eternia.game` | Owner-confirmed Android package identity; recheck exact match during production-signed APK audit |
 | Current engineering version | 0.0.1 / version code 1 | Set release version after signing/release freeze |
 | Category | Role-playing / Adventure | Select from current RuStore game categories and required in-game content labels; owner must confirm |
 | Monetization | No ads / no in-app purchases in current implementation | Recheck final APK |
@@ -149,7 +149,7 @@ These notes are not an age-rating recommendation. The owner must inspect the fin
 ## Store submission fields still requiring owner confirmation
 
 - Legal publisher/developer identity and support contact.
-- Final package name, version name and version code.
+- Release version name and version code; package identity `com.eternia.game` is owner-confirmed and must be preserved.
 - RuStore account ownership and signing/upload credentials.
 - Age rating/content questionnaire and target audience.
 - Store category and all current text/asset character limits.
