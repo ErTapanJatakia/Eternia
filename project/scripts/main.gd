@@ -16,6 +16,7 @@ const SHARD_POSITIONS := [
 	Vector2(690, 365)
 ]
 const AUTOSAVE_INTERVAL_SECONDS := 10.0
+const MAX_SIMULATION_DELTA := 0.25
 
 var localization
 var player: Node2D
@@ -765,7 +766,7 @@ func _update_progress() -> void:
 
 
 func _process(_delta: float) -> void:
-	if not is_finite(_delta) or _delta <= 0.0:
+	if not is_finite(_delta) or _delta <= 0.0 or _delta > MAX_SIMULATION_DELTA:
 		return
 	if not world_active or paused or get_tree().paused:
 		return
