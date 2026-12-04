@@ -17,7 +17,14 @@ func clamp_to_world_bounds() -> void:
 	position.x = clampf(position.x, WORLD_MARGIN, WORLD_WIDTH - WORLD_MARGIN)
 	position.y = clampf(position.y, WORLD_TOP_BOUND, WORLD_HEIGHT - WORLD_MARGIN)
 
+const MAX_ACTION_DURATION := 0.6
+const VALID_PLAYER_ACTIONS := ["attack", "hit", "interact"]
+
 func play_action(action: String, duration: float = 0.24) -> void:
+	# Animation requests are external inputs: reject unknown states and invalid
+	# durations before they can leave the action timer non-finite or unbounded.
+	if not VALID_PLAYER_ACTIONS.has(action) or not is_finite(duration) or duration <= 0.0 or duration > MAX_ACTION_DURATION:
+		return
 	action_state = action
 	action_remaining = duration
 	queue_redraw()

@@ -1737,3 +1737,14 @@ The visual-effects process now rejects non-finite, non-positive and oversized fr
 - Milestone 231: verify oversized-frame no-op and bounded-frame transient-effect expiry — implemented.
 
 Full Android Gate 0 validation is pending on the exact commit containing this change.
+
+
+## Player action-request hardening — 4 December 2026
+
+Player animation requests now accept only the supported `attack`, `hit` and `interact` states and reject non-finite, non-positive or greater-than-0.6-second durations before changing the current action state or timer. Regression coverage injects an unknown action, NaN duration, negative duration and oversized duration, then verifies the active animation state and timer remain unchanged.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 232 | Restrict player action requests to supported animation states and finite bounded durations | Implemented; exact-SHA Gate 0 pending |
+| 233 | Verify malformed action requests preserve the active animation state and duration | Implemented; exact-SHA Gate 0 pending |
+
