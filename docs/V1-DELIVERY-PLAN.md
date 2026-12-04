@@ -1126,3 +1126,20 @@ A further compact-layout review identified that independently scaling X and Y to
 - The five-region compact render regression remains in place.
 
 This supersedes the earlier non-uniform X/Y world-root scaling recorded under milestones 148–150. The corrected aspect-preserving implementation and updated regression are committed but still require a fresh workflow. No render, export or physical-device pass is claimed.
+## Integration tracker update — milestone 152 — preserve world geometry aspect ratio — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 152 | Replace non-uniform world scaling with a uniform fit scale, center the canonical 1280×720 world in the compact viewport, and add explicit scale/offset assertions | Implemented in `aa2369c51b9015e22cf0f2c944cb4d2340c9c5a9`; regression updated in `d621f733b9979c847dfc20964e27b9bef6e77799`; pending CI |
+
+At 915×412, the world uses a uniform `412/720` scale and a horizontal letterbox offset of approximately 91.5 logical pixels on each side. This prevents distortion of circular characters, portals and environment details. The viewport-relative CanvasLayer HUD remains independent. This supersedes the earlier non-uniform X/Y scaling in the first whole-world implementation.
+
+Latest implementation chain:
+- `bc7e21b` — whole-world root transform (initially non-uniform; superseded).
+- `6b8b791` — canonical player bounds.
+- `5a93cc6` — five-region compact render regression.
+- `aa2369c` — aspect-preserving uniform fit and centered letterboxing.
+- `d621f73` — tests for uniform scale and centering.
+- `d221742` — delivery-plan evidence update.
+
+All current rendering and compact-layout changes remain pending a fresh full Android workflow. No previous check-run validates these commits.
