@@ -992,3 +992,13 @@ The latest completed full Android workflow is Run #217, superseding Run #213 as 
 The new test in `project/tests/save_manager_test.gd` exercises the actual `GAMEPLAY.to_dict()` output after progression from level 98 with a large XP award. It verifies the terminal level and threshold, confirms the XP remains below the threshold, passes the resulting runtime snapshot to `SAVE_MANAGER._is_valid_gameplay_state()`, verifies subsequent XP leaves the terminal snapshot unchanged, and confirms the validator rejects a terminal XP value equal to its threshold. This is cross-module regression coverage; no runtime behaviour or save schema was changed.
 
 Run #217 remains the latest completed full Android workflow and passed on `e2c95c2`. The new test commit `99050c5` is now the PR head; GitHub currently reports no workflow run or commit status for this commit. Do not claim the new cross-module test has passed until a run explicitly tests this commit. PR #8 remains open and mergeable, and stays unmerged pending final acceptance and final-candidate validation.
+
+## Integration tracker update — milestone 143 — terminal progression persistence round-trip — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 143 | Persist the actual runtime-generated level-99 progression snapshot through the save manager, read it back, and assert exact gameplay-state equality | Test committed in `e78f9199c1179e9827badfd9244dcbe426d21242`; automated validation pending |
+
+The save-manager regression now uses the runtime-generated level-99 state as the initial save payload and verifies the exact gameplay dictionary survives the save/load round-trip. This extends milestone 142 from validator acceptance to persistence round-trip coverage. It changes test fixtures only; no runtime logic or save schema is changed.
+
+The latest completed full Android run remains Run #217 (`47236458218`) on `e2c95c2`. The current branch includes later test and documentation commits; Run #217 does not validate those later commits. GitHub Actions has not yet reported a run for the additional test commits, so milestones 142–143 remain pending automated execution.
