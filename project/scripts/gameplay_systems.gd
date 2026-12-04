@@ -14,6 +14,8 @@ const PLAYER_MAX_HEALTH := 100
 const ENEMY_AGGRO_RANGE := 290.0
 const ENEMY_ATTACK_RANGE := 46.0
 const PLAYER_ATTACK_RANGE := 96.0
+const ENEMY_MIN_POSITION := Vector2(28.0, 155.0)
+const ENEMY_MAX_POSITION := Vector2(1252.0, 692.0)
 
 var region_index := 0
 var level := 1
@@ -79,6 +81,8 @@ func update_world(player_position: Vector2, delta: float) -> bool:
 		if distance <= ENEMY_AGGRO_RANGE and distance > ENEMY_ATTACK_RANGE:
 			var direction := (player_position - enemy_position).normalized()
 			enemy_position += direction * (42.0 + region_index * 5.0) * delta
+			enemy_position.x = clampf(enemy_position.x, ENEMY_MIN_POSITION.x, ENEMY_MAX_POSITION.x)
+			enemy_position.y = clampf(enemy_position.y, ENEMY_MIN_POSITION.y, ENEMY_MAX_POSITION.y)
 			enemy["position"] = enemy_position
 		elif distance <= ENEMY_ATTACK_RANGE and attack_timer <= 0.0:
 			player_health = maxi(0, player_health - maxi(1, 7 + region_index * 2 - armor_tier * 2))
