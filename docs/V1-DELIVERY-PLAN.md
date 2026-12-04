@@ -1708,3 +1708,22 @@ The virtual joystick now rejects non-finite pointer coordinates, non-finite/zero
 | 220 | Verify zero-size reset, NaN reset and finite radius clamping | Implemented; CI pending |
 
 Run #313 passed on exact documentation candidate SHA `b8618a860a135cbab2a202633635515bedb3f10c` (Run ID `47279915264`). Its debug validation artifact is `15814679309`, archive SHA-256 `e2a55f091b8f0c91d4ffeaf28bd26cbd4c09df1d12c5de1bc6a2768f3e7a5ebf`. The joystick commits above are newer than Run #313 and require a fresh full Android Gate 0.
+
+
+## Simulation frame and world-boundary hardening — 4 December 2026
+
+Player, main-loop and world-simulation updates now reject frame deltas above 0.25 seconds before mutating movement, animation, autosave, enemy timers or combat state. The world simulation also rejects player coordinates outside the canonical playable bounds before processing enemy pursuit or attacks. This prevents debugger pauses, severe frame stalls or malformed coordinates from producing large movement jumps and unintended combat updates.
+
+- `d6dc599c883b86b17ec38221252c3af21b4eb45c` — bound player-controller simulation frame deltas.
+- `57685714569d7add3517d64a15b3875ba1e81900` — bound main gameplay-loop frame deltas before autosave and world updates.
+- `0220507d191faabb1aa7e0042171b599dcb8bb2e` — reject oversized world frames and out-of-world player coordinates.
+- `3361f4f68c9d21233f0491fb9718c6e3040cca8b` — add regression coverage for oversized frame deltas and out-of-world simulation input.
+
+| # | Integration milestone | Status / evidence |
+|---:|---|---|
+| 223 | Reject oversized player-controller frame deltas before movement/animation mutation | Implemented; full Gate 0 pending |
+| 224 | Reject oversized main-loop frame deltas before autosave and gameplay mutation | Implemented; full Gate 0 pending |
+| 225 | Reject oversized world-simulation frames and player coordinates outside canonical world bounds | Implemented; full Gate 0 pending |
+| 226 | Verify oversized frames preserve player/enemy positions, animation/action timers, enemy attack timers and health | Implemented; full Gate 0 pending |
+
+The 0.25-second guard is a fail-closed simulation bound, not a change to normal input cadence. The next full Android Gate 0 must validate the exact candidate containing milestones 223–226.
