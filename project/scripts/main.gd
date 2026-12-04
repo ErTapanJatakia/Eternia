@@ -753,7 +753,7 @@ func _draw_region_environment(bounds: Vector2) -> void:
 	var ground: Color = [verdant, frost, ashen, drowned, celestial][clampi(region_index, 0, 4)]
 	# Environment geometry is authored in the 1280x720 world coordinate space.
 	# Scale it as one canvas item so compact viewports cannot create self-intersecting polygons.
-	var environment_scale := Vector2(bounds.x / 1280.0, bounds.y / 720.0)
+	var environment_scale := Vector2(1280.0 / 1280.0, 720.0 / 720.0)
 	draw_set_transform(Vector2.ZERO, 0.0, environment_scale)
 	draw_rect(Rect2(Vector2.ZERO, Vector2(1280.0, 720.0)), ground, true)
 
@@ -763,13 +763,13 @@ func _draw_region_environment(bounds: Vector2) -> void:
 			var trail := PackedVector2Array([
 				Vector2(0, 515), Vector2(190, 455), Vector2(360, 475),
 				Vector2(520, 390), Vector2(700, 410), Vector2(860, 325),
-				Vector2(1050, 345), Vector2(bounds.x, 285),
-				Vector2(bounds.x, 385), Vector2(1060, 445), Vector2(880, 430),
+				Vector2(1050, 345), Vector2(1280.0, 285),
+				Vector2(1280.0, 385), Vector2(1060, 445), Vector2(880, 430),
 				Vector2(710, 515), Vector2(530, 490), Vector2(365, 565),
 				Vector2(170, 550), Vector2(0, 610)
 			])
 			draw_colored_polygon(trail, Color(0.22, 0.19, 0.11, 0.78))
-			draw_polyline(PackedVector2Array([Vector2(0, 515), Vector2(190, 455), Vector2(360, 475), Vector2(520, 390), Vector2(700, 410), Vector2(860, 325), Vector2(1050, 345), Vector2(bounds.x, 285)]), Color(0.48, 0.42, 0.25, 0.8), 5.0)
+			draw_polyline(PackedVector2Array([Vector2(0, 515), Vector2(190, 455), Vector2(360, 475), Vector2(520, 390), Vector2(700, 410), Vector2(860, 325), Vector2(1050, 345), Vector2(1280.0, 285)]), Color(0.48, 0.42, 0.25, 0.8), 5.0)
 			for point in [Vector2(90, 235), Vector2(205, 345), Vector2(430, 235), Vector2(620, 275), Vector2(830, 220), Vector2(1080, 220), Vector2(1160, 560), Vector2(930, 585), Vector2(420, 625), Vector2(180, 625)]:
 				_draw_tree_cluster(point, 1.0)
 			for point in [Vector2(460, 315), Vector2(740, 570), Vector2(1000, 505)]:
@@ -779,15 +779,15 @@ func _draw_region_environment(bounds: Vector2) -> void:
 			draw_colored_polygon(PackedVector2Array([
 				Vector2(0, 360), Vector2(210, 300), Vector2(390, 350),
 				Vector2(570, 285), Vector2(760, 340), Vector2(930, 275),
-				Vector2(bounds.x, 320), Vector2(bounds.x, 410),
+				Vector2(1280.0, 320), Vector2(1280.0, 410),
 				Vector2(930, 375), Vector2(760, 440), Vector2(570, 375),
 				Vector2(390, 445), Vector2(210, 390), Vector2(0, 445)
 			]), Color(0.18, 0.42, 0.55, 0.62))
-			draw_polyline(PackedVector2Array([Vector2(0, 360), Vector2(210, 300), Vector2(390, 350), Vector2(570, 285), Vector2(760, 340), Vector2(930, 275), Vector2(bounds.x, 320)]), Color(0.56, 0.78, 0.88, 0.75), 4.0)
-			draw_polyline(PackedVector2Array([Vector2(0, 445), Vector2(210, 390), Vector2(390, 445), Vector2(570, 375), Vector2(760, 440), Vector2(930, 375), Vector2(bounds.x, 410)]), Color(0.56, 0.78, 0.88, 0.55), 4.0)
+			draw_polyline(PackedVector2Array([Vector2(0, 360), Vector2(210, 300), Vector2(390, 350), Vector2(570, 285), Vector2(760, 340), Vector2(930, 275), Vector2(1280.0, 320)]), Color(0.56, 0.78, 0.88, 0.75), 4.0)
+			draw_polyline(PackedVector2Array([Vector2(0, 445), Vector2(210, 390), Vector2(390, 445), Vector2(570, 375), Vector2(760, 440), Vector2(930, 375), Vector2(1280.0, 410)]), Color(0.56, 0.78, 0.88, 0.55), 4.0)
 			for point in [Vector2(130, 235), Vector2(370, 560), Vector2(650, 220), Vector2(890, 555), Vector2(1120, 220)]:
 				_draw_crystal_cluster(point, 1.0)
-			for x in range(80, int(bounds.x), 190):
+			for x in range(80, int(1280.0), 190):
 				draw_arc(Vector2(x, 610), 42.0, PI, TAU, 32, Color(0.72, 0.85, 0.92, 0.28), 3.0)
 		2:
 			# Ashen Dominion: fractured lava seams, scorched ground and basalt vents.
@@ -811,15 +811,15 @@ func _draw_region_environment(bounds: Vector2) -> void:
 			draw_colored_polygon(PackedVector2Array([
 				Vector2(0, 265), Vector2(220, 225), Vector2(360, 285),
 				Vector2(520, 250), Vector2(680, 305), Vector2(850, 255),
-				Vector2(1030, 300), Vector2(bounds.x, 260), Vector2(bounds.x, 355),
+				Vector2(1030, 300), Vector2(1280.0, 260), Vector2(1280.0, 355),
 				Vector2(1030, 390), Vector2(850, 345), Vector2(680, 395),
 				Vector2(520, 340), Vector2(360, 380), Vector2(220, 325), Vector2(0, 360)
 			]), Color(0.08, 0.32, 0.39, 0.68))
-			draw_polyline(PackedVector2Array([Vector2(0, 265), Vector2(220, 225), Vector2(360, 285), Vector2(520, 250), Vector2(680, 305), Vector2(850, 255), Vector2(1030, 300), Vector2(bounds.x, 260)]), Color(0.28, 0.62, 0.66, 0.65), 4.0)
-			draw_polyline(PackedVector2Array([Vector2(0, 360), Vector2(220, 325), Vector2(360, 380), Vector2(520, 340), Vector2(680, 395), Vector2(850, 345), Vector2(1030, 390), Vector2(bounds.x, 355)]), Color(0.28, 0.62, 0.66, 0.5), 4.0)
+			draw_polyline(PackedVector2Array([Vector2(0, 265), Vector2(220, 225), Vector2(360, 285), Vector2(520, 250), Vector2(680, 305), Vector2(850, 255), Vector2(1030, 300), Vector2(1280.0, 260)]), Color(0.28, 0.62, 0.66, 0.65), 4.0)
+			draw_polyline(PackedVector2Array([Vector2(0, 360), Vector2(220, 325), Vector2(360, 380), Vector2(520, 340), Vector2(680, 395), Vector2(850, 345), Vector2(1030, 390), Vector2(1280.0, 355)]), Color(0.28, 0.62, 0.66, 0.5), 4.0)
 			for point in [Vector2(160, 520), Vector2(430, 205), Vector2(700, 555), Vector2(1010, 500)]:
 				_draw_ruin_column(point, 1.0)
-			for x in range(100, int(bounds.x), 220):
+			for x in range(100, int(1280.0), 220):
 				draw_arc(Vector2(x, 590), 48.0, 0.0, PI, 36, Color(0.32, 0.72, 0.75, 0.38), 2.0)
 		4:
 			# Celestial Divide: floating isles, starfield and fractured constellation paths.
