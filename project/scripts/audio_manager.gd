@@ -40,15 +40,19 @@ func play_effect(kind: String) -> void:
 	if not enabled:
 		return
 	var profile: Dictionary = {
-		"attack": [190.0, 92.0, 0.16],
-		"hit": [310.0, 145.0, 0.12],
-		"interact": [520.0, 780.0, 0.19],
-		"collect": [660.0, 990.0, 0.24],
-		"portal": [260.0, 520.0, 0.42],
-		"level": [440.0, 880.0, 0.48],
-		"defeat": [150.0, 65.0, 0.32]
-	}.get(kind, [360.0, 540.0, 0.14])
-	effects_player.stream = _make_tone(float(profile[0]), float(profile[1]), float(profile[2]))
+		"attack": {"start_hz": 190.0, "end_hz": 92.0, "duration": 0.16},
+		"hit": {"start_hz": 310.0, "end_hz": 145.0, "duration": 0.12},
+		"interact": {"start_hz": 520.0, "end_hz": 780.0, "duration": 0.19},
+		"collect": {"start_hz": 660.0, "end_hz": 990.0, "duration": 0.24},
+		"portal": {"start_hz": 260.0, "end_hz": 520.0, "duration": 0.42},
+		"level": {"start_hz": 440.0, "end_hz": 880.0, "duration": 0.48},
+		"defeat": {"start_hz": 150.0, "end_hz": 65.0, "duration": 0.32}
+	}.get(kind, {"start_hz": 360.0, "end_hz": 540.0, "duration": 0.14})
+	effects_player.stream = _make_tone(
+		float(profile.get("start_hz", 360.0)),
+		float(profile.get("end_hz", 540.0)),
+		float(profile.get("duration", 0.14))
+	)
 	effects_player.play()
 	_effect_serial += 1
 
