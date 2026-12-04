@@ -612,7 +612,7 @@ func _attack() -> void:
 		return
 	var level_before: int = int(gameplay.level)
 	var nearest_enemy_position := Vector2.ZERO
-	var nearest_enemy_distance := gameplay.PLAYER_ATTACK_RANGE
+	var nearest_enemy_distance: float = float(gameplay.PLAYER_ATTACK_RANGE)
 	for enemy in gameplay.enemies:
 		if bool(enemy.get("alive", false)):
 			var enemy_position: Vector2 = enemy.get("position", Vector2.ZERO)
