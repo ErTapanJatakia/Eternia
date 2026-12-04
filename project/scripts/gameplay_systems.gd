@@ -2,6 +2,7 @@ extends RefCounted
 ## Offline RPG state, encounters and progression. All simulation remains local.
 
 const SAVE_VERSION := 4
+const MAX_LEVEL := 99
 const REGIONS := [
 	{"id":"verdant","name_key":"region_verdant","description_key":"region_verdant_desc","npc_key":"npc_lyra","npc_position":Vector2(340, 330),"enemy_positions":[Vector2(560, 280),Vector2(760, 480),Vector2(980, 300)]},
 	{"id":"frostveil","name_key":"region_frostveil","description_key":"region_frostveil_desc","npc_key":"npc_kael","npc_position":Vector2(300, 300),"enemy_positions":[Vector2(520, 480),Vector2(760, 260),Vector2(1010, 450)]},
@@ -209,12 +210,18 @@ func _living_enemies() -> int:
 
 
 func _add_xp(amount: int) -> void:
+	if amount <= 0 or level >= MAX_LEVEL:
+		return
 	xp += amount
-	while xp >= xp_to_next:
+	while xp >= xp_to_next and level < MAX_LEVEL:
 		xp -= xp_to_next
 		level += 1
 		xp_to_next = 100 + (level - 1) * 50
 		inventory.field_ration += 1
+	if level >= MAX_LEVEL:
+		# Keep the terminal progression state inside the save validator's
+		# canonical XP range; excess XP cannot create an unsaveable level 100.
+		xp = mini(xp, xp_to_next - 1)
 
 
 func to_dict() -> Dictionary:
