@@ -945,3 +945,12 @@ Artifact `15788610227`, size 28,374,691 bytes; archive SHA-256 `5940b438a8134812
 |---:|---|---|
 | 137 | Assert every authored enemy spawn point in all five regions is inside the same simulation/save coordinate bounds | Test added in `4786fca153af37b9219bcb1d25d064bb659b68e0`; full Android workflow has not yet been observed for this commit, so validation remains pending |
 
+
+
+## Integration tracker update — milestone 138 — level-cap and XP overflow safety — 4 December 2026
+
+| # | Milestone | Status |
+|---:|---|---|
+| 138 | Prevent progression from exceeding the save validator's supported level-99 ceiling; keep terminal XP below the canonical threshold and add overflow regression coverage | Implemented in runtime commit `0d5c3a4c09ea455340affe5efcaccfa08b2b4b70` and test commit `f2de18b5a4817a325d3609a9819939f17de9465a`; full Android workflow pending |
+
+The `_add_xp` progression loop now stops at level 99, rejects non-positive awards and clamps residual XP below the level-99 threshold. This prevents a level-100 state that the existing semantic save validator would reject. The new regression covers a large XP award near the cap and verifies subsequent awards cannot mutate capped progression. This change is not yet CI-validated.
