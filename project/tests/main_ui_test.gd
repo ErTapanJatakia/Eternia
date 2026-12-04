@@ -121,9 +121,14 @@ func _run_tests() -> void:
 	await process_frame
 	var phone_size: Vector2 = compact_viewport.get_visible_rect().size
 	_expect(is_equal_approx(phone_size.x, 915.0) and is_equal_approx(phone_size.y, 412.0), "compact landscape fixture applies the exact 915x412 viewport dimensions")
-	var compact_environment_scale: Vector2 = compact_main.call("_region_environment_scale", phone_size)
-	_expect(is_equal_approx(compact_environment_scale.x, 915.0 / 1280.0), "regional environment scales authored width to the compact viewport")
-	_expect(is_equal_approx(compact_environment_scale.y, 412.0 / 720.0), "regional environment scales authored height to the compact viewport")
+	var compact_world_scale: Vector2 = compact_main.scale
+	_expect(is_equal_approx(compact_world_scale.x, 915.0 / 1280.0), "complete world scales authored width to the compact viewport")
+	_expect(is_equal_approx(compact_world_scale.y, 412.0 / 720.0), "complete world scales authored height to the compact viewport")
+	var compact_player: Node2D = compact_main.get("player")
+	compact_player.position = Vector2(5000.0, 5000.0)
+	compact_player.call("clamp_to_world_bounds")
+	_expect(is_equal_approx(compact_player.position.x, 1252.0), "compact viewport retains canonical world-space player X boundary")
+	_expect(is_equal_approx(compact_player.position.y, 692.0), "compact viewport retains canonical world-space player Y boundary")
 	compact_main.call("_show_title")
 	compact_main.call("_layout_interface")
 	var title_buttons: Array[Control] = [
