@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest PR head `419b6ec32a154d24098593597bc5224e458bb5bf`. Run #237 (`47246696876`) completed successfully on workflow/source commit `d1b33b995fd72979239f4bb335a873a80e8643bb`; all substantive Android Gate 0 steps, including the newly explicit min SDK 24 and target SDK 36 manifest assertions, passed. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**. Run #237 does not test the later documentation-only head `419b6ec`; the workflow change itself and exported APK were tested at `d1b33b9`.
+**Current candidate (4 December 2026):** PR #8 is open and unmerged on `v1/regional-world-environments` against `main`; latest source commit `a55e18f66eba9a1d308e11e5d3a5f979021d53ce` adds recursive runtime-script coverage to the offline policy test. Run #237 (`47246696876`) completed successfully on workflow/source commit `d1b33b995fd72979239f4bb335a873a80e8643bb`; all substantive Android Gate 0 steps, including explicit min SDK 24 and target SDK 36 manifest assertions, passed. The new offline-test change is awaiting its own fresh workflow and must not be represented as covered by Run #237. PR #8 is intentionally held for the single comprehensive physical acceptance at **24:00 IST on 4 December 2026**. Run #237 does not test the later documentation-only head `419b6ec`; the workflow change itself and exported APK were tested at `d1b33b9`.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -50,7 +50,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and active-play/pause save-failure feedback passed through Run #211 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Pending | Profile representative low/mid-tier Android devices; optimize evidence-backed bottlenecks |
 | E-026 | Crash handling and save integrity | Run #211 passed positive semantic gameplay-save acceptance after Run #210 malformed inventory/enemy fallback, XP invariants and enemy alive/health consistency; physical acceptance pending | Run #200 recovery repair; Run #205 semantic field checks; Run #208 malformed inventory/enemy and XP invariants; Run #210 rejects contradictory alive/health pairs and recovers valid backup |
-| E-027 | Security and privacy review | Run #237 offline/manifest gates passed, including explicit SDK assertions; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; save semantic validation/recovery, backup preservation and enemy-state consistency covered by regression; bilingual privacy draft prepared |
+| E-027 | Security and privacy review | Run #237 offline/manifest gates passed, including explicit SDK assertions; recursive runtime-script scan added in `a55e18f` and awaiting CI; final production release review pending | No INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, Android game category and landscape orientation verified; save semantic validation/recovery, backup preservation and enemy-state consistency covered by regression; bilingual privacy draft prepared |
 | E-028 | Full regression and device testing | Full Android regression passed Run #237; 52-point physical acceptance pending | Run #237 full Android gate plus positive semantic-save acceptance for canonical progression and consistent enemy states |
 | E-029 | Release signing and version management | Owner input | Production keystore/password custody and final version approval |
 | E-030 | App icon, screenshots and store assets | Interim icon registered and packaged; RuStore screenshot capture plan prepared; final store icon and actual phone/tablet screenshots pending | Run #211 packaged icon resource verified; RuStore requires 512×512 PNG/JPG icon and at least three phone screenshots; capture plan is in `docs/RUSTORE-METADATA-DRAFT.md` |
@@ -1215,3 +1215,14 @@ GitHub Actions Run #237 completed successfully:
 | 162 | Complete full Android Gate 0 with the hardened manifest audit and archive the validated debug candidate | Passed Run #237 (`47246696876`) on `d1b33b9` |
 
 The current PR head at documentation refresh is `419b6ec32a154d24098593597bc5224e458bb5bf`; Run #237 tested `d1b33b995fd72979239f4bb335a873a80e8643bb`. Do not conflate the later documentation-only head with the tested workflow/source SHA. PR #8 remains open and unmerged pending the owner's single 52-point physical acceptance at 24:00 IST and any defect remediation.
+
+
+## Offline policy scan coverage hardening — 4 December 2026
+
+The offline/privacy regression previously enumerated a fixed list of runtime scripts. This could miss a newly added GDScript file under `project/scripts/`. Commit `a55e18f66eba9a1d308e11e5d3a5f979021d53ce` changes the test to recursively discover every `.gd` file under `res://scripts`, sort the discovered paths, verify the six required core scripts are present, and apply the existing forbidden network API and third-party tracking/advertising marker checks to every discovered runtime script.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 163 | Make offline/privacy static policy scan cover every runtime GDScript, including future nested scripts | Implemented in `a55e18f`; pending fresh Android Gate 0 workflow |
+
+Run #237 remains the latest completed passing Android workflow and tested `d1b33b9`; it does not validate this test-only source change. A fresh workflow is expected from the push of `a55e18f`.
