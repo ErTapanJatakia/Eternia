@@ -133,6 +133,14 @@ func _run_tests() -> void:
 	_expect(is_equal_approx(compact_player.position.x, 1252.0), "compact viewport retains canonical world-space player X boundary")
 	_expect(is_equal_approx(compact_player.position.y, 692.0), "compact viewport retains canonical world-space player Y boundary")
 	var compact_gameplay = compact_main.get("gameplay")
+	var enemy_positions_snapshot: Array[Vector2] = []
+	for enemy in compact_gameplay.enemies:
+		enemy_positions_snapshot.append(enemy.get("position", Vector2.ZERO))
+	_expect(not bool(compact_main.call("_enemy_positions_changed", enemy_positions_snapshot)), "static enemy positions do not request a world redraw")
+	var original_enemy_position: Vector2 = compact_gameplay.enemies[0].position
+	compact_gameplay.enemies[0].position = original_enemy_position + Vector2(1.0, 0.0)
+	_expect(bool(compact_main.call("_enemy_positions_changed", enemy_positions_snapshot)), "moving an enemy requests a world redraw")
+	compact_gameplay.enemies[0].position = original_enemy_position
 	for region_index in range(5):
 		compact_gameplay.region_index = region_index
 		compact_main.queue_redraw()
