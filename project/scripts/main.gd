@@ -70,6 +70,8 @@ func _ready() -> void:
 	_build_interface()
 	_refresh_text()
 	_show_title()
+	_layout_world()
+	get_viewport().size_changed.connect(_layout_world)
 	get_viewport().size_changed.connect(_layout_interface)
 	queue_redraw()
 
@@ -743,11 +745,18 @@ func _exit_tree() -> void:
 
 
 
-func _region_environment_scale(bounds: Vector2) -> Vector2:
-	return Vector2(maxf(bounds.x, 1.0) / 1280.0, maxf(bounds.y, 1.0) / 720.0)
+func _world_viewport_scale(viewport_size: Vector2) -> Vector2:
+	return Vector2(maxf(viewport_size.x, 1.0) / 1280.0, maxf(viewport_size.y, 1.0) / 720.0)
 
 
-func _draw_region_environment(bounds: Vector2) -> void:
+func _layout_world() -> void:
+	# All simulation and world drawing stay in the canonical 1280x720 space.
+	# Scale the Node2D world root once; the CanvasLayer HUD is not transformed.
+	scale = _world_viewport_scale(get_viewport_rect().size)
+	queue_redraw()
+
+
+func _draw_region_environment() -> void:
 	var region_index: int = int(gameplay.region_index)
 	var verdant := Color(0.035, 0.105, 0.075)
 	var frost := Color(0.055, 0.105, 0.17)
@@ -755,10 +764,7 @@ func _draw_region_environment(bounds: Vector2) -> void:
 	var drowned := Color(0.025, 0.095, 0.12)
 	var celestial := Color(0.055, 0.045, 0.14)
 	var ground: Color = [verdant, frost, ashen, drowned, celestial][clampi(region_index, 0, 4)]
-	# Environment geometry is authored in the 1280x720 world coordinate space.
-	# Scale it as one canvas item so compact viewports cannot create self-intersecting polygons.
-	var environment_scale := _region_environment_scale(bounds)
-	draw_set_transform(Vector2.ZERO, 0.0, environment_scale)
+	# The parent Node2D applies the viewport transform to all world geometry.
 	draw_rect(Rect2(Vector2.ZERO, Vector2(1280.0, 720.0)), ground, true)
 
 	match region_index:
@@ -841,8 +847,6 @@ func _draw_region_environment(bounds: Vector2) -> void:
 			draw_polyline(PackedVector2Array([Vector2(150, 240), Vector2(330, 300), Vector2(500, 210), Vector2(670, 235), Vector2(820, 190), Vector2(1130, 245)]), Color(0.56, 0.52, 0.88, 0.42), 2.0)
 			draw_polyline(PackedVector2Array([Vector2(330, 300), Vector2(390, 510), Vector2(600, 590), Vector2(920, 505), Vector2(1040, 590)]), Color(0.56, 0.52, 0.88, 0.32), 2.0)
 
-	# Do not leak the environment scale into the HUD, grid, shards or entities.
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 func _draw_tree_cluster(center: Vector2, scale: float) -> void:
@@ -886,8 +890,8 @@ func _draw_ruin_column(center: Vector2, scale: float) -> void:
 
 
 func _draw() -> void:
-	var bounds := get_viewport_rect().size
-	_draw_region_environment(bounds)
+	var bounds := Vector2(1280.0, 720.0)
+	_draw_region_environment()
 	for x in range(0, int(bounds.x), 80):
 		draw_line(Vector2(x, 145), Vector2(x, bounds.y), Color(0.12, 0.19, 0.23, 0.22), 1.0)
 	for y in range(160, int(bounds.y), 80):
