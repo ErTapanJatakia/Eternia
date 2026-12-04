@@ -1150,3 +1150,6 @@ Source review found that the main scene requested a complete redraw on every act
 - Runtime optimization: `9bcc71e87da73de1770c0a1d2d5c516e884f1b76`.
 - Regression coverage: `4d8f780929f72e544298549c72f83252a9c7f7c6` checks that unchanged enemy positions do not request a redraw and changed positions do.
 - Status: implemented; pending Godot UI regression and full Android workflow. No FPS or memory improvement is claimed without profiling on target hardware.
+### Redraw regression follow-up
+
+Static source review of milestone 153 caught a missing `queue_redraw()` statement in the enemy-movement branch before CI execution. The branch now explicitly queues a redraw when dictionary-backed enemy positions change; unchanged positions do not redraw. Corrective commit: `1b66bcb321a98e82b163b9504881e4e23ecbdbee`. The regression test remains in `4d8f780`. This fix is pending the first full workflow on the updated source.
