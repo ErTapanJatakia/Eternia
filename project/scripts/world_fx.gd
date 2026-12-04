@@ -3,6 +3,8 @@ extends Node2D
 
 var elapsed := 0.0
 var transient_effects: Array[Dictionary] = []
+const MAX_TRANSIENT_EFFECTS := 32
+const VALID_EFFECT_KINDS := ["hit", "collect", "portal"]
 const SHARD_POINTS := [Vector2(280,265), Vector2(510,520), Vector2(850,255), Vector2(1030,485), Vector2(690,365)]
 const GUIDE_PALETTES := [
 	[Color(0.32,0.68,0.42), Color(0.92,0.76,0.55)],
@@ -27,9 +29,12 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func trigger_effect(point: Vector2, kind: String) -> void:
-	if not is_finite(point.x) or not is_finite(point.y):
+	if not is_finite(point.x) or not is_finite(point.y) or not VALID_EFFECT_KINDS.has(kind):
 		return
-	transient_effects.append({"position": point, "kind": kind, "age": 0.0, "duration": 0.48})
+	var safe_point := Vector2(clampf(point.x, 0.0, 1280.0), clampf(point.y, 0.0, 720.0))
+	if transient_effects.size() >= MAX_TRANSIENT_EFFECTS:
+		transient_effects.pop_front()
+	transient_effects.append({"position": safe_point, "kind": kind, "age": 0.0, "duration": 0.48})
 	queue_redraw()
 
 func _draw() -> void:
