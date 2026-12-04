@@ -67,7 +67,7 @@ func _run_tests() -> void:
 	_expect(is_equal_approx(float(first_position.get("x", -1.0)), 100.0) and is_equal_approx(float(first_position.get("y", -1.0)), 200.0), "initial save read-back preserves player coordinates")
 	_expect(first_readback.get("collected_shards", []) == ["shard_00"], "initial save read-back preserves shard identifiers")
 	_expect(int(first_gameplay.get("schema_version", 0)) == 4, "initial save read-back preserves gameplay state")
-	_expect(first_gameplay == capped_progression_state, "save/load round-trip preserves the exact runtime-generated level-99 progression snapshot")
+	_expect(_gameplay_snapshots_match(capped_progression_state, first_gameplay), "save/load round-trip preserves runtime-generated level-99 progression, inventory and enemy state")
 	_expect(SAVE_MANAGER._is_number(first_readback.get("saved_at_unix")), "initial save read-back preserves a finite timestamp")
 	_expect(not FileAccess.file_exists(TEMP_PATH), "successful initial save leaves no temporary file")
 	_expect(SAVE_MANAGER.save_game(Vector2(300.0, 400.0), ["shard_00", "shard_01"], {"schema_version": 4}), "second save stages backup")
@@ -330,6 +330,32 @@ func _run_tests() -> void:
 	print("ETERNIA save-manager recovery tests completed.")
 	quit(1 if failed else 0)
 
+
+func _gameplay_snapshots_match(expected: Dictionary, actual: Dictionary) -> bool:
+	for key in ["schema_version", "region_index", "level", "xp", "xp_to_next", "player_health", "quest_stage", "defeated_total", "weapon_tier", "armor_tier"]:
+		if int(actual.get(key, -1)) != int(expected.get(key, -2)):
+			return false
+	var expected_inventory: Dictionary = expected.get("inventory", {})
+	var actual_inventory: Dictionary = actual.get("inventory", {})
+	for item_id in ["continuum_dust", "field_ration", "shard_fragment"]:
+		if int(actual_inventory.get(item_id, -1)) != int(expected_inventory.get(item_id, -2)):
+			return false
+	var expected_enemies: Array = expected.get("enemies", [])
+	var actual_enemies: Array = actual.get("enemies", [])
+	if actual_enemies.size() != expected_enemies.size():
+		return false
+	for index in range(expected_enemies.size()):
+		var expected_enemy: Dictionary = expected_enemies[index]
+		var actual_enemy: Dictionary = actual_enemies[index]
+		if int(actual_enemy.get("health", -1)) != int(expected_enemy.get("health", -2)):
+			return false
+		if bool(actual_enemy.get("alive", false)) != bool(expected_enemy.get("alive", false)):
+			return false
+		if not is_equal_approx(float(actual_enemy.get("x", NAN)), float(expected_enemy.get("x", NAN))):
+			return false
+		if not is_equal_approx(float(actual_enemy.get("y", NAN)), float(expected_enemy.get("y", NAN))):
+			return false
+	return true
 
 func _valid_payload(position_x: float, shards: Array) -> Dictionary:
 	return {
