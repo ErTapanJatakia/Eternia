@@ -1157,3 +1157,27 @@ Static source review of milestone 153 caught a missing `queue_redraw()` statemen
 ### Milestone 157 — compact viewport assertion type correction (4 December 2026)
 
 Run #235 (47244105178) reached the responsive UI test and caught two GDScript parse errors: inferred types could not be resolved for the derived compact gate and world-right-edge screen coordinates. This was a test-fixture typing issue, not a gameplay/runtime failure. Commit 45a3e27a18f165a229674921dcfa2a2f4700b2c2 now declares both derived values explicitly as float. A fresh full Android workflow is running as Run #236 (47244989893) against that exact SHA. Until it completes, the compact-world geometry, five-region render, redraw regression, Android export and manifest audit remain unvalidated on the current candidate. PR #8 remains open and unmerged.
+
+
+## Full compact-world and redraw validation — Run #236 — 4 December 2026
+
+GitHub Actions Run #236 completed successfully on source/test commit `45a3e27a18f165a229674921dcfa2a2f4700b2c2` (workflow run `47244989893`). This is the first successful full Android Gate 0 run after the uniform world-fit, five-region compact render, redraw invalidation and compact boundary/gate assertions were integrated.
+
+Verified from the completed job log:
+- Godot project import and headless startup completed without a reported script/parse error.
+- Save-manager recovery/legacy compatibility tests completed.
+- Gameplay-state validation and bounds tests completed.
+- Responsive UI test completed, including the compact viewport render path; the workflow's polygon triangulation, script and parse error guard did not trigger.
+- English/Russian localization parity tests completed.
+- Offline/privacy policy tests completed.
+- Android debug APK export completed.
+- Exported manifest audit passed for package `com.eternia.game`, min SDK 24, target SDK 36, Android game classification, landscape orientation, exported Godot launcher alias, MAIN/LAUNCHER intent, packaged launcher icon resource and absence of INTERNET permission.
+- Artifact `15794611378` (`eternia-gate0-debug-apk`) uploaded; archive size 28,379,476 bytes; archive SHA-256 `a569e11a9e6388758718450471f45edbd2fd6f85bd135c45c4e2dc9fb39af52e`; expires 11 December 2026. This is a debug validation artifact, not a production-signed release APK.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 158 | Validate uniform compact world fit, centered letterboxing, canonical player bounds, eastern gate visibility and all five regional compact renders | Passed Run #236 on `45a3e27` |
+| 159 | Validate change-driven redraw invalidation and ensure enemy movement explicitly queues redraw | Passed with the responsive UI test in Run #236 on `45a3e27` |
+| 160 | Complete full Android Gate 0 after the compact-world and redraw changes, including offline policy, export and APK manifest audit | Passed Run #236 (`47244989893`) |
+
+The prior pending statements for milestones 152–157 are superseded by this evidence. Run #236 tests `45a3e27`; the documentation-only PR head may be later and is not misrepresented as the tested SHA. PR #8 remains open and unmerged pending the owner's single 52-point physical acceptance session at 24:00 IST on 4 December 2026 and resolution of any resulting defects.
