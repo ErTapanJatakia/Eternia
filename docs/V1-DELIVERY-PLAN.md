@@ -1143,3 +1143,10 @@ Latest implementation chain:
 - `d221742` — delivery-plan evidence update.
 
 All current rendering and compact-layout changes remain pending a fresh full Android workflow. No previous check-run validates these commits.
+## Performance hardening — milestone 153 — change-driven world redraw — 4 December 2026
+
+Source review found that the main scene requested a complete redraw on every active gameplay frame, even though the procedural region background, portal, guide and static shard positions do not change every frame. This repeatedly executes the five-region drawing code unnecessarily. The main loop now snapshots the small enemy-position set and requests a world redraw only when enemy positions actually change; existing event-driven redraws remain for region transitions, attacks, shard collection and player recovery. The player remains a separate child CanvasItem and continues to redraw itself when moving.
+
+- Runtime optimization: `9bcc71e87da73de1770c0a1d2d5c516e884f1b76`.
+- Regression coverage: `4d8f780929f72e544298549c72f83252a9c7f7c6` checks that unchanged enemy positions do not request a redraw and changed positions do.
+- Status: implemented; pending Godot UI regression and full Android workflow. No FPS or memory improvement is claimed without profiling on target hardware.
