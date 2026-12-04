@@ -1,4 +1,6 @@
 name: ETERNIA — Gate 0 Android APK
+# Gate 0 covers project import, runtime regressions, offline policy and Android manifest integrity.
+# Re-run after world-effects and main-loop invalid-input hardening (4 December 2026).
 
 on:
   workflow_dispatch:
