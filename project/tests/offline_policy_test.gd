@@ -59,13 +59,16 @@ func _run_tests() -> void:
 	for required_script in REQUIRED_RUNTIME_SCRIPTS:
 		_expect(runtime_scripts.has(required_script), "required runtime script is included in offline-policy scan: " + required_script)
 
+	_expect(_contains_marker("httpclient", "HTTPClient"), "Offline-policy detector catches lowercase network API markers")
+	_expect(_contains_marker("aDmOb", "AdMob"), "Offline-policy detector catches mixed-case service markers")
+
 	for script_path in runtime_scripts:
 		var source := _read_file(script_path)
 		_expect(not source.is_empty(), "Runtime source is readable: " + script_path)
 		for api_name in FORBIDDEN_RUNTIME_APIS:
-			_expect(not source.contains(api_name), "Offline runtime excludes network API " + api_name + " in " + script_path)
+			_expect(not _contains_marker(source, api_name), "Offline runtime excludes network API " + api_name + " in " + script_path)
 		for service_marker in FORBIDDEN_SERVICE_MARKERS:
-			_expect(not source.contains(service_marker), "Runtime excludes third-party tracking/advertising marker " + service_marker + " in " + script_path)
+			_expect(not _contains_marker(source, service_marker), "Runtime excludes third-party tracking/advertising marker " + service_marker + " in " + script_path)
 
 	print("ETERNIA offline and privacy policy tests completed.")
 	quit(1 if failed else 0)
@@ -81,6 +84,10 @@ func _collect_runtime_scripts(directory_path: String, results: Array[String]) ->
 			results.append(directory_path.path_join(file_name))
 	for child_directory in directory.get_directories():
 		_collect_runtime_scripts(directory_path.path_join(child_directory), results)
+
+
+func _contains_marker(source_text: String, marker: String) -> bool:
+	return source_text.to_lower().contains(marker.to_lower())
 
 
 func _read_file(path: String) -> String:
