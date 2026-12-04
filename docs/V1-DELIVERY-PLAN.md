@@ -1223,6 +1223,21 @@ The offline/privacy regression previously enumerated a fixed list of runtime scr
 
 | # | Milestone | Status / evidence |
 |---:|---|---|
-| 163 | Make offline/privacy static policy scan cover every runtime GDScript, including future nested scripts | Implemented in `a55e18f`; pending fresh Android Gate 0 workflow |
+| 163 | Make offline/privacy static policy scan cover every runtime GDScript, including future nested scripts | Passed Run #238 (`47247745730`) on `a55e18f` |
 
-Run #237 remains the latest completed passing Android workflow and tested `d1b33b9`; it does not validate this test-only source change. A fresh workflow is expected from the push of `a55e18f`.
+## Recursive offline-policy scan verification — Run #238 — 4 December 2026
+
+GitHub Actions Run #238 completed successfully:
+- Run ID: `47247745730`; workflow: ETERNIA — Gate 0 Android APK; job `Build offline Android debug APK` completed / success.
+- Exact tested source/test SHA: `a55e18f66eba9a1d308e11e5d3a5f979021d53ce`.
+- The offline/privacy test completed with `ETERNIA offline and privacy policy tests completed.`; recursive discovery, required-core-script assertions and forbidden network/service marker checks all ran before the workflow advanced.
+- Godot startup, save-manager tests, gameplay validation, responsive UI/render guard, localization parity, Android export and artifact upload completed successfully.
+- APK manifest audit observed and asserted minimum SDK 24 (`sdkVersion:'24'`) and target SDK 36 (`targetSdkVersion:'36'`), package `com.eternia.game`, game classification, landscape orientation, launcher alias/MAIN/LAUNCHER/icon and absence of INTERNET permission.
+- Artifact ID `15794158468`, `eternia-gate0-debug-apk`, 28,380,045 bytes; archive SHA-256 `c439f6504c5a5f875e655fade51e9b1c1e380bbaa29da8463b4e3105c784a41b`; expires 11 December 2026.
+- This is a debug validation APK, not a production-signed release APK.
+
+| # | Milestone | Status / evidence |
+|---:|---|---|
+| 163 | Make offline/privacy static policy scan cover every runtime GDScript, including future nested scripts | Passed Run #238 (`47247745730`) on `a55e18f` |
+
+Run #238 validates `a55e18f`, not the later documentation-only PR head `eee6be67c4c9c0213a55c6ab30f45766bfede8a9`. PR #8 remains open and unmerged pending the owner's single 52-point physical acceptance at 24:00 IST on 4 December 2026, defect remediation if needed, and final full validation on the release candidate.
