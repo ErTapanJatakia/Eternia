@@ -121,7 +121,12 @@ jobs:
         working-directory: project
         run: |
           set -euo pipefail
-          godot --headless --path . --script res://tests/main_ui_test.gd
+          ui_log="$RUNNER_TEMP/eternia-ui.log"
+          godot --headless --path . --script res://tests/main_ui_test.gd 2>&1 | tee "$ui_log"
+          if grep -E "ERROR: Invalid polygon data|SCRIPT ERROR:|Parse Error:" "$ui_log"; then
+            echo "::error::UI regression emitted a rendering or script error."
+            exit 1
+          fi
 
       - name: Test English and Russian localization parity
         working-directory: project
