@@ -296,6 +296,19 @@ func _run_tests() -> void:
 	_expect(idle_systems.enemies[0].position == idle_start, "enemy outside aggro range remains idle")
 	_expect(idle_systems.player_health == GAMEPLAY.PLAYER_MAX_HEALTH, "enemy outside aggro range causes no damage")
 
+	# Pursuit must never move enemies beyond the same world limits used by save validation.
+	var upper_bound_systems = GAMEPLAY.new()
+	upper_bound_systems.enemies[0].position = Vector2(1050.0, 490.0)
+	upper_bound_systems.update_world(Vector2(1250.0, 690.0), 10.0)
+	_expect(upper_bound_systems.enemies[0].position.x == GAMEPLAY.ENEMY_MAX_POSITION.x, "enemy pursuit clamps the right world boundary")
+	_expect(upper_bound_systems.enemies[0].position.y == GAMEPLAY.ENEMY_MAX_POSITION.y, "enemy pursuit clamps the bottom world boundary")
+
+	var lower_bound_systems = GAMEPLAY.new()
+	lower_bound_systems.enemies[0].position = Vector2(228.0, 355.0)
+	lower_bound_systems.update_world(Vector2(28.0, 155.0), 10.0)
+	_expect(lower_bound_systems.enemies[0].position.x == GAMEPLAY.ENEMY_MIN_POSITION.x, "enemy pursuit clamps the left world boundary")
+	_expect(lower_bound_systems.enemies[0].position.y == GAMEPLAY.ENEMY_MIN_POSITION.y, "enemy pursuit clamps the top world boundary")
+
 	print("ETERNIA gameplay-state validation tests completed.")
 	quit(1 if failed else 0)
 
