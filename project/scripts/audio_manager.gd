@@ -39,7 +39,7 @@ func set_region(region_index: int) -> void:
 func play_effect(kind: String) -> void:
 	if not enabled:
 		return
-	var profile := {
+	var profile: Array = {
 		"attack": [190.0, 92.0, 0.16],
 		"hit": [310.0, 145.0, 0.12],
 		"interact": [520.0, 780.0, 0.19],
@@ -81,7 +81,7 @@ func _make_music(region: int) -> AudioStreamWAV:
 		var t := float(i) / float(SAMPLE_RATE)
 		var beat := fposmod(t, 2.0)
 		var note_index := mini(7, int(t / 1.0) % 8)
-		var fundamental := root * notes[note_index]
+		var fundamental: float = root * float(notes[note_index])
 		var pulse := 0.5 + 0.5 * cos(TAU * beat / 2.0)
 		var pad := sin(TAU * root * 0.5 * t) * 0.18 + sin(TAU * root * 1.5 * t) * 0.07
 		var melody := sin(TAU * fundamental * t) * (0.08 + 0.10 * pulse)
