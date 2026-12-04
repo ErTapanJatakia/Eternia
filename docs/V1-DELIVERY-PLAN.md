@@ -1800,3 +1800,11 @@ Run #332 passed all 19 substantive Android Gate 0 stages on exact SHA `e8f85f72e
 - [Run #334](https://github.com/ErTapanJatakia/Eternia/actions/runs/47293193182) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47293193182/artifacts/15821200966).
 
 Integration milestones 238–239: reject malformed persisted save timestamps while preserving legacy-compatible timestamp absence; verify backup recovery and valid timestamp-absent envelope acceptance. Both passed Run #334.
+
+## Full Android Gate 0 evidence refresh — Run #335 — 4 December 2026
+
+- **Run #335** (`47295606660`) completed successfully on the exact PR-head source SHA `7abbb491d252bfcb35846fdf352f4adc8599df1e`. All 19 substantive workflow stages passed: Java/Android toolchain setup, Godot import/startup, save recovery and legacy compatibility, progression integrity, gameplay validation/bounds, responsive UI/modal regression, original art/animation/audio, English/Russian localization, offline/privacy policy, Android debug export, exported manifest audit and artifact upload.
+- The passing manifest audit verifies package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game classification, landscape orientation, exported Godot launcher alias with MAIN/LAUNCHER intents, packaged launcher icon and no INTERNET permission.
+- Artifact `15821103898`, 28,413,733 bytes; archive SHA-256 `b3710afc6c29afdb1049b4124cd38039573bc2a01cf4923e7db03d01ace2ddc9`; expires 11 December 2026. Debug validation APK only; not production-signed.
+- [Run #335](https://github.com/ErTapanJatakia/Eternia/actions/runs/47295606660) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47295606660/artifacts/15821103898).
+- PR #8 remains open and unmerged pending the single owner physical acceptance at 24:00 IST, defect closure if required, final candidate validation and release signing.
