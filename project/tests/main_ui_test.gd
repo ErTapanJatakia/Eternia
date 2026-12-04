@@ -121,6 +121,9 @@ func _run_tests() -> void:
 	await process_frame
 	var phone_size: Vector2 = compact_viewport.get_visible_rect().size
 	_expect(is_equal_approx(phone_size.x, 915.0) and is_equal_approx(phone_size.y, 412.0), "compact landscape fixture applies the exact 915x412 viewport dimensions")
+	var compact_environment_scale: Vector2 = compact_main.call("_region_environment_scale", phone_size)
+	_expect(is_equal_approx(compact_environment_scale.x, 915.0 / 1280.0), "regional environment scales authored width to the compact viewport")
+	_expect(is_equal_approx(compact_environment_scale.y, 412.0 / 720.0), "regional environment scales authored height to the compact viewport")
 	compact_main.call("_show_title")
 	compact_main.call("_layout_interface")
 	var title_buttons: Array[Control] = [
