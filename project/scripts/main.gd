@@ -58,6 +58,7 @@ var overlay_body: Label
 var overlay_close_button: Button
 var overlay_mode := ""
 var audio_manager
+var world_fx: Node2D
 var audio_enabled := true
 var sound_button: Button
 var hud_sound_button: Button
@@ -104,7 +105,7 @@ func _register_input_actions() -> void:
 
 
 func _build_world() -> void:
-	var world_fx := Node2D.new()
+	world_fx = Node2D.new()
 	world_fx.name = "AnimatedWorldFX"
 	world_fx.set_script(WORLD_FX_SCRIPT)
 	add_child(world_fx)
@@ -589,6 +590,7 @@ func _interact() -> void:
 		return
 	var result: Dictionary = gameplay.interact(player.position)
 	if result.has("region_changed"):
+		world_fx.call("trigger_effect", player.position, "portal")
 		audio_manager.play_effect("portal")
 		audio_manager.set_region(int(gameplay.region_index))
 		player.call("play_action", "interact")
@@ -609,8 +611,19 @@ func _attack() -> void:
 	if not world_active or paused:
 		return
 	var level_before: int = int(gameplay.level)
+	var nearest_enemy_position := Vector2.ZERO
+	var nearest_enemy_distance := gameplay.PLAYER_ATTACK_RANGE
+	for enemy in gameplay.enemies:
+		if bool(enemy.get("alive", false)):
+			var enemy_position: Vector2 = enemy.get("position", Vector2.ZERO)
+			var distance := player.position.distance_to(enemy_position)
+			if distance < nearest_enemy_distance:
+				nearest_enemy_distance = distance
+				nearest_enemy_position = enemy_position
 	var result: Dictionary = gameplay.attack(player.position)
 	player.call("play_action", "attack")
+	if str(result.get("key", "")) == "enemy_hit" or bool(result.get("defeated", false)):
+		world_fx.call("trigger_effect", nearest_enemy_position, "hit")
 	audio_manager.play_effect("attack")
 	if str(result.get("key", "")) == "enemy_hit" or bool(result.get("defeated", false)):
 		audio_manager.play_effect("hit")
@@ -778,6 +791,7 @@ func _process(_delta: float) -> void:
 		var shard_id := "shard_%02d" % index
 		if not collected_shards.has(shard_id) and player.position.distance_to(SHARD_POSITIONS[index]) < 42.0:
 			collected_shards.append(shard_id)
+			world_fx.call("trigger_effect", SHARD_POSITIONS[index], "collect")
 			audio_manager.play_effect("collect")
 			_update_progress()
 			notice_label.text = localization.text_for("objective_complete") if collected_shards.size() == SHARD_POSITIONS.size() else localization.text_for("shard_found")
