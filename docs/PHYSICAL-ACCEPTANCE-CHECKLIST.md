@@ -2,7 +2,7 @@
 
 **Target session:** 24:00 IST, 4 December 2026  
 **Candidate:** PR #8 — `v1/regional-world-environments`  
-**Current code validation:** Run #237 passed the complete Android Gate 0 workflow on workflow/source commit `d1b33b995fd72979239f4bb335a873a80e8643bb`; explicit min SDK 24 and target SDK 36 manifest assertions passed. Candidate debug APK artifact is listed below.  
+**Current code validation:** Run #336 passed the complete Android Gate 0 workflow on exact source commit `64fb20bafda6e34035451dee3e71b74d99344917`; all 19 substantive stages and explicit min SDK 24 / target SDK 36 manifest assertions passed. Candidate debug APK artifact is listed below.  
 **Acceptance status:** Not yet owner-accepted. Automated CI is not a substitute for this device session.
 
 Perform one comprehensive phone/tablet session. Do not use a valuable existing save for destructive corruption tests; use a copied/test profile or controlled test data. Record Pass / Fail / Not applicable and a short note for each item. If any defect is found, leave PR #8 open, report the item number and observed behaviour, and engineering will fix and rerun the affected regression before merge.
@@ -86,7 +86,7 @@ Perform one comprehensive phone/tablet session. Do not use a valuable existing s
 |---|---|
 | Device model / Android version | |
 | Screen resolution / density | |
-| APK artifact / checksum | Run #237 artifact 15793483549; APK SHA-256 `db47b40d8385f45aef8e50710c8df52ce7affe060bbd57a464e632cb8b49d486`; archive SHA-256 `08b37b32410194fa0244026f0df9ad3aae2d4e2247c49deedabe208a74566624`; artifact expires 11 Dec 2026. |
+| APK artifact / checksum | Run #336 artifact `15822295660`; archive SHA-256 `c895fe62207bac47fe78add117c8e8caef4157779f2a825c634d48869842be19`; expires 11 Dec 2026. Debug validation APK only; not production-signed. |
 | Date/time (IST) | |
 | Passed items | |
 | Failed items | |
@@ -97,6 +97,6 @@ Perform one comprehensive phone/tablet session. Do not use a valuable existing s
 **Merge rule:** PR #8 remains open and unmerged until this checklist is completed, all failures are resolved, and a fresh Android workflow passes on the final candidate commit. Production signing, store assets, legal approval and RuStore submission remain separate release gates.
 
 
-## Candidate refresh — Run #237 — 4 December 2026
+## Candidate refresh — Run #336 — 4 December 2026
 
-The current debug validation candidate is Run #237 (`47246696876`), tested on `d1b33b995fd72979239f4bb335a873a80e8643bb`. The exported APK passed explicit minimum SDK 24 and target SDK 36 assertions, game classification, landscape orientation, launcher/intent/icon checks and no-INTERNET-permission audit. APK SHA-256: `db47b40d8385f45aef8e50710c8df52ce7affe060bbd57a464e632cb8b49d486`. Artifact 15793483549 archive SHA-256: `08b37b32410194fa0244026f0df9ad3aae2d4e2247c49deedabe208a74566624`. Debug-only; not production-signed. The tested SHA is older than the current documentation-only PR head; a fresh full workflow will be required after any later gameplay/source change.
+The current debug validation candidate is Run #336 (`47296274743`), tested on exact source SHA `64fb20bafda6e34035451dee3e71b74d99344917`. All 19 substantive Android Gate 0 stages passed. The exported APK passed minimum SDK 24, target SDK 36, game classification, landscape orientation, launcher/intent/icon checks and no-INTERNET-permission audit. Artifact `15822295660`, 28,413,733 bytes; archive SHA-256 `c895fe62207bac47fe78add117c8e8caef4157779f2a825c634d48869842be19`; expires 11 December 2026. Debug-only; not production-signed. This checklist now references the latest validated candidate; any subsequent source or documentation commit requires its own fresh full workflow before it becomes the new acceptance candidate.
