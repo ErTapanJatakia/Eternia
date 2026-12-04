@@ -49,6 +49,15 @@ func _run() -> void:
 	var joystick_offset: Vector2 = joystick.get("_knob_offset")
 	_expect(is_finite(joystick_offset.x) and is_finite(joystick_offset.y), "large finite pointer movement produces finite joystick geometry")
 	_expect(is_equal_approx(joystick_offset.length(), 76.0), "joystick knob offset remains clamped to its configured radius")
+	joystick.set("_active_touch", 7)
+	joystick.set("_mouse_active", true)
+	joystick.set("_knob_offset", Vector2(24.0, 0.0))
+	joystick.visible = false
+	joystick.call("_input", InputEventMouseMotion.new())
+	_expect(int(joystick.get("_active_touch")) == -1, "hiding the joystick releases active touch ownership")
+	_expect(not bool(joystick.get("_mouse_active")), "hiding the joystick releases active mouse ownership")
+	_expect(joystick.get("_knob_offset") == Vector2.ZERO, "hiding the joystick clears stale movement direction")
+	joystick.visible = true
 	joystick.queue_free()
 	await process_frame
 	var audio = AUDIO_SCRIPT.new()
