@@ -19,12 +19,14 @@ func _run_tests() -> void:
 	var settings_fixture := ConfigFile.new()
 	settings_fixture.set_value("localization", "locale", "xx-INVALID")
 	settings_fixture.set_value("controls", "joystick_side", "center")
+	settings_fixture.set_value("audio", "enabled", "false")
 	_expect(settings_fixture.save(SETTINGS_PATH) == OK, "invalid settings fixture is written")
 	var main: Node = MAIN_SCENE.instantiate()
 	root.add_child(main)
 	await process_frame
 	_expect(str(main.get("localization").current_locale) == "en-IN", "unsupported saved locale falls back to English")
 	_expect(str(main.get("joystick_side")) == "left", "unsupported saved joystick side falls back to left")
+	_expect(bool(main.get("audio_enabled")), "malformed non-boolean saved audio setting safely defaults to enabled")
 	main.call("_change_language")
 	_expect(str(main.get("localization").current_locale) == "ru-RU", "language toggle selects the alternate supported locale")
 	main.call("_toggle_joystick_side")
@@ -33,6 +35,7 @@ func _run_tests() -> void:
 	_expect(persisted_settings.load(SETTINGS_PATH) == OK, "updated local settings remain readable")
 	_expect(str(persisted_settings.get_value("localization", "locale", "")) == "ru-RU", "selected language persists to local settings")
 	_expect(str(persisted_settings.get_value("controls", "joystick_side", "")) == "right", "selected joystick side persists to local settings")
+	_expect(persisted_settings.get_value("audio", "enabled", false) is bool and bool(persisted_settings.get_value("audio", "enabled", false)), "sanitized audio setting persists as a boolean")
 	main.set("joystick_side", "right")
 
 	var title_back := InputEventKey.new()

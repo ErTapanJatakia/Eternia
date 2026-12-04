@@ -320,7 +320,8 @@ func _load_settings() -> void:
 	if settings.load(SETTINGS_PATH) == OK:
 		localization.current_locale = str(settings.get_value("localization", "locale", "en-IN"))
 		joystick_side = str(settings.get_value("controls", "joystick_side", "left"))
-		audio_enabled = bool(settings.get_value("audio", "enabled", true))
+		var saved_audio_enabled: Variant = settings.get_value("audio", "enabled", true)
+		audio_enabled = saved_audio_enabled if typeof(saved_audio_enabled) == TYPE_BOOL else true
 	else:
 		localization.current_locale = ""
 	if joystick_side != "right":

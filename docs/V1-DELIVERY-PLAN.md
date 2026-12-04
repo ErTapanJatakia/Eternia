@@ -1777,3 +1777,14 @@ Run #331 (`47289834172`) passed all 19 substantive Android Gate 0 stages on exac
 Run #331 also passed project import/startup, save backup recovery and legacy compatibility, progression tuple integrity, responsive controls/modal overlays, creative integration, English/Russian localization, offline/privacy runtime policy, Android debug export and exported APK manifest audit. All 19 substantive workflow stages completed successfully.
 
 The candidate remains a debug validation build. Physical acceptance remains reserved for the owner's single 24:00 IST session; PR #8 remains open and unmerged pending that acceptance, defect closure if needed, and final-candidate validation.
+
+## Local settings type validation — implementation awaiting Gate 0 — 4 December 2026
+
+- `project/scripts/main.gd` now accepts the persisted audio-enabled preference only when its ConfigFile value is an actual boolean. Unexpected types fail safely to audio enabled rather than relying on permissive Variant-to-bool coercion.
+- `project/tests/main_ui_test.gd` now injects a malformed string value (`"false"`), verifies the runtime defaults safely to enabled, and verifies the next settings write persists a real boolean.
+- | # | Integration milestone | Status |
+- |---:|---|---|
+- | 236 | Validate persisted audio setting type and apply a safe default for malformed local configuration | Implemented; full Android Gate 0 pending |
+- | 237 | Regression-test malformed audio setting fallback and typed persistence | Implemented; full Android Gate 0 pending |
+
+Run #332 passed all 19 substantive Android Gate 0 stages on exact SHA `e8f85f72e5a50e252c633bd8903624543f6da100`, including the delivery-plan evidence update for milestones 234–235. Its debug validation artifact is ID `15820262947`, size 28,413,033 bytes, archive SHA-256 `11b57038694a5bc2f33992fded8957c85df65a085d8a8f94adfceb04a64ea88d`, expiring 11 December 2026. It is not production-signed.
