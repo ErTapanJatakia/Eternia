@@ -591,7 +591,7 @@ func _interact() -> void:
 	if result.has("region_changed"):
 		audio_manager.play_effect("portal")
 		audio_manager.set_region(int(gameplay.region_index))
-		player.play_action("interact")
+		player.call("play_action", "interact")
 	else:
 		audio_manager.play_effect("interact")
 		player.play_action("interact")
@@ -610,7 +610,7 @@ func _attack() -> void:
 		return
 	var level_before := gameplay.level
 	var result: Dictionary = gameplay.attack(player.position)
-	player.play_action("attack")
+	player.call("play_action", "attack")
 	audio_manager.play_effect("attack")
 	if bool(result.get("defeated", false)):
 		audio_manager.play_effect("hit")
@@ -759,7 +759,7 @@ func _process(_delta: float) -> void:
 		enemy_positions_before.append(enemy.get("position", Vector2.ZERO))
 	var player_defeated: bool = gameplay.update_world(player.position, _delta)
 	if player_defeated:
-		player.play_action("hit")
+		player.call("play_action", "hit")
 		audio_manager.play_effect("defeat")
 		player.position = Vector2(640.0, 390.0)
 		notice_label.text = localization.text_for("player_recovered")
