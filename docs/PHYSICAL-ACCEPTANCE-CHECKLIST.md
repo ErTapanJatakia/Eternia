@@ -1,8 +1,8 @@
 # ETERNIA v1 — Consolidated Physical Acceptance Checklist
 
-**Target session:** 24:00 IST, 4 December 2026  
+**Target session:** 24:00 IST, 5 December 2026  
 **Candidate:** PR #8 — `v1/regional-world-environments`  
-**Current code validation:** Run #338 passed the complete Android Gate 0 workflow on exact source commit `ecdb2194657d15e2d336fdf6df6e0d1819e8781a`; all 19 substantive stages, localization fallback/toggle regressions and explicit min SDK 24 / target SDK 36 manifest assertions passed. Candidate debug APK artifact: `15821084982`; archive SHA-256 `dbdf3ed2d0b61b5f41759afbf64616d0d24cb216847e3a036c92c9eb35f1f047`; APK SHA-256 `faa2e26626c39c6d3915eab69dc2ff2575460fbdb97ddf153b571b7cc86085c1`.  
+**Current code validation:** Run #346 (`47312469470`) passed all 19 substantive Android Gate 0 stages on exact source SHA `e111f25d0d0c89ea4a7691faf86435bbbfbf7231`. Candidate debug APK artifact `15829203369`, 28,416,009 bytes; archive SHA-256 `be750935d094ac3dcc7851d174127a14607c9d4ce94757513319b4b6e589f3e3`; expires 11 December 2026. Debug validation APK only; not production-signed.  
 **Acceptance status:** Not yet owner-accepted. Automated CI is not a substitute for this device session.
 
 Perform one comprehensive phone/tablet session. Do not use a valuable existing save for destructive corruption tests; use a copied/test profile or controlled test data. Record Pass / Fail / Not applicable and a short note for each item. If any defect is found, leave PR #8 open, report the item number and observed behaviour, and engineering will fix and rerun the affected regression before merge.
@@ -115,3 +115,10 @@ Run #343 (`47306079587`) passed all 19 substantive Android Gate 0 stages on exac
 ## Latest validated physical-acceptance candidate — Run #344 — 4 December 2026
 
 Run #344 (`47306463081`) passed all 19 substantive Android Gate 0 stages on exact SHA `58cb3906f90cd418f108fd2e442087ed2cfbf5e9`. Artifact `15825983445`, 28,415,206 bytes; archive SHA-256 `9a46856e45625952b1723dbe14c7a8c86c7c359233c16795f8aa05f07cf268ea`; expires 11 December 2026. Debug validation APK only; not production-signed. The 52-point physical checklist remains scheduled for the owner's single 24:00 IST session; any subsequent commit must pass a fresh full Android workflow before replacing this candidate.
+
+
+## Latest validated candidate — Run #346 — 5 December 2026
+
+Run #346 (`47312469470`) passed all 19 substantive Android Gate 0 stages on exact SHA `e111f25d0d0c89ea4a7691faf86435bbbfbf7231`. Artifact `15829203369`, 28,416,009 bytes; archive SHA-256 `be750935d094ac3dcc7851d174127a14607c9d4ce94757513319b4b6e589f3e3`; expires 11 December 2026. The exported manifest passed package, SDK, game classification, landscape, launcher and no-INTERNET assertions. Debug validation APK only; not production-signed. [Run #346](https://github.com/ErTapanJatakia/Eternia/actions/runs/47312469470) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47312469470/artifacts/15829203369).
+
+The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 5 December 2026. Any subsequent source change requires a fresh full Android workflow before that commit becomes the acceptance candidate.

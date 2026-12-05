@@ -1886,3 +1886,16 @@ Extend the main UI regression suite to assert that the always-processing main in
 - Artifact `15825983445`, 28,415,206 bytes; archive SHA-256 `9a46856e45625952b1723dbe14c7a8c86c7c359233c16795f8aa05f07cf268ea`; expires 11 December 2026. Debug validation APK only; not production-signed.
 - [Run #344](https://github.com/ErTapanJatakia/Eternia/actions/runs/47306463081) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47306463081/artifacts/15825983445).
 - Integration milestone 249 is complete. The PR remains open and unmerged pending the owner's single comprehensive 24:00 IST physical acceptance, defect closure if needed, and final full Android validation on the final candidate.
+
+
+## Integration milestone 250 — regional audio lifecycle regression — passed
+
+Run #346 (`47312469470`) passed all 19 substantive Android Gate 0 stages on exact tested SHA `e111f25d0d0c89ea4a7691faf86435bbbfbf7231`. The regression exercises region selection/clamping, mute/region-change/unmute lifecycle, procedural collection-effect playback, and mute stopping both audio players. The APK manifest audit reconfirmed package `com.eternia.game`, label `ETERNIA`, min SDK 24, target SDK 36, Android game classification, landscape orientation, launcher alias/MAIN/LAUNCHER and icon resource, with no INTERNET permission.
+
+- Artifact `15829203369`, size 28,416,009 bytes; archive SHA-256 `be750935d094ac3dcc7851d174127a14607c9d4ce94757513319b4b6e589f3e3`; expires 11 December 2026.
+- Debug validation APK only; not production-signed.
+- [Run #346](https://github.com/ErTapanJatakia/Eternia/actions/runs/47312469470) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47312469470/artifacts/15829203369).
+
+## Integration milestone 251 — procedural audio format, looping and regional distinction coverage — pending
+
+Extend audio regression coverage to assert the generated regional music is 22.05 kHz mono PCM, loops over its complete frame range, and produces distinct waveforms for distinct regions. Exercise all seven named sound-effect profiles for non-empty 22.05 kHz mono PCM and distinct waveforms; verify muted sound events cannot replace or restart the current effect stream. This is test-only coverage; the runtime audio implementation remains unchanged. The next full Android Gate 0 run must validate the exact commit before this milestone is marked passed.

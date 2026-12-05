@@ -35,17 +35,37 @@ func _run_tests() -> void:
 	_expect(int(audio_manager.get("current_region")) == -1, "audio manager starts without selecting an arbitrary region")
 	audio_manager.call("set_region", 99)
 	_expect(int(audio_manager.get("current_region")) == 4, "audio manager clamps an oversized region index to the final region")
-	_expect(audio_manager.get("music_player").stream != null, "selecting a region creates its procedural music stream")
+	var final_region_music: AudioStreamWAV = audio_manager.get("music_player").stream as AudioStreamWAV
+	_expect(final_region_music != null, "selecting a region creates its procedural music stream")
+	if final_region_music != null:
+		_expect(final_region_music.mix_rate == 22050 and not final_region_music.stereo, "regional music uses the expected 22.05 kHz mono format")
+		_expect(final_region_music.loop_mode == AudioStreamWAV.LOOP_FORWARD, "regional music is configured for seamless forward looping")
+		_expect(final_region_music.loop_end == final_region_music.data.size() / 2, "regional music loop boundary matches the complete PCM frame count")
 	audio_manager.call("set_enabled", false)
 	_expect(not bool(audio_manager.get("enabled")) and not audio_manager.get("music_player").playing, "muting audio stops regional music playback")
 	audio_manager.call("set_region", 2)
+	var selected_region_music: AudioStreamWAV = audio_manager.get("music_player").stream as AudioStreamWAV
 	_expect(int(audio_manager.get("current_region")) == 2 and not audio_manager.get("music_player").playing, "changing region while muted updates the stream without starting playback")
+	if final_region_music != null and selected_region_music != null:
+		_expect(final_region_music.data != selected_region_music.data, "different regions generate distinct procedural music waveforms")
 	audio_manager.call("set_enabled", true)
 	_expect(bool(audio_manager.get("enabled")) and audio_manager.get("music_player").playing, "unmuting resumes the selected regional music")
-	audio_manager.call("play_effect", "collect")
-	_expect(audio_manager.get("effects_player").stream != null and audio_manager.get("effects_player").playing, "collect sound event generates and plays its procedural effect")
+	var effect_kinds := ["attack", "hit", "interact", "collect", "portal", "level", "defeat"]
+	var previous_effect_data := PackedByteArray()
+	for effect_kind in effect_kinds:
+		audio_manager.call("play_effect", effect_kind)
+		var effect_stream: AudioStreamWAV = audio_manager.get("effects_player").stream as AudioStreamWAV
+		_expect(effect_stream != null and effect_stream.data.size() > 0, effect_kind + " sound event generates non-empty procedural PCM audio")
+		if effect_stream != null:
+			_expect(effect_stream.mix_rate == 22050 and not effect_stream.stereo, effect_kind + " sound effect uses the expected 22.05 kHz mono format")
+			if not previous_effect_data.is_empty():
+				_expect(previous_effect_data != effect_stream.data, effect_kind + " sound effect has a distinct waveform")
+			previous_effect_data = effect_stream.data
+	var muted_effect_stream = audio_manager.get("effects_player").stream
 	audio_manager.call("set_enabled", false)
 	_expect(not audio_manager.get("music_player").playing and not audio_manager.get("effects_player").playing, "muting stops both music and sound effects")
+	audio_manager.call("play_effect", "collect")
+	_expect(audio_manager.get("effects_player").stream == muted_effect_stream and not audio_manager.get("effects_player").playing, "muted sound events do not replace or restart the effect stream")
 	audio_manager.call("set_enabled", true)
 	main.call("_change_language")
 	_expect(str(main.get("localization").current_locale) == "ru-RU", "language toggle selects the alternate supported locale")
