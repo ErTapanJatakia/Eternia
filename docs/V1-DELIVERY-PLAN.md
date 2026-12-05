@@ -1912,3 +1912,13 @@ Update the delivery register and 52-point physical acceptance checklist to Run #
 ## Integration milestone 253 — schema-v4 quest/enemy snapshot integrity — pending
 
 A targeted save-integrity review identified a cross-field consistency gap: a schema-v4 save could declare a cleared quest stage while restoring live enemies, or preserve an active hunt with no living enemies. A truncated enemy array could also cause the loader to respawn omitted enemies while retaining the saved quest stage. The validator now requires a complete three-enemy roster whenever a schema-v4 quest stage is persisted and enforces the quest-stage/enemy-liveness invariant. Regression cases cover valid fresh/active/cleared states and reject live enemies behind a cleared gate, empty active encounters, truncated rosters and missing rosters. Await exact-SHA Android Gate 0 validation before marking this milestone passed. Earlier schema versions and schema-only legacy-compatible snapshots remain on their existing compatibility path.
+
+
+## Runtime serializer / save-validator contract — milestone 257
+
+The save-progression suite now instantiates the gameplay runtime for each of the five regions and sends its actual `to_dict()` snapshots through the save manager validator. It checks fresh regional objectives, active hunts, and completed encounters after marking all three runtime enemies defeated. This cross-module regression guards against drift between runtime enemy defaults/positions and the schema-v4 persistence contract. Full Android Gate 0 validation is pending on the exact commit containing this test.
+
+| # | Integration milestone | Status |
+|---:|---|---|
+| 256 | Require complete health/alive/position fields for every schema-v4 quest enemy | Passed Run #352 on exact SHA `6e3ad8dbeb9accf0665917f8ad34927bbf5687ca` |
+| 257 | Validate runtime-generated fresh/active/cleared snapshots in all five regions against save validator | Implemented; exact-SHA Gate 0 pending |

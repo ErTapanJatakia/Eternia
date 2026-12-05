@@ -52,6 +52,23 @@ func _run_tests() -> void:
 	missing_enemy_y[0].erase("y")
 	_expect(not SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 1, "enemies": missing_enemy_y}), "schema-v4 quest snapshot rejects an enemy without persisted y coordinate")
 
+	# Verify the runtime serializer and save validator agree for every region.
+	const GAMEPLAY := preload("res://scripts/gameplay_systems.gd")
+	for region in range(5):
+		var runtime_systems = GAMEPLAY.new()
+		runtime_systems.load_state({"schema_version": 4, "region_index": region, "quest_stage": 0})
+		var fresh_snapshot: Dictionary = runtime_systems.to_dict()
+		_expect(SAVE_MANAGER._is_valid_gameplay_state(fresh_snapshot), "runtime-generated fresh encounter snapshot is valid in region %d" % region)
+		runtime_systems.quest_stage = 1
+		var active_snapshot: Dictionary = runtime_systems.to_dict()
+		_expect(SAVE_MANAGER._is_valid_gameplay_state(active_snapshot), "runtime-generated active hunt snapshot is valid in region %d" % region)
+		runtime_systems.quest_stage = 2
+		for enemy in runtime_systems.enemies:
+			enemy.health = 0
+			enemy.alive = false
+		var cleared_snapshot: Dictionary = runtime_systems.to_dict()
+		_expect(SAVE_MANAGER._is_valid_gameplay_state(cleared_snapshot), "runtime-generated cleared encounter snapshot is valid in region %d" % region)
+
 	print("ETERNIA save progression integrity tests completed.")
 	quit(1 if failed else 0)
 
