@@ -256,7 +256,10 @@ static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 				living_enemy_count += 1
 		if int(state.quest_stage) == 2 and living_enemy_count != 0:
 			return false
-		if int(state.quest_stage) < 2 and living_enemy_count == 0:
+		# Players may defeat the regional enemies before speaking to the guide.
+		# Stage 0 still means "speak to the guide", so an empty encounter is
+		# legitimate there; stage 1 means an active hunt and must have a target.
+		if int(state.quest_stage) == 1 and living_enemy_count == 0:
 			return false
 	return true
 

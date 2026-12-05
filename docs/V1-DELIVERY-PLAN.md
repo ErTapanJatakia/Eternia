@@ -1922,3 +1922,14 @@ The save-progression suite now instantiates the gameplay runtime for each of the
 |---:|---|---|
 | 256 | Require complete health/alive/position fields for every schema-v4 quest enemy | Passed Run #352 on exact SHA `6e3ad8dbeb9accf0665917f8ad34927bbf5687ca` |
 | 257 | Validate runtime-generated fresh/active/cleared snapshots in all five regions against save validator | Implemented; exact-SHA Gate 0 pending |
+
+
+## Pre-dialogue encounter completion compatibility — milestone 258
+
+Review of the public combat and interaction flow found a legitimate order-of-play case: players can defeat all regional enemies before speaking to the guide. In that state the quest remains at stage 0 ("speak to guide"), and interacting with the guide then advances directly to the completed gate. The schema-v4 validator previously rejected this valid stage-0/all-defeated snapshot, preventing a clean autosave. The invariant is now scoped correctly: stage 1 (active hunt) must have at least one living enemy; stage 2 (cleared gate) must have none; stage 0 may have either living or defeated enemies. A regression case covers the pre-dialogue completion snapshot.
+
+| # | Integration milestone | Status |
+|---:|---|---|
+| 256 | Require complete health/alive/position fields for every schema-v4 quest enemy | Passed Run #352 on exact SHA `6e3ad8dbeb9accf0665917f8ad34927bbf5687ca` |
+| 257 | Validate runtime-generated fresh/active/cleared snapshots in all five regions against save validator | Implemented; exact-SHA Gate 0 pending |
+| 258 | Preserve valid stage-0 save after enemies are defeated before guide interaction | Implemented; exact-SHA Gate 0 pending |

@@ -36,6 +36,7 @@ func _run_tests() -> void:
 	_expect(SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 0, "enemies": full_living_roster}), "new regional objective accepts its complete living encounter roster")
 	_expect(SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 1, "enemies": full_living_roster}), "active hunt accepts its complete living encounter roster")
 	_expect(SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 2, "enemies": full_defeated_roster}), "cleared regional gate accepts a complete defeated encounter roster")
+	_expect(SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 0, "enemies": full_defeated_roster}), "unaccepted regional objective permits enemies defeated before speaking to guide")
 	_expect(not SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 2, "enemies": full_living_roster}), "cleared quest stage rejects a roster containing living enemies")
 	_expect(not SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 1, "enemies": full_defeated_roster}), "active hunt rejects an encounter with no living enemies")
 	_expect(not SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 2, "enemies": [full_defeated_roster[0]]}), "cleared quest stage rejects a truncated enemy roster")
