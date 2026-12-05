@@ -36,7 +36,8 @@ func _run_tests() -> void:
 		"inventory": {"continuum_dust": 55, "field_ration": 3, "shard_fragment": 4},
 		"enemies": [
 			{"health": 2, "alive": true, "x": 500.0, "y": 300.0},
-			{"health": 0, "alive": false, "x": 760.0, "y": 400.0}
+			{"health": 0, "alive": false, "x": 760.0, "y": 400.0},
+			{"health": 2, "alive": true, "x": 980.0, "y": 300.0}
 		]
 	}
 	_expect(SAVE_MANAGER._is_valid_gameplay_state(canonical_progression_state), "canonical level-12 progression and consistent live/defeated enemies remain valid")
