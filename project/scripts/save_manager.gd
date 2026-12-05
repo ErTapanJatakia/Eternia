@@ -235,6 +235,24 @@ static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 					return false
 				if enemy_value.has("y") and (not _is_number(enemy_value.y) or float(enemy_value.y) < 155.0 or float(enemy_value.y) > 692.0):
 					return false
+	# Schema-v4 quest stage and enemy roster are one semantic snapshot. A
+	# cleared gate must never load with live enemies, and an uncleared objective
+	# must not be restored with an already-empty encounter. The runtime always
+	# serializes all three regional enemies; reject truncated rosters rather
+	# than allowing load_state() to respawn missing enemies behind an open gate.
+	if int(version_value) >= 4 and state.has("quest_stage"):
+		if not state.has("enemies") or not (state.enemies is Array) or state.enemies.size() != 3:
+			return false
+		var living_enemy_count := 0
+		for quest_enemy in state.enemies:
+			var quest_enemy_health := int(quest_enemy.get("health", region_enemy_health))
+			var quest_enemy_alive := bool(quest_enemy.get("alive", true)) and quest_enemy_health > 0
+			if quest_enemy_alive:
+				living_enemy_count += 1
+		if int(state.quest_stage) == 2 and living_enemy_count != 0:
+			return false
+		if int(state.quest_stage) < 2 and living_enemy_count == 0:
+			return false
 	return true
 
 

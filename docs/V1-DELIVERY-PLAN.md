@@ -1907,3 +1907,8 @@ Run #347 (`47499100946`) passed all 19 substantive Android Gate 0 stages on exac
 ## Integration milestone 252 — refresh validated candidate evidence and physical acceptance record — pending
 
 Update the delivery register and 52-point physical acceptance checklist to Run #347's exact source SHA, workflow ID, artifact ID, archive size and digest. Preserve PR #8 as open/unmerged until the owner completes the scheduled comprehensive device acceptance and any resulting defects are closed.
+
+
+## Integration milestone 253 — schema-v4 quest/enemy snapshot integrity — pending
+
+A targeted save-integrity review identified a cross-field consistency gap: a schema-v4 save could declare a cleared quest stage while restoring live enemies, or preserve an active hunt with no living enemies. A truncated enemy array could also cause the loader to respawn omitted enemies while retaining the saved quest stage. The validator now requires a complete three-enemy roster whenever a schema-v4 quest stage is persisted and enforces the quest-stage/enemy-liveness invariant. Regression cases cover valid fresh/active/cleared states and reject live enemies behind a cleared gate, empty active encounters, truncated rosters and missing rosters. Await exact-SHA Android Gate 0 validation before marking this milestone passed. Earlier schema versions and schema-only legacy-compatible snapshots remain on their existing compatibility path.
