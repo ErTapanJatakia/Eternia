@@ -245,8 +245,13 @@ static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 			return false
 		var living_enemy_count := 0
 		for quest_enemy in state.enemies:
-			var quest_enemy_health := int(quest_enemy.get("health", region_enemy_health))
-			var quest_enemy_alive := bool(quest_enemy.get("alive", true)) and quest_enemy_health > 0
+			# Schema-v4 quest snapshots must persist the complete runtime enemy
+			# tuple. Defaults here could otherwise turn truncated data into a
+			# plausible but incorrect encounter during load_state().
+			if not quest_enemy.has("health") or not quest_enemy.has("alive") or not quest_enemy.has("x") or not quest_enemy.has("y"):
+				return false
+			var quest_enemy_health := int(quest_enemy.health)
+			var quest_enemy_alive := bool(quest_enemy.alive) and quest_enemy_health > 0
 			if quest_enemy_alive:
 				living_enemy_count += 1
 		if int(state.quest_stage) == 2 and living_enemy_count != 0:
