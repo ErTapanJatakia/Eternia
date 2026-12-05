@@ -2,8 +2,7 @@
 
 **Target session:** 24:00 IST, 5 December 2026  
 **Candidate:** PR #8 — `v1/regional-world-environments`  
-**Current code validation:** Run #346 (`47312469470`) passed all 19 substantive Android Gate 0 stages on exact source SHA `e111f25d0d0c89ea4a7691faf86435bbbfbf7231`. Candidate debug APK artifact `15829203369`, 28,416,009 bytes; archive SHA-256 `be750935d094ac3dcc7851d174127a14607c9d4ce94757513319b4b6e589f3e3`; expires 11 December 2026. Debug validation APK only; not production-signed.  
-**Acceptance status:** Not yet owner-accepted. Automated CI is not a substitute for this device session.
+**Current code validation:** Run #347 (`47499100946`) passed all 19 substantive Android Gate 0 stages on exact source SHA `db7b50cdae7d64e472acab3dddb7abdba3f14c00`. Candidate debug APK artifact `15923916517`, 28,417,350 bytes; archive SHA-256 `4282758014c0f5a22f7771dcded27e2011eb782e17ce9c44752056e3e4f14a17`; expires 12 December 2026. Debug validation APK only; not production-signed.
 
 Perform one comprehensive phone/tablet session. Do not use a valuable existing save for destructive corruption tests; use a copied/test profile or controlled test data. Record Pass / Fail / Not applicable and a short note for each item. If any defect is found, leave PR #8 open, report the item number and observed behaviour, and engineering will fix and rerun the affected regression before merge.
 
@@ -120,5 +119,12 @@ Run #344 (`47306463081`) passed all 19 substantive Android Gate 0 stages on exac
 ## Latest validated candidate — Run #346 — 5 December 2026
 
 Run #346 (`47312469470`) passed all 19 substantive Android Gate 0 stages on exact SHA `e111f25d0d0c89ea4a7691faf86435bbbfbf7231`. Artifact `15829203369`, 28,416,009 bytes; archive SHA-256 `be750935d094ac3dcc7851d174127a14607c9d4ce94757513319b4b6e589f3e3`; expires 11 December 2026. The exported manifest passed package, SDK, game classification, landscape, launcher and no-INTERNET assertions. Debug validation APK only; not production-signed. [Run #346](https://github.com/ErTapanJatakia/Eternia/actions/runs/47312469470) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47312469470/artifacts/15829203369).
+
+The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 5 December 2026. Any subsequent source change requires a fresh full Android workflow before that commit becomes the acceptance candidate.
+
+
+## Latest validated candidate — Run #347 — 5 December 2026
+
+Run #347 (`47499100946`) passed all 19 substantive Android Gate 0 stages on exact SHA `db7b50cdae7d64e472acab3dddb7abdba3f14c00`. Artifact `15923916517`, 28,417,350 bytes; archive SHA-256 `4282758014c0f5a22f7771dcded27e2011eb782e17ce9c44752056e3e4f14a17`; expires 12 December 2026. The validated creative/audio tests include regional music PCM format/loop boundaries, region-specific waveform distinction, all seven SFX waveform profiles and mute suppression. Exported manifest and offline/privacy policy checks passed. Debug validation APK only; not production-signed. [Run #347](https://github.com/ErTapanJatakia/Eternia/actions/runs/47499100946) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47499100946/artifacts/15923916517).
 
 The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 5 December 2026. Any subsequent source change requires a fresh full Android workflow before that commit becomes the acceptance candidate.
