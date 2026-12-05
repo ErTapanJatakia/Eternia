@@ -1,6 +1,7 @@
 extends SceneTree
 
 const SAVE_MANAGER := preload("res://scripts/save_manager.gd")
+const GAMEPLAY := preload("res://scripts/gameplay_systems.gd")
 
 var failed := false
 
@@ -53,7 +54,6 @@ func _run_tests() -> void:
 	_expect(not SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4, "quest_stage": 1, "enemies": missing_enemy_y}), "schema-v4 quest snapshot rejects an enemy without persisted y coordinate")
 
 	# Verify the runtime serializer and save validator agree for every region.
-	const GAMEPLAY := preload("res://scripts/gameplay_systems.gd")
 	for region in range(5):
 		var runtime_systems = GAMEPLAY.new()
 		runtime_systems.load_state({"schema_version": 4, "region_index": region, "quest_stage": 0})
