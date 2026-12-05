@@ -215,11 +215,11 @@ static func _is_valid_gameplay_state(state: Dictionary) -> bool:
 		for item_id in ["continuum_dust", "field_ration", "shard_fragment"]:
 			if inventory_value.has(item_id) and not _is_integer_in_range(inventory_value[item_id], 0, 999999):
 				return false
+	var region_enemy_health := 2 + region_index
 	if state.has("enemies"):
 		var enemies_value: Variant = state.enemies
 		if not (enemies_value is Array) or enemies_value.size() > 3:
 			return false
-		var region_enemy_health := 2 + region_index
 		for enemy_value in enemies_value:
 			if not (enemy_value is Dictionary):
 				return false
