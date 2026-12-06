@@ -89,6 +89,10 @@ func _run_tests() -> void:
 			if restored_enemy.alive:
 				restored_living_enemies += 1
 		_expect(restored_living_enemies == 0, "pre-dialogue defeated enemies remain defeated after runtime restore in region %d" % region)
+		var guide_result: Dictionary = restored_systems.interact(restored_systems.current_region.npc_position)
+		_expect(str(guide_result.get("key", "")) == "encounter_complete", "guide acknowledges pre-dialogue cleared encounter in region %d" % region)
+		_expect(restored_systems.quest_stage == 2, "guide interaction unlocks cleared gate after restore in region %d" % region)
+		_expect(SAVE_MANAGER._is_valid_gameplay_state(restored_systems.to_dict()), "post-dialogue cleared snapshot remains valid in region %d" % region)
 
 	print("ETERNIA save progression integrity tests completed.")
 	quit(1 if failed else 0)
