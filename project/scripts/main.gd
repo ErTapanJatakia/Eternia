@@ -581,12 +581,22 @@ func _save_game() -> bool:
 		return false
 	var saved := SAVE_MANAGER.save_game(player.position, collected_shards, gameplay.to_dict())
 	if not saved:
-		if paused:
+		if is_instance_valid(overlay_panel) and overlay_panel.visible:
+			# Android can background the app while a modal is open. Keep a failed
+			# lifecycle save visible above the modal instead of behind its shade.
+			if is_instance_valid(overlay_title):
+				overlay_title.text = localization.text_for("save_failed")
+			if is_instance_valid(notice_label):
+				notice_label.text = localization.text_for("save_failed")
+		elif paused:
 			_show_save_failure()
 		elif is_instance_valid(notice_label):
 			notice_label.text = localization.text_for("save_failed")
-	elif is_instance_valid(notice_label) and notice_label.text == localization.text_for("save_failed"):
-		notice_label.text = ""
+	else:
+		if is_instance_valid(notice_label) and notice_label.text == localization.text_for("save_failed"):
+			notice_label.text = ""
+		if is_instance_valid(overlay_panel) and overlay_panel.visible:
+			_refresh_overlay_content()
 	return saved
 
 
