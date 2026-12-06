@@ -293,6 +293,33 @@ func load_state(data: Dictionary) -> void:
 			inventory[item_id] = _bounded_int(saved_inventory.get(item_id, inventory[item_id]), int(inventory[item_id]), 0, 999999)
 	_spawn_enemies()
 	var saved_enemies: Variant = data.get("enemies", [])
+	# Schema-v4 quest state and its full enemy roster are a single snapshot.
+	# Keep this boundary defensive even when callers bypass SaveManager.
+	if saved_version >= 4 and data.has("quest_stage"):
+		if not (saved_enemies is Array) or saved_enemies.size() != enemies.size():
+			start_new_journey()
+			return
+		for saved_enemy_value in saved_enemies:
+			if not (saved_enemy_value is Dictionary):
+				start_new_journey()
+				return
+			for required_field in ["health", "alive", "x", "y"]:
+				if not saved_enemy_value.has(required_field):
+					start_new_journey()
+					return
+			var saved_health: Variant = saved_enemy_value.health
+			if not _is_integer_in_range(saved_health, 0, 2 + region_index) or typeof(saved_enemy_value.alive) != TYPE_BOOL:
+				start_new_journey()
+				return
+			if (int(saved_health) > 0) != bool(saved_enemy_value.alive):
+				start_new_journey()
+				return
+			if not _is_finite_number(saved_enemy_value.x) or not _is_finite_number(saved_enemy_value.y):
+				start_new_journey()
+				return
+			if float(saved_enemy_value.x) < ENEMY_MIN_POSITION.x or float(saved_enemy_value.x) > ENEMY_MAX_POSITION.x or float(saved_enemy_value.y) < ENEMY_MIN_POSITION.y or float(saved_enemy_value.y) > ENEMY_MAX_POSITION.y:
+				start_new_journey()
+				return
 	if saved_enemies is Array:
 		for i in range(mini(saved_enemies.size(), enemies.size())):
 			if saved_enemies[i] is Dictionary:
@@ -306,6 +333,11 @@ func load_state(data: Dictionary) -> void:
 					var saved_x := _bounded_float(saved_enemy.get("x", enemies[i].position.x), enemies[i].position.x, 28.0, 1252.0)
 					var saved_y := _bounded_float(saved_enemy.get("y", enemies[i].position.y), enemies[i].position.y, 155.0, 692.0)
 					enemies[i].position = Vector2(saved_x, saved_y)
+	if saved_version >= 4 and data.has("quest_stage"):
+		var living_enemy_count := _living_enemies()
+		if (quest_stage == 1 and living_enemy_count == 0) or (quest_stage == 2 and living_enemy_count > 0):
+			start_new_journey()
+			return
 
 
 static func _is_finite_vector(value: Vector2) -> bool:

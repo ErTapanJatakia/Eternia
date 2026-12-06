@@ -52,6 +52,43 @@ func _run_tests() -> void:
 	_expect(inconsistent_progression_systems.xp_to_next == 650, "direct restore derives the canonical XP threshold from level")
 	_expect(inconsistent_progression_systems.xp == 649, "direct restore caps XP below the canonical threshold")
 
+	var inconsistent_cleared_quest = GAMEPLAY.new()
+	inconsistent_cleared_quest.load_state({
+		"schema_version": 4,
+		"region_index": 2,
+		"level": 1,
+		"xp": 0,
+		"xp_to_next": 100,
+		"quest_stage": 2,
+		"enemies": [
+			{"health": 1, "alive": true, "x": 560.0, "y": 260.0},
+			{"health": 0, "alive": false, "x": 800.0, "y": 440.0},
+			{"health": 0, "alive": false, "x": 1020.0, "y": 280.0}
+		]
+	})
+	_expect(inconsistent_cleared_quest.quest_stage == 0 and inconsistent_cleared_quest._living_enemies() == 3, "direct restore resets a cleared quest that contains a living enemy")
+	var incomplete_quest_roster = GAMEPLAY.new()
+	incomplete_quest_roster.load_state({
+		"schema_version": 4,
+		"region_index": 0,
+		"quest_stage": 2,
+		"enemies": [{"health": 0, "alive": false, "x": 560.0, "y": 280.0}]
+	})
+	_expect(incomplete_quest_roster.quest_stage == 0 and incomplete_quest_roster._living_enemies() == 3, "direct restore resets a quest with an incomplete enemy roster")
+	var empty_active_quest = GAMEPLAY.new()
+	empty_active_quest.load_state({
+		"schema_version": 4,
+		"region_index": 0,
+		"quest_stage": 1,
+		"enemies": [
+			{"health": 0, "alive": false, "x": 560.0, "y": 280.0},
+			{"health": 0, "alive": false, "x": 760.0, "y": 480.0},
+			{"health": 0, "alive": false, "x": 980.0, "y": 300.0}
+		]
+	})
+	_expect(empty_active_quest.quest_stage == 0 and empty_active_quest._living_enemies() == 3, "direct restore resets an active hunt without living enemies")
+
+
 	_expect(systems.quest_stage == 2, "quest stage is clamped to the supported range")
 	_expect(systems.defeated_total == 0, "negative defeat count is clamped")
 	_expect(systems.weapon_tier == 3 and systems.armor_tier == 0, "equipment tiers are clamped to supported bounds")
