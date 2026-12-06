@@ -70,6 +70,26 @@ func _run_tests() -> void:
 		var cleared_snapshot: Dictionary = runtime_systems.to_dict()
 		_expect(SAVE_MANAGER._is_valid_gameplay_state(cleared_snapshot), "runtime-generated cleared encounter snapshot is valid in region %d" % region)
 
+	# Exercise an actual runtime restore of the pre-dialogue defeated state,
+	# not only the validator's acceptance of a hand-built dictionary.
+	for region in range(5):
+		var pre_dialogue_state := {
+			"schema_version": 4,
+			"region_index": region,
+			"quest_stage": 0,
+			"enemies": full_defeated_roster.duplicate(true)
+		}
+		var restored_systems = GAMEPLAY.new()
+		restored_systems.load_state(pre_dialogue_state)
+		var restored_snapshot: Dictionary = restored_systems.to_dict()
+		_expect(restored_systems.quest_stage == 0, "pre-dialogue quest stage survives runtime restore in region %d" % region)
+		_expect(SAVE_MANAGER._is_valid_gameplay_state(restored_snapshot), "restored pre-dialogue defeated snapshot remains valid in region %d" % region)
+		var restored_living_enemies := 0
+		for restored_enemy in restored_systems.enemies:
+			if restored_enemy.alive:
+				restored_living_enemies += 1
+		_expect(restored_living_enemies == 0, "pre-dialogue defeated enemies remain defeated after runtime restore in region %d" % region)
+
 	print("ETERNIA save progression integrity tests completed.")
 	quit(1 if failed else 0)
 

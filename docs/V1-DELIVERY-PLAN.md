@@ -1951,3 +1951,8 @@ Review of the public combat and interaction flow found a legitimate order-of-pla
 | 256 | Require complete health/alive/position fields for every schema-v4 quest enemy | Passed Run #352 on exact SHA `6e3ad8dbeb9accf0665917f8ad34927bbf5687ca` |
 | 257 | Validate runtime-generated fresh/active/cleared snapshots in all five regions against save validator | Passed Run #355 on exact SHA `8eee424c84748f108c6cdd3be4cb4f4e806757ff` |
 | 258 | Preserve valid stage-0 save after enemies are defeated before guide interaction | Passed Run #355 on exact SHA `8eee424c84748f108c6cdd3be4cb4f4e806757ff` |
+
+
+## Integration milestone 259 — pre-dialogue defeated-enemy runtime restore regression — implemented
+
+The stage-0/all-enemies-defeated case previously had validator acceptance coverage. Extend this to exercise the actual gameplay runtime restore path in every region: load a schema-v4 pre-dialogue snapshot with all three enemies defeated, serialize it again, and assert the quest stage remains 0, all enemies remain defeated, and the resulting snapshot is still accepted by the save validator. This guards against a regression in `gameplay_systems.gd::load_state()` independently of the validator's direct dictionary checks. Await exact-SHA full Android Gate 0 validation.
