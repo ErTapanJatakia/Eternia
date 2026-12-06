@@ -4,21 +4,21 @@
 **Pull request:** [#8](https://github.com/ErTapanJatakia/Eternia/pull/8) — open, unmerged  
 **Package:** com.eternia.game
 
-## Latest validated candidate — Run #368
+## Latest validated candidate — Run #371
 
-[GitHub Actions Run #368](https://github.com/ErTapanJatakia/Eternia/actions/runs/47624722788) completed successfully on exact source SHA `c64ae846907ac4bb0e475dfbfe80edd00f688367`.
+[GitHub Actions Run #371](https://github.com/ErTapanJatakia/Eternia/actions/runs/47625566649) completed successfully on exact source SHA `90dc767d7c89b1a9607abe3c3e5ec17088ab926d`.
 
 - Workflow: ETERNIA — Gate 0 Android APK
-- Run ID: 47624722788; run number: 368
-- Job ID: 146003491347
+- Run ID: 47625566649; run number: 371
+- Job ID: 146006164054
 - Result: **success**
 - All 19 substantive Android Gate 0 stages passed, including Godot import/startup, save backup recovery and legacy compatibility, progression integrity, gameplay validation/bounds, responsive controls/modal overlays, art/animation/audio, English/Russian localization, offline/privacy policy, Android debug export, APK manifest audit and artifact upload.
-- Artifact ID: 15976888823
+- Artifact ID: 15977119207
 - Artifact name: eternia-gate0-debug-apk
-- Size: 28,425,661 bytes
-- Archive SHA-256: 8a0a2592beee81dfb122385e7dc307628cd26aeee75eb9b5365c83c87e1ab666
+- Size: 28,427,068 bytes
+- Archive SHA-256: c8faed58fcc63003ec08d785a4aaca16c4280d61a1f068fbbae208d4c808049d
 - Expires: 13 December 2026
-- [Download artifact from Actions](https://github.com/ErTapanJatakia/Eternia/actions/runs/47624722788/artifacts/15976888823)
+- [Download artifact from Actions](https://github.com/ErTapanJatakia/Eternia/actions/runs/47625566649/artifacts/15977119207)
 - This is a **debug validation APK**, not a production-signed release.
 
 ## Milestones 264–265 — direct runtime quest validation and legacy compatibility
@@ -45,3 +45,14 @@ Run #368 passed the complete gameplay-state test stage and all other Android Gat
 - The current validated candidate is Run #368. Any subsequent source change must complete its own full workflow before it becomes the validated candidate.
 - Debug artifacts do not satisfy production signing. E-029 remains deferred until the release-signing stage.
 - Final icon/screenshots, publisher/legal/contact details, privacy-policy approval, RuStore declarations/submission and GitVerse mirror remain separate release gates.
+
+
+## Milestones 266–267 — malformed enemy restore rejection
+
+- **Milestone 266:** Direct runtime restore rejects malformed enemy health/alive tuples, fractional health, inconsistent alive/health flags and out-of-bounds coordinates — passed Run #370.
+- **Milestone 267:** Direct runtime restore rejects non-finite coordinates (infinity/NaN), negative health, health above the regional maximum and out-of-bounds Y coordinates — passed Run #371.
+- Run #370: `47625395746`, exact SHA `9ba67a3b55f9def2fcae1a882fd61c1db4e2e88f`, artifact `15976969671`, 28,426,676 bytes, archive SHA-256 `02533cbc533c09a74108dbd9bf3057b573336404039a0bc77bb165682082dcca`.
+- Run #371: `47625566649`, exact SHA `90dc767d7c89b1a9607abe3c3e5ec17088ab926d`, artifact `15977119207`, 28,427,068 bytes, archive SHA-256 `c8faed58fcc63003ec08d785a4aaca16c4280d61a1f068fbbae208d4c808049d`.
+- Both runs passed all 19 substantive Android Gate 0 stages. Both artifacts are debug validation APKs, not production-signed.
+
+The owner's single comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged until that acceptance, defect closure and final full Android Gate 0 validation.

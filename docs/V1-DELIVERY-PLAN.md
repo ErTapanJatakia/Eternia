@@ -49,7 +49,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-023 | Original art, animation and visual identity | Original procedural Wayfarer, guide/enemy actors, five regional visual treatments and transient effects passed Run #283; proximity-aware guide cue passed Run #285 | Procedural art, idle/walk/attack/hit/interact states, animated NPC/enemies, regional ambience, shards/portal, combat impact rings and proximity-aware guide gaze/cues integrated |
 | E-024 | Menus, settings, accessibility and feedback | Core menus/settings, modal navigation, focus restoration, responsive controls and save-failure feedback passed through Run #248 | Escape/Android Back, focus return, pause isolation, settings persistence, exact 915×412 geometry, English/Russian localized sizing and save-failure recovery passed |
 | E-025 | Performance and memory optimization | Source-level redraw optimization integrated; device profiling pending | Change-driven procedural world redraw avoids redundant redraws when enemy positions are unchanged; representative Android FPS/memory profiling remains part of final physical acceptance |
-| E-026 | Crash handling and save integrity | Full save integrity regression passed through Run #248; physical acceptance pending | Runs #246–#248 validate malformed inventory/enemy fallback, XP invariants, enemy alive/health consistency, full progression tuple integrity and title-screen save preservation |
+| E-026 | Crash handling and save integrity | Automated regression validated through Run #371; physical acceptance pending | Runs #370–#371 cover malformed enemy health/alive consistency, fractional health, negative/over-regional health, out-of-bounds coordinates, infinity and NaN; prior save recovery, progression and five-region runtime round-trip coverage retained |
 | E-027 | Security and privacy review | Automated offline/manifest gates and supply-chain hardening passed through Run #343; final production release review pending | Recursive case-insensitive runtime-script scan, prohibited network/process/platform APIs and tracking markers, no INTERNET permission, package/launcher/icon, min SDK 24, target SDK 36, game category and landscape verified; bilingual privacy draft prepared |
 | E-028 | Full regression and device testing | Full Android regression passed Run #347 on exact SHA `db7b50cdae7d64e472acab3dddb7abdba3f14c00`; 52-point physical acceptance pending | All 19 substantive stages passed, including save recovery/timestamp, progression, gameplay, responsive UI, creative/audio, localization fallback/toggle, offline/privacy, export, manifest audit and artifact upload; one comprehensive physical acceptance remains scheduled for 24:00 IST, 5 December 2026 |
 | E-029 | Release signing and version management | Deferred until release-signing stage | Production keystore/password custody and final version approval; no action required during current engineering iteration |
@@ -2022,3 +2022,23 @@ Run #368 (`47624722788`) passed all 19 substantive Android Gate 0 stages on the 
 | 265 | Preserve bounded legacy normalization for malformed quest-stage inputs | Passed Run #368 |
 
 The PR remains open and unmerged. The owner's single comprehensive 52-point physical phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. Do not treat this debug build as a production release.
+
+
+## Engineering continuation — Run #371 — 6 December 2026
+
+Run #371 (`47625566649`) passed all 19 substantive Android Gate 0 stages on exact source SHA `90dc767d7c89b1a9607abe3c3e5ec17088ab926d`. This validates the latest malformed enemy restore-data regressions on the current PR #8 head.
+
+- Job ID: `146006164054`
+- Artifact: `eternia-gate0-debug-apk`, ID `15977119207`
+- Artifact size: 28,427,068 bytes
+- Artifact archive SHA-256: `c8faed58fcc63003ec08d785a4aaca16c4280d61a1f068fbbae208d4c808049d`
+- Expires: 13 December 2026
+- [Run #371](https://github.com/ErTapanJatakia/Eternia/actions/runs/47625566649) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47625566649/artifacts/15977119207)
+- Debug validation APK only; not production-signed.
+
+| # | Integration milestone | Status |
+|---:|---|---|
+| 266 | Reject malformed enemy health/alive tuples and out-of-bounds coordinates during direct runtime restore | Passed Run #370 on exact SHA `9ba67a3b55f9def2fcae1a882fd61c1db4e2e88f` |
+| 267 | Reject non-finite and out-of-range enemy restore coordinates/health | Passed Run #371 on exact SHA `90dc767d7c89b1a9607abe3c3e5ec17088ab926d` |
+
+The owner's one comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged pending that acceptance, remediation of any reported defects, and a fresh full Android Gate 0 validation on the final candidate.
