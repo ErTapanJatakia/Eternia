@@ -275,7 +275,11 @@ func load_state(data: Dictionary) -> void:
 	region_index = _bounded_int(data.get("region_index", 0), 0, 0, REGIONS.size() - 1)
 	level = _bounded_int(data.get("level", 1), 1, 1, 99)
 	xp = _bounded_int(data.get("xp", 0), 0, 0, 100000)
-	xp_to_next = _bounded_int(data.get("xp_to_next", 100), 100, 100, 10000)
+	# The level is authoritative for progression thresholds. Recompute the
+	# canonical threshold and cap restored XP so even direct callers cannot
+	# create a runtime state that the save validator would later reject.
+	xp_to_next = 100 + (level - 1) * 50
+	xp = mini(xp, xp_to_next - 1)
 	player_health = _bounded_int(data.get("player_health", PLAYER_MAX_HEALTH), PLAYER_MAX_HEALTH, 1, PLAYER_MAX_HEALTH)
 	quest_stage = _bounded_int(data.get("quest_stage", 0), 0, 0, 2)
 	defeated_total = _bounded_int(data.get("defeated_total", 0), 0, 0, 100000)

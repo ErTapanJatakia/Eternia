@@ -39,6 +39,19 @@ func _run_tests() -> void:
 	_expect(systems.xp == 0, "invalid XP type falls back safely")
 	_expect(systems.xp_to_next == 100, "XP threshold is clamped to its minimum")
 	_expect(systems.player_health == 1, "player health is clamped to a safe minimum")
+	# A direct runtime restore must normalize inconsistent progression tuples,
+	# even when it bypasses the save-envelope validator.
+	var inconsistent_progression_systems = GAMEPLAY.new()
+	inconsistent_progression_systems.load_state({
+		"schema_version": 4,
+		"level": 12,
+		"xp": 100000,
+		"xp_to_next": 100
+	})
+	_expect(inconsistent_progression_systems.level == 12, "direct restore preserves a valid saved level")
+	_expect(inconsistent_progression_systems.xp_to_next == 650, "direct restore derives the canonical XP threshold from level")
+	_expect(inconsistent_progression_systems.xp == 649, "direct restore caps XP below the canonical threshold")
+
 	_expect(systems.quest_stage == 2, "quest stage is clamped to the supported range")
 	_expect(systems.defeated_total == 0, "negative defeat count is clamped")
 	_expect(systems.weapon_tier == 3 and systems.armor_tier == 0, "equipment tiers are clamped to supported bounds")
