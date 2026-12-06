@@ -2051,3 +2051,15 @@ The owner's one comprehensive 52-point phone/tablet acceptance remains scheduled
 - Artifact: `eternia-gate0-debug-apk`, ID `15978021205`, size 28,427,345 bytes; archive SHA-256 `dc146744eabfa0b92cec36461dd1dd9d2c19caf355592a7eafb1ef7fa59e7be3`; created 6 December 2026, expires 13 December 2026. This is a debug validation APK, not a production-signed release.
 - [Run #373](https://github.com/ErTapanJatakia/Eternia/actions/runs/47626499648) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47626499648/artifacts/15978021205).
 - The 24:00 IST comprehensive physical acceptance on 6 December 2026 remains the sole outstanding device acceptance checkpoint. No interim device acceptance is requested. PR #8 remains open and unmerged until that session, defect closure and final candidate validation.
+
+
+## Latest validated source candidate — Run #375 — 6 December 2026
+
+- Exact source SHA: `5aba9fdc2051152dbba1883bb7e3bb7612082d26`.
+- Run #375: `47627233938`; result **success**. All 19 substantive Android Gate 0 stages passed, including save recovery, progression integrity, gameplay bounds, responsive controls/modal overlays, art/audio, English/Russian localization, offline/privacy policy, Android debug export and packaged manifest audit.
+- **Milestone 268 validated:** Inventory and Quest Journal save the latest gameplay state before pausing the gameplay tree. Automated assertions verify player positions persist across modal entry.
+- **Milestone 269 validated:** if the pre-open save fails, Inventory/Journal remain closed, gameplay is not paused, and the localized save-failure warning remains visible. The regression also verifies a subsequent valid save/recovery path.
+- Job ID: `146011391326`.
+- Artifact: `eternia-gate0-debug-apk`, ID `15978038423`, size 28,427,660 bytes; archive SHA-256 `db2fa24feee88ba286d9660fad80b1735b6cc823bc3fa52a3cd839b6c27e4af2`; expires 13 December 2026.
+- [Run #375](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627233938) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627233938/artifacts/15978038423).
+- Debug validation APK only; not production-signed. PR #8 remains open and unmerged pending the 24:00 IST comprehensive physical acceptance, defect closure and final candidate validation.

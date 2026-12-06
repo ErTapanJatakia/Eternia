@@ -56,3 +56,17 @@ Run #368 passed the complete gameplay-state test stage and all other Android Gat
 - Both runs passed all 19 substantive Android Gate 0 stages. Both artifacts are debug validation APKs, not production-signed.
 
 The owner's single comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged until that acceptance, defect closure and final full Android Gate 0 validation.
+
+
+## Milestones 268–269 — modal persistence and fail-closed overlay entry
+
+- **Milestone 268 — validated:** Inventory and Quest Journal save the current gameplay state before switching to a paused modal overlay. Regression assertions verify the latest player position is present in the persisted save after opening each overlay. Passed Run #373 on exact SHA `dcc23691bf98e679a9061f684b0c0084bcee36a0`.
+- **Milestone 269 — validated:** If the pre-open save fails, the overlay does not become visible and gameplay is not paused. The save-failure notice remains visible; after restoring valid player state, a valid save and overlay opening succeed. Passed Run #375 on exact SHA `5aba9fdc2051152dbba1883bb7e3bb7612082d26`.
+- Run #373: `47626499648`; artifact `15978021205`, 28,427,345 bytes; archive SHA-256 `dc146744eabfa0b92cec36461dd1dd9d2c19caf355592a7eafb1ef7fa59e7be3`.
+- Run #375: `47627233938`; artifact `15978038423`, 28,427,660 bytes; archive SHA-256 `db2fa24feee88ba286d9660fad80b1735b6cc823bc3fa52a3cd839b6c27e4af2`.
+- Both runs passed all 19 substantive Android Gate 0 stages. Artifacts are debug validation APKs, not production-signed.
+- [Run #373](https://github.com/ErTapanJatakia/Eternia/actions/runs/47626499648) · [Run #375](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627233938).
+
+## Current acceptance and merge gate
+
+The owner's single comprehensive 52-point physical phone/tablet acceptance remains scheduled for **24:00 IST on 6 December 2026**. No interim device acceptance is requested. PR #8 remains open and unmerged until that session, defect closure and final full Android Gate 0 validation on the final candidate. Production signing, legal/publisher review, RuStore declarations and GitVerse mirroring remain separate release gates.
