@@ -341,6 +341,14 @@ func load_state(data: Dictionary) -> void:
 			return
 
 
+
+static func _is_integer_in_range(value: Variant, minimum: int, maximum: int) -> bool:
+	if not _is_finite_number(value):
+		return false
+	var numeric_value := float(value)
+	return numeric_value == floorf(numeric_value) and numeric_value >= float(minimum) and numeric_value <= float(maximum)
+
+
 static func _is_finite_vector(value: Vector2) -> bool:
 	return is_finite(value.x) and is_finite(value.y)
 

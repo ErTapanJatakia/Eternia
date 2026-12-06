@@ -52,6 +52,28 @@ func _run_tests() -> void:
 	_expect(inconsistent_progression_systems.xp_to_next == 650, "direct restore derives the canonical XP threshold from level")
 	_expect(inconsistent_progression_systems.xp == 649, "direct restore caps XP below the canonical threshold")
 
+
+	var valid_integer_boundaries = GAMEPLAY.new()
+	valid_integer_boundaries.load_state({
+		"schema_version": 4,
+		"region_index": 0,
+		"quest_stage": 1,
+		"enemies": [
+			{"health": 2, "alive": true, "x": 560.0, "y": 280.0},
+			{"health": 2, "alive": true, "x": 760.0, "y": 480.0},
+			{"health": 2, "alive": true, "x": 980.0, "y": 300.0}
+		]
+	})
+	_expect(valid_integer_boundaries.quest_stage == 1 and valid_integer_boundaries._living_enemies() == 3, "schema-v4 integer quest stage is accepted by direct runtime restore")
+	var fractional_quest_stage = GAMEPLAY.new()
+	fractional_quest_stage.load_state({
+		"schema_version": 4,
+		"region_index": 0,
+		"quest_stage": 1.5,
+		"enemies": []
+	})
+	_expect(fractional_quest_stage.quest_stage == 0 and fractional_quest_stage._living_enemies() == 3, "fractional quest stage follows bounded legacy normalization")
+
 	var inconsistent_cleared_quest = GAMEPLAY.new()
 	inconsistent_cleared_quest.load_state({
 		"schema_version": 4,
