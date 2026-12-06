@@ -2042,3 +2042,12 @@ Run #371 (`47625566649`) passed all 19 substantive Android Gate 0 stages on exac
 | 267 | Reject non-finite and out-of-range enemy restore coordinates/health | Passed Run #371 on exact SHA `90dc767d7c89b1a9607abe3c3e5ec17088ab926d` |
 
 The owner's one comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged pending that acceptance, remediation of any reported defects, and a fresh full Android Gate 0 validation on the final candidate.
+
+## Current candidate update — 6 December 2026 (supersedes earlier candidate snapshots)
+
+- Current PR #8 head: `dcc23691bf98e679a9061f684b0c0084bcee36a0`.
+- **Run #373** (`47626499648`) completed successfully on that exact SHA. All 19 substantive Android Gate 0 stages passed, including project import/startup, save recovery and progression integrity, gameplay bounds, responsive controls and modal overlays, original art/audio, English/Russian localization, offline/privacy policy, Android APK export and packaged manifest audit.
+- The modal-overlay persistence regression (milestone 268) is validated: Inventory and Quest Journal entry save the current gameplay state before pausing the gameplay tree; automated assertions verify the latest player positions survive the save.
+- Artifact: `eternia-gate0-debug-apk`, ID `15978021205`, size 28,427,345 bytes; archive SHA-256 `dc146744eabfa0b92cec36461dd1dd9d2c19caf355592a7eafb1ef7fa59e7be3`; created 6 December 2026, expires 13 December 2026. This is a debug validation APK, not a production-signed release.
+- [Run #373](https://github.com/ErTapanJatakia/Eternia/actions/runs/47626499648) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47626499648/artifacts/15978021205).
+- The 24:00 IST comprehensive physical acceptance on 6 December 2026 remains the sole outstanding device acceptance checkpoint. No interim device acceptance is requested. PR #8 remains open and unmerged until that session, defect closure and final candidate validation.
