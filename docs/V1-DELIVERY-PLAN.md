@@ -4,7 +4,7 @@
 **Delivery branches:** `v1/full-delivery`, `v1/survival-combat-loop`, `v1/equipment-crafting`, `v1/inventory-quest-journal` (merged); `v1/regional-world-environments` (PR #8 open/unmerged)  
 **Policy:** free-only / INR 0; no local builds; GitHub is the source of truth; offline, single-player Android game; English (India) and Russian; no network permission, accounts, analytics, advertising, or paid services.
 
-**Current candidate (5 December 2026):** PR #8 remains open and unmerged on `v1/regional-world-environments` against `main`. Owner-confirmed Android package ID: `com.eternia.game`. Latest validated code baseline is `db7b50cdae7d64e472acab3dddb7abdba3f14c00`; full Android Gate 0 Run #347 (`47499100946`) passed all 19 substantive stages on that exact SHA. Artifact ID `15923916517` (28,417,350 bytes; archive SHA-256 `4282758014c0f5a22f7771dcded27e2011eb782e17ce9c44752056e3e4f14a17`; expires 12 December 2026). Debug validation APK only, not production-signed. PR #8 remains held for the single comprehensive physical acceptance at **24:00 IST on 5 December 2026**; no interim physical device acceptance is requested.
+**Current candidate (6 December 2026):** PR #8 remains open and unmerged on `v1/regional-world-environments` against `main`. Owner-confirmed Android package ID: `com.eternia.game`. Current HEAD `8eee424c84748f108c6cdd3be4cb4f4e806757ff`; full Android Gate 0 Run #355 (`47527149077`) passed all 19 substantive stages on that exact SHA. Artifact ID `15935412837` (28,419,637 bytes; archive SHA-256 `64747ae386d90ecaa51102a207d531fda3398d8db53bca1dd9261448babade29`; expires 12 December 2026). Debug validation APK only, not production-signed. PR #8 remains held for the single comprehensive physical acceptance at **24:00 IST on 6 December 2026**; no interim physical device acceptance is requested.
 
 This register distinguishes implementation work from owner-controlled release gates. A task is not complete merely because a placeholder or document exists. Code tasks require integration and automated validation; device/store tasks require the corresponding real-world evidence.
 
@@ -25,7 +25,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | ID | Deliverable | Current status | Completion evidence / dependency |
 |---|---|---|---|
 | E-001 | Repository and project foundation | Done | Public GitHub repo, Godot project, Gate 0 merged |
-| E-002 | Godot Android export pipeline | Operational; latest Run #347 passed all 19 substantive stages on exact SHA `db7b50cdae7d64e472acab3dddb7abdba3f14c00` | Android export, package/launcher/icon/permission audit, min SDK 24 and target SDK 36 assertions passed; artifact `15923916517` is debug-only |
+| E-002 | Godot Android export pipeline | Operational; latest Run #355 passed all 19 substantive stages on exact SHA `8eee424c84748f108c6cdd3be4cb4f4e806757ff` | Android export, package/launcher/icon/permission audit, min SDK 24 and target SDK 36 assertions passed; artifact `15935412837` is debug-only |
 | E-003 | Landscape orientation | Explicit game category and landscape orientation verified in exported APK through Run #248 | Workflow confirms Android `appCategory=game`, `isGame=true` and `screenOrientation=landscape`; physical tablet orientation acceptance pending |
 | E-004 | Touch movement controls | Done (Gate 0) | Analog 360° joystick, normalized diagonal, placement/persistence physically confirmed |
 | E-005 | Android package identity verification | Done — owner confirmed `com.eternia.game` | Exact package identity confirmed by owner and independently verified in exported APK manifest; store listing identity remains tracked under E-030/E-032 |
@@ -33,7 +33,7 @@ Status values: **Done** = evidenced; **In progress** = active implementation; **
 | E-007 | English (India) localization | Done (automated); parity, compact sizing, unsupported-locale fallback, missing-key fallback and locale-toggle regressions passed Run #338 | English/Russian parity, non-empty values, placeholders, two-column CSV parsing, compact labels and runtime fallback/toggle assertions passed Run #338 on exact SHA `ecdb2194657d15e2d336fdf6df6e0d1819e8781a` |
 | E-008 | Russian localization | Done (automated); parity, compact sizing and runtime locale-toggle loading passed Run #338 | Key parity, non-empty values, placeholders, CSV parsing, compact labels and English↔Russian runtime toggle assertions passed Run #338 on exact SHA `ecdb2194657d15e2d336fdf6df6e0d1819e8781a` |
 | E-009 | Offline-only verification | Automated source/runtime checks and debug manifest audit passed Run #336; production artifact recheck pending | Offline/privacy runtime policy stage passed; exported manifest contains no INTERNET permission; repeat against final production-signed APK before publication |
-| E-010 | Save/load and local persistence | Gameplay schema v4; progression tuple integrity, level-99 round-trip, save recovery, invalid-write preservation and timestamp hardening passed through Run #334; physical acceptance pending | Runs #333–#334 validate typed audio preference fallback, malformed timestamp rejection, backup recovery and legacy-compatible timestamp absence |
+| E-010 | Save/load and local persistence | Gameplay schema v4; recovery, progression integrity, complete enemy records and runtime-generated regional snapshots passed Run #355; physical acceptance pending | Run #355 validates fresh/active/cleared snapshots across all five regions plus valid stage-0 all-defeated pre-dialogue saves; prior backup and timestamp regressions retained |
 | E-011 | Core game loop and player controller | Integrated; movement/bounds and immediate saved-position clamp passed Run #184; physical acceptance pending | Five-region progression, movement, combat, progression, local saves and mobile lifecycle integrated; final gameplay polish and physical acceptance remain |
 | E-012 | World map and exploration | Five-region exploration integrated; physical acceptance pending | Distinct procedural regional environments and encounter placement in Verdant, Frostveil, Ashen, Drowned and Celestial; full regression passed Run #196 |
 | E-013 | Original world regions and environments | Procedural environment treatments integrated; original art/animation pending | Woodland, frozen river, volcanic fissures, drowned causeways and celestial sky-isles are procedural; final original art and animation remain |
@@ -1933,3 +1933,21 @@ Review of the public combat and interaction flow found a legitimate order-of-pla
 | 256 | Require complete health/alive/position fields for every schema-v4 quest enemy | Passed Run #352 on exact SHA `6e3ad8dbeb9accf0665917f8ad34927bbf5687ca` |
 | 257 | Validate runtime-generated fresh/active/cleared snapshots in all five regions against save validator | Implemented; exact-SHA Gate 0 pending |
 | 258 | Preserve valid stage-0 save after enemies are defeated before guide interaction | Implemented; exact-SHA Gate 0 pending |
+
+
+## Latest full Android Gate 0 evidence — Run #355 — 6 December 2026
+
+- Run #355 (`47527149077`) completed successfully on exact current PR HEAD `8eee424c84748f108c6cdd3be4cb4f4e806757ff`.
+- All 19 substantive stages passed: checkout/toolchain, Godot import/startup, save backup recovery and legacy compatibility, progression tuple integrity, gameplay validation/bounds, responsive controls/modal overlays, original art/animation/audio, English/Russian localization, offline/privacy policy, Android debug export, APK manifest audit and artifact upload.
+- This validates integration milestone 257 (runtime-generated fresh/active/cleared snapshots across all five regions against the save validator) and milestone 258 (stage-0 all-enemies-defeated pre-dialogue save compatibility) on the exact same SHA.
+- Artifact `15935412837`, 28,419,637 bytes; archive SHA-256 `64747ae386d90ecaa51102a207d531fda3398d8db53bca1dd9261448babade29`; expires 12 December 2026. Debug validation APK only; not production-signed.
+- [Run #355](https://github.com/ErTapanJatakia/Eternia/actions/runs/47527149077) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47527149077/artifacts/15935412837).
+- PR #8 remains open and unmerged. The owner’s one comprehensive 52-point phone/tablet acceptance is scheduled for 24:00 IST on 6 December 2026; no interim physical acceptance is requested.
+
+## Integration milestone validation — 257 and 258 — passed
+
+| # | Integration milestone | Status |
+|---:|---|---|
+| 256 | Require complete health/alive/position fields for every schema-v4 quest enemy | Passed Run #352 on exact SHA `6e3ad8dbeb9accf0665917f8ad34927bbf5687ca` |
+| 257 | Validate runtime-generated fresh/active/cleared snapshots in all five regions against save validator | Passed Run #355 on exact SHA `8eee424c84748f108c6cdd3be4cb4f4e806757ff` |
+| 258 | Preserve valid stage-0 save after enemies are defeated before guide interaction | Passed Run #355 on exact SHA `8eee424c84748f108c6cdd3be4cb4f4e806757ff` |

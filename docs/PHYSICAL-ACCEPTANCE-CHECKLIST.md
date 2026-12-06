@@ -1,6 +1,6 @@
 # ETERNIA v1 — Consolidated Physical Acceptance Checklist
 
-**Target session:** 24:00 IST, 5 December 2026  
+**Target session:** 24:00 IST, 6 December 2026  
 **Candidate:** PR #8 — `v1/regional-world-environments`  
 **Current code validation:** Run #347 (`47499100946`) passed all 19 substantive Android Gate 0 stages on exact source SHA `db7b50cdae7d64e472acab3dddb7abdba3f14c00`. Candidate debug APK artifact `15923916517`, 28,417,350 bytes; archive SHA-256 `4282758014c0f5a22f7771dcded27e2011eb782e17ce9c44752056e3e4f14a17`; expires 12 December 2026. Debug validation APK only; not production-signed.
 
@@ -128,3 +128,14 @@ The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled f
 Run #347 (`47499100946`) passed all 19 substantive Android Gate 0 stages on exact SHA `db7b50cdae7d64e472acab3dddb7abdba3f14c00`. Artifact `15923916517`, 28,417,350 bytes; archive SHA-256 `4282758014c0f5a22f7771dcded27e2011eb782e17ce9c44752056e3e4f14a17`; expires 12 December 2026. The validated creative/audio tests include regional music PCM format/loop boundaries, region-specific waveform distinction, all seven SFX waveform profiles and mute suppression. Exported manifest and offline/privacy policy checks passed. Debug validation APK only; not production-signed. [Run #347](https://github.com/ErTapanJatakia/Eternia/actions/runs/47499100946) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47499100946/artifacts/15923916517).
 
 The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 5 December 2026. Any subsequent source change requires a fresh full Android workflow before that commit becomes the acceptance candidate.
+
+
+## Latest validated candidate — Run #355 — 6 December 2026
+
+Run #355 (`47527149077`) passed all 19 substantive Android Gate 0 stages on exact PR #8 HEAD `8eee424c84748f108c6cdd3be4cb4f4e806757ff`. This includes runtime-to-save-validator coverage for fresh, active and cleared encounters in all five regions, and the valid pre-dialogue stage-0/all-enemies-defeated save case.
+
+- Artifact `15935412837`, 28,419,637 bytes; archive SHA-256 `64747ae386d90ecaa51102a207d531fda3398d8db53bca1dd9261448babade29`; expires 12 December 2026.
+- Debug validation APK only; not production-signed.
+- [Run #355](https://github.com/ErTapanJatakia/Eternia/actions/runs/47527149077) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47527149077/artifacts/15935412837).
+
+The owner’s comprehensive 52-point phone/tablet acceptance is scheduled for 24:00 IST on 6 December 2026. This is the current candidate unless a subsequent code change is made; any later source change must pass a fresh full Android workflow before it becomes the acceptance candidate.
