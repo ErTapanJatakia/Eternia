@@ -264,6 +264,11 @@ func _run_tests() -> void:
 	var malformed_field_recovery := SAVE_MANAGER.load_game()
 	_expect(float(malformed_field_recovery.get("player_position", {}).get("x", -1.0)) == 101.0, "semantically malformed gameplay fields are rejected and valid backup is recovered")
 
+	# Quest-stage and enemy-roster semantics must survive envelope recovery.
+	_expect(SAVE_MANAGER._is_valid_gameplay_state(_quest_snapshot(0, 0)), "stage-0 snapshot with all enemies defeated remains valid")
+	_expect(SAVE_MANAGER._is_valid_gameplay_state(_quest_snapshot(1, 1)), "stage-1 snapshot with a living enemy remains valid")
+	_expect(SAVE_MANAGER._is_valid_gameplay_state(_quest_snapshot(2, 0)), "stage-2 snapshot with all enemies defeated remains valid")
+
 	var malformed_recovery_cases: Array[Dictionary] = [
 		{"schema_version": 4, "inventory": ["not", "a", "dictionary"]},
 		{"schema_version": 4, "level": 2, "xp": 0, "xp_to_next": 100},
@@ -272,7 +277,11 @@ func _run_tests() -> void:
 		{"schema_version": 4, "enemies": [{"health": 0, "alive": true, "x": 500.0, "y": 400.0}]},
 		{"schema_version": 4, "enemies": [{"health": 1, "alive": false, "x": 500.0, "y": 400.0}]},
 		{"schema_version": 4, "enemies": [{"health": 3, "alive": true, "x": 500.0, "y": 400.0}]},
-		{"schema_version": 4, "enemies": [{"health": 2, "alive": true, "x": 1300.0, "y": 400.0}]}
+		{"schema_version": 4, "enemies": [{"health": 2, "alive": true, "x": 1300.0, "y": 400.0}]},
+		_quest_snapshot(1, 0),
+		_quest_snapshot(2, 1),
+		{"schema_version": 4, "quest_stage": 0, "enemies": [_quest_enemy(true), _quest_enemy(false)]},
+		{"schema_version": 4, "quest_stage": 0, "enemies": [_quest_enemy(false), _quest_enemy(false), {"health": 0, "alive": false, "x": 500.0}]}
 	]
 	var recovery_fixture_x := 102.0
 	for malformed_state in malformed_recovery_cases:
@@ -370,6 +379,17 @@ func _gameplay_snapshots_match(expected: Dictionary, actual: Dictionary) -> bool
 		if not is_equal_approx(float(actual_enemy.get("y", NAN)), float(expected_enemy.get("y", NAN))):
 			return false
 	return true
+
+func _quest_snapshot(stage: int, living_count: int) -> Dictionary:
+	var enemies: Array[Dictionary] = []
+	for index in range(3):
+		enemies.append(_quest_enemy(index < living_count))
+	return {"schema_version": 4, "region_index": 0, "quest_stage": stage, "enemies": enemies}
+
+
+func _quest_enemy(alive: bool) -> Dictionary:
+	return {"health": 2 if alive else 0, "alive": alive, "x": 500.0, "y": 400.0}
+
 
 func _valid_payload(position_x: float, shards: Array) -> Dictionary:
 	return {
