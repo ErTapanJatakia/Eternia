@@ -341,7 +341,12 @@ func _run_tests() -> void:
 	compact_viewport.queue_free()
 	await process_frame
 
+	var overlay_save_player: Node2D = main.get("player")
+	overlay_save_player.position = Vector2(713.0, 427.0)
 	main.call("_show_inventory")
+	var inventory_overlay_save: Dictionary = SAVE_MANAGER.load_game()
+	var inventory_overlay_position: Dictionary = inventory_overlay_save.get("player_position", {})
+	_expect(is_equal_approx(float(inventory_overlay_position.get("x", -1.0)), 713.0) and is_equal_approx(float(inventory_overlay_position.get("y", -1.0)), 427.0), "opening inventory immediately saves the latest player position before pausing")
 	_expect(paused, "inventory overlay pauses gameplay simulation")
 	_expect(main.get("player").process_mode == Node.PROCESS_MODE_PAUSABLE, "player simulation remains pausable under the always-processing input controller")
 	var blocked_touch := InputEventScreenTouch.new()
@@ -365,7 +370,11 @@ func _run_tests() -> void:
 	_expect(not paused, "closing inventory resumes gameplay")
 	_expect(get_root().gui_get_focus_owner() == main.get("inventory_button"), "closing inventory restores focus to its opening HUD control")
 
+	overlay_save_player.position = Vector2(729.0, 439.0)
 	main.call("_show_journal")
+	var journal_overlay_save: Dictionary = SAVE_MANAGER.load_game()
+	var journal_overlay_position: Dictionary = journal_overlay_save.get("player_position", {})
+	_expect(is_equal_approx(float(journal_overlay_position.get("x", -1.0)), 729.0) and is_equal_approx(float(journal_overlay_position.get("y", -1.0)), 439.0), "opening quest journal immediately saves the latest player position before pausing")
 	_expect(paused, "quest journal overlay pauses gameplay simulation")
 	_expect(get_root().gui_get_focus_owner() == main.get("overlay_close_button"), "quest journal moves keyboard focus to its close control")
 	main.call("_close_overlay")

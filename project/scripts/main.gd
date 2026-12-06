@@ -674,6 +674,9 @@ func _use_ration() -> void:
 func _show_inventory() -> void:
 	if not world_active or paused:
 		return
+	# Autosave the latest player/world state before a modal pauses the active
+	# gameplay loop and its periodic autosave timer.
+	_save_game()
 	overlay_mode = "inventory"
 	overlay_panel.visible = true
 	joystick_direction = Vector2.ZERO
@@ -688,6 +691,9 @@ func _show_inventory() -> void:
 func _show_journal() -> void:
 	if not world_active or paused:
 		return
+	# Autosave the latest player/world state before a modal pauses the active
+	# gameplay loop and its periodic autosave timer.
+	_save_game()
 	overlay_mode = "journal"
 	overlay_panel.visible = true
 	joystick_direction = Vector2.ZERO
