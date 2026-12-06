@@ -132,6 +132,22 @@ func _run_tests() -> void:
 	var out_of_bounds_enemy_roster: Array = valid_enemy_roster.duplicate(true)
 	out_of_bounds_enemy_roster[0]["x"] = 1300.0
 	malformed_runtime_rosters.append(out_of_bounds_enemy_roster)
+
+	var out_of_bounds_y_roster: Array = valid_enemy_roster.duplicate(true)
+	out_of_bounds_y_roster[0]["y"] = 900.0
+	malformed_runtime_rosters.append(out_of_bounds_y_roster)
+	var non_finite_x_roster: Array = valid_enemy_roster.duplicate(true)
+	non_finite_x_roster[0]["x"] = INF
+	malformed_runtime_rosters.append(non_finite_x_roster)
+	var non_finite_y_roster: Array = valid_enemy_roster.duplicate(true)
+	non_finite_y_roster[0]["y"] = NAN
+	malformed_runtime_rosters.append(non_finite_y_roster)
+	var negative_health_roster: Array = valid_enemy_roster.duplicate(true)
+	negative_health_roster[0]["health"] = -1
+	malformed_runtime_rosters.append(negative_health_roster)
+	var excessive_health_roster: Array = valid_enemy_roster.duplicate(true)
+	excessive_health_roster[0]["health"] = 3
+	malformed_runtime_rosters.append(excessive_health_roster)
 	for malformed_index in range(malformed_runtime_rosters.size()):
 		var malformed_runtime_systems = GAMEPLAY.new()
 		malformed_runtime_systems.load_state({
