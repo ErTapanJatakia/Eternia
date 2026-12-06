@@ -111,6 +111,38 @@ func _run_tests() -> void:
 	_expect(empty_active_quest.quest_stage == 0 and empty_active_quest._living_enemies() == 3, "direct restore resets an active hunt without living enemies")
 
 
+	var valid_enemy_roster: Array = [
+		{"health": 2, "alive": true, "x": 560.0, "y": 280.0},
+		{"health": 2, "alive": true, "x": 760.0, "y": 480.0},
+		{"health": 2, "alive": true, "x": 980.0, "y": 300.0}
+	]
+	var malformed_runtime_rosters: Array = []
+	var positive_health_dead_roster: Array = valid_enemy_roster.duplicate(true)
+	positive_health_dead_roster[0]["alive"] = false
+	malformed_runtime_rosters.append(positive_health_dead_roster)
+	var zero_health_living_roster: Array = valid_enemy_roster.duplicate(true)
+	zero_health_living_roster[0]["health"] = 0
+	malformed_runtime_rosters.append(zero_health_living_roster)
+	var fractional_health_roster: Array = valid_enemy_roster.duplicate(true)
+	fractional_health_roster[0]["health"] = 1.5
+	malformed_runtime_rosters.append(fractional_health_roster)
+	var non_boolean_alive_roster: Array = valid_enemy_roster.duplicate(true)
+	non_boolean_alive_roster[0]["alive"] = 1
+	malformed_runtime_rosters.append(non_boolean_alive_roster)
+	var out_of_bounds_enemy_roster: Array = valid_enemy_roster.duplicate(true)
+	out_of_bounds_enemy_roster[0]["x"] = 1300.0
+	malformed_runtime_rosters.append(out_of_bounds_enemy_roster)
+	for malformed_index in range(malformed_runtime_rosters.size()):
+		var malformed_runtime_systems = GAMEPLAY.new()
+		malformed_runtime_systems.load_state({
+			"schema_version": 4,
+			"region_index": 0,
+			"quest_stage": 1,
+			"enemies": malformed_runtime_rosters[malformed_index]
+		})
+		_expect(malformed_runtime_systems.quest_stage == 0 and malformed_runtime_systems._living_enemies() == 3, "direct runtime restore rejects malformed enemy snapshot variant " + str(malformed_index))
+
+
 	_expect(systems.quest_stage == 2, "quest stage is clamped to the supported range")
 	_expect(systems.defeated_total == 0, "negative defeat count is clamped")
 	_expect(systems.weapon_tier == 3 and systems.armor_tier == 0, "equipment tiers are clamped to supported bounds")
