@@ -139,3 +139,15 @@ Run #355 (`47527149077`) passed all 19 substantive Android Gate 0 stages on exac
 - [Run #355](https://github.com/ErTapanJatakia/Eternia/actions/runs/47527149077) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47527149077/artifacts/15935412837).
 
 The owner’s comprehensive 52-point phone/tablet acceptance is scheduled for 24:00 IST on 6 December 2026. This is the current candidate unless a subsequent code change is made; any later source change must pass a fresh full Android workflow before it becomes the acceptance candidate.
+
+
+## Latest validated physical-acceptance candidate — Run #357 — 6 December 2026
+
+Run #357 (`47589072751`) passed all 19 substantive Android Gate 0 stages on exact PR #8 HEAD `1db3c5abc7e0e9aabbe8c34de9015792f2534166`. This supersedes the older candidate references above.
+
+- Artifact `15961992079`, 28,420,070 bytes; archive SHA-256 `2b5f7bc2e060e6fbe22a338aee42dccdeb661bb853eb6ba505c9d9edae506b69`; expires 13 December 2026.
+- Debug validation APK only; not production-signed.
+- [Run #357](https://github.com/ErTapanJatakia/Eternia/actions/runs/47589072751) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47589072751/artifacts/15961992079).
+- The validated regression restores the stage-0/all-enemies-defeated pre-dialogue state through the gameplay runtime in all five regions.
+
+The owner's single comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged until acceptance, defect closure and a fresh full Android Gate 0 run on any final corrected candidate.

@@ -1956,3 +1956,23 @@ Review of the public combat and interaction flow found a legitimate order-of-pla
 ## Integration milestone 259 — pre-dialogue defeated-enemy runtime restore regression — implemented
 
 The stage-0/all-enemies-defeated case previously had validator acceptance coverage. Extend this to exercise the actual gameplay runtime restore path in every region: load a schema-v4 pre-dialogue snapshot with all three enemies defeated, serialize it again, and assert the quest stage remains 0, all enemies remain defeated, and the resulting snapshot is still accepted by the save validator. This guards against a regression in `gameplay_systems.gd::load_state()` independently of the validator's direct dictionary checks. Await exact-SHA full Android Gate 0 validation.
+
+
+## Integration milestone 259 — validated on Run #357 — 6 December 2026
+
+The actual gameplay runtime restore regression passed on exact PR #8 HEAD `1db3c5abc7e0e9aabbe8c34de9015792f2534166`. For each of the five regions, the test loads a schema-v4 stage-0 snapshot with all three enemies defeated, serializes the restored runtime state, and verifies the stage remains 0, all three enemies remain defeated, and the resulting snapshot is accepted by the save validator.
+
+- Run #357 (`47589072751`) passed all 19 substantive Android Gate 0 stages.
+- Artifact `15961992079`, 28,420,070 bytes; archive SHA-256 `2b5f7bc2e060e6fbe22a338aee42dccdeb661bb853eb6ba505c9d9edae506b69`; expires 13 December 2026.
+- Debug validation APK only; not production-signed.
+- [Run #357](https://github.com/ErTapanJatakia/Eternia/actions/runs/47589072751) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47589072751/artifacts/15961992079).
+
+| # | Integration milestone | Status |
+|---:|---|---|
+| 257 | Validate runtime-generated fresh/active/cleared snapshots in all five regions against save validator | Passed Run #355 on exact SHA `8eee424c84748f108c6cdd3be4cb4f4e806757ff` |
+| 258 | Preserve valid stage-0 save after enemies are defeated before guide interaction | Passed Run #355 on exact SHA `8eee424c84748f108c6cdd3be4cb4f4e806757ff` |
+| 259 | Restore pre-dialogue defeated-enemy state through actual gameplay runtime in all five regions | Passed Run #357 on exact SHA `1db3c5abc7e0e9aabbe8c34de9015792f2534166` |
+
+## Latest full Android Gate 0 evidence — Run #357 — 6 December 2026
+
+Run #357 (`47589072751`) passed all 19 substantive stages on exact PR #8 HEAD `1db3c5abc7e0e9aabbe8c34de9015792f2534166`. This is the latest validated code candidate. Artifact `15961992079`, 28,420,070 bytes; archive SHA-256 `2b5f7bc2e060e6fbe22a338aee42dccdeb661bb853eb6ba505c9d9edae506b69`; expires 13 December 2026. Debug validation APK only; not production-signed. The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged pending that acceptance and closure of any reported defects.
