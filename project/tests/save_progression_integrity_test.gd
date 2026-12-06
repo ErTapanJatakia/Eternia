@@ -11,6 +11,7 @@ func _initialize() -> void:
 
 
 func _run_tests() -> void:
+	_cleanup_save_files()
 	_expect(SAVE_MANAGER._is_valid_gameplay_state({"schema_version": 4}), "schema-only legacy-compatible gameplay snapshot remains accepted")
 	_expect(SAVE_MANAGER._is_valid_gameplay_state({
 		"schema_version": 4,
@@ -79,23 +80,41 @@ func _run_tests() -> void:
 			"quest_stage": 0,
 			"enemies": full_defeated_roster.duplicate(true)
 		}
+		_expect(SAVE_MANAGER.save_game(Vector2(300.0, 330.0), [], pre_dialogue_state), "pre-dialogue defeated encounter is written to disk in region %d" % region)
+		var disk_payload: Dictionary = SAVE_MANAGER.load_game()
+		_expect(not disk_payload.is_empty(), "pre-dialogue defeated encounter is read back from disk in region %d" % region)
+		var disk_gameplay: Variant = disk_payload.get("gameplay_state", {})
+		_expect(disk_gameplay is Dictionary and SAVE_MANAGER._is_valid_gameplay_state(disk_gameplay), "disk-restored pre-dialogue snapshot passes semantic validation in region %d" % region)
 		var restored_systems = GAMEPLAY.new()
-		restored_systems.load_state(pre_dialogue_state)
+		restored_systems.load_state(disk_gameplay if disk_gameplay is Dictionary else {})
 		var restored_snapshot: Dictionary = restored_systems.to_dict()
-		_expect(restored_systems.quest_stage == 0, "pre-dialogue quest stage survives runtime restore in region %d" % region)
+		_expect(restored_systems.region_index == region, "regional identity survives disk and runtime restore in region %d" % region)
+		_expect(restored_systems.quest_stage == 0, "pre-dialogue quest stage survives disk and runtime restore in region %d" % region)
 		_expect(SAVE_MANAGER._is_valid_gameplay_state(restored_snapshot), "restored pre-dialogue defeated snapshot remains valid in region %d" % region)
 		var restored_living_enemies := 0
 		for restored_enemy in restored_systems.enemies:
 			if restored_enemy.alive:
 				restored_living_enemies += 1
-		_expect(restored_living_enemies == 0, "pre-dialogue defeated enemies remain defeated after runtime restore in region %d" % region)
+		_expect(restored_living_enemies == 0, "pre-dialogue defeated enemies remain defeated after disk/runtime restore in region %d" % region)
 		var guide_result: Dictionary = restored_systems.interact(restored_systems.current_region.npc_position)
-		_expect(str(guide_result.get("key", "")) == "encounter_complete", "guide acknowledges pre-dialogue cleared encounter in region %d" % region)
-		_expect(restored_systems.quest_stage == 2, "guide interaction unlocks cleared gate after restore in region %d" % region)
+		_expect(str(guide_result.get("key", "")) == "encounter_complete", "guide acknowledges pre-dialogue cleared encounter after disk/runtime restore in region %d" % region)
+		_expect(restored_systems.quest_stage == 2, "guide interaction unlocks cleared gate after disk/runtime restore in region %d" % region)
 		_expect(SAVE_MANAGER._is_valid_gameplay_state(restored_systems.to_dict()), "post-dialogue cleared snapshot remains valid in region %d" % region)
 
+	_cleanup_save_files()
 	print("ETERNIA save progression integrity tests completed.")
 	quit(1 if failed else 0)
+
+
+func _cleanup_save_files() -> void:
+	for path in [
+		SAVE_MANAGER.SAVE_PATH,
+		SAVE_MANAGER.SAVE_PATH + ".bak",
+		SAVE_MANAGER.SAVE_PATH + ".tmp",
+		SAVE_MANAGER.SAVE_PATH + ".bak.tmp"
+	]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 func _expect(condition: bool, description: String) -> void:
