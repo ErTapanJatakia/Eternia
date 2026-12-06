@@ -1976,3 +1976,24 @@ The actual gameplay runtime restore regression passed on exact PR #8 HEAD `1db3c
 ## Latest full Android Gate 0 evidence — Run #357 — 6 December 2026
 
 Run #357 (`47589072751`) passed all 19 substantive stages on exact PR #8 HEAD `1db3c5abc7e0e9aabbe8c34de9015792f2534166`. This is the latest validated code candidate. Artifact `15961992079`, 28,420,070 bytes; archive SHA-256 `2b5f7bc2e060e6fbe22a338aee42dccdeb661bb853eb6ba505c9d9edae506b69`; expires 13 December 2026. Debug validation APK only; not production-signed. The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged pending that acceptance and closure of any reported defects.
+
+
+## Integration milestone 262 — schema-v4 quest-roster recovery invariants — passed
+
+Commit 777281f91da29d488ecd961b339f4ed382095a7a adds direct save-manager regression coverage for valid stage-0/all-defeated, stage-1/at-least-one-living, and stage-2/all-defeated snapshots. Recovery fixtures also reject an active quest with no living enemies, a cleared quest with a living enemy, a truncated enemy roster, and a roster entry missing required persisted fields. This extends semantic validator coverage through the backup-recovery fixture path without changing the save schema or runtime save format.
+
+- Run #362 (47591698424) passed all 19 substantive Android Gate 0 stages on the exact commit above.
+- Artifact 15963385727, 28,422,313 bytes; archive SHA-256 3e9ec90beb9c4878ecfe7193da11a6c618fbac239bc50bb02b1d92ad138f95c8; expires 13 December 2026.
+- [Run #362](https://github.com/ErTapanJatakia/Eternia/actions/runs/47591698424) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47591698424/artifacts/15963385727).
+- Debug validation APK only; not production-signed.
+
+| # | Integration milestone | Status |
+|---:|---|---|
+| 259 | Restore pre-dialogue defeated-enemy state through actual gameplay runtime in all five regions | Passed Run #357 on exact SHA 1db3c5abc7e0e9aabbe8c34de9015792f2534166 |
+| 260 | Guide interaction and quest completion after restored encounter in all five regions | Passed Run #359 on exact SHA 4e74b9e56f60243dbbbb1da60e39d4c10bdd8f06 |
+| 261 | Actual disk save/load, runtime restore and guide completion across all five regions | Passed Run #361 on exact SHA 1adf32fb06c6af79303ce54b1552a0178f089785 |
+| 262 | Schema-v4 quest-roster recovery invariants and malformed recovery fixtures | Passed Run #362 on exact SHA 777281f91da29d488ecd961b339f4ed382095a7a |
+
+## Latest full Android Gate 0 evidence — Run #362 — 6 December 2026
+
+Run #362 (47591698424) passed all 19 substantive Android Gate 0 stages on exact PR #8 HEAD 777281f91da29d488ecd961b339f4ed382095a7a. This is the latest validated code candidate. Artifact 15963385727, 28,422,313 bytes; archive SHA-256 3e9ec90beb9c4878ecfe7193da11a6c618fbac239bc50bb02b1d92ad138f95c8; expires 13 December 2026. Debug validation APK only; not production-signed. The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged pending that acceptance, closure of any reported defects, and final full Android Gate 0 validation on the final candidate.
