@@ -4,21 +4,21 @@
 **Pull request:** [#8](https://github.com/ErTapanJatakia/Eternia/pull/8) — open, unmerged  
 **Package:** com.eternia.game
 
-## Latest validated candidate — Run #371
+## Latest validated candidate — Run #377
 
-[GitHub Actions Run #371](https://github.com/ErTapanJatakia/Eternia/actions/runs/47625566649) completed successfully on exact source SHA `90dc767d7c89b1a9607abe3c3e5ec17088ab926d`.
+[GitHub Actions Run #377](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627665339) completed successfully on exact source SHA `0ff7f7d6815de6464e9f38b4bf6a34a301bf1b1f`.
 
 - Workflow: ETERNIA — Gate 0 Android APK
-- Run ID: 47625566649; run number: 371
-- Job ID: 146006164054
+- Run ID: 47627665339; run number: 377
+- Job ID: 146012806869
 - Result: **success**
 - All 19 substantive Android Gate 0 stages passed, including Godot import/startup, save backup recovery and legacy compatibility, progression integrity, gameplay validation/bounds, responsive controls/modal overlays, art/animation/audio, English/Russian localization, offline/privacy policy, Android debug export, APK manifest audit and artifact upload.
-- Artifact ID: 15977119207
+- Artifact ID: 15978650974
 - Artifact name: eternia-gate0-debug-apk
-- Size: 28,427,068 bytes
-- Archive SHA-256: c8faed58fcc63003ec08d785a4aaca16c4280d61a1f068fbbae208d4c808049d
+- Size: 28,428,517 bytes
+- Archive SHA-256: af4e0c3538c920bad38f1c60caa5b721b31ecf2cb1fe51be1f157ee497fb4b2a
 - Expires: 13 December 2026
-- [Download artifact from Actions](https://github.com/ErTapanJatakia/Eternia/actions/runs/47625566649/artifacts/15977119207)
+- [Download artifact from Actions](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627665339/artifacts/15978650974)
 - This is a **debug validation APK**, not a production-signed release.
 
 ## Milestones 264–265 — direct runtime quest validation and legacy compatibility
@@ -66,6 +66,21 @@ The owner's single comprehensive 52-point phone/tablet acceptance remains schedu
 - Run #375: `47627233938`; artifact `15978038423`, 28,427,660 bytes; archive SHA-256 `db2fa24feee88ba286d9660fad80b1735b6cc823bc3fa52a3cd839b6c27e4af2`.
 - Both runs passed all 19 substantive Android Gate 0 stages. Artifacts are debug validation APKs, not production-signed.
 - [Run #373](https://github.com/ErTapanJatakia/Eternia/actions/runs/47626499648) · [Run #375](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627233938).
+
+## Current acceptance and merge gate
+
+The owner's single comprehensive 52-point physical phone/tablet acceptance remains scheduled for **24:00 IST on 6 December 2026**. No interim device acceptance is requested. PR #8 remains open and unmerged until that session, defect closure and final full Android Gate 0 validation on the final candidate. Production signing, legal/publisher review, RuStore declarations and GitVerse mirroring remain separate release gates.
+
+
+## Milestone 270 — lifecycle save failure remains visible over open overlays
+
+The lifecycle regression now covers the case where Android backgrounds ETERNIA while Inventory or Quest Journal is already visible. If the save fails, the localized failure message is written into the visible overlay title and the HUD notice remains available after closing the overlay. If a later save succeeds, the HUD warning is cleared and the overlay title/body are refreshed to their normal content.
+
+- **Milestone 270 — validated:** lifecycle save failure surfaced above an open modal; successful recovery restores the overlay — Run #377.
+- Exact source SHA: `0ff7f7d6815de6464e9f38b4bf6a34a301bf1b1f`.
+- Run #377: `47627665339`; job `146012806869`; all 19 substantive Android Gate 0 stages passed.
+- Artifact `15978650974`, 28,428,517 bytes; archive SHA-256 `af4e0c3538c920bad38f1c60caa5b721b31ecf2cb1fe51be1f157ee497fb4b2a`; expires 13 December 2026.
+- [Run #377](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627665339) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47627665339/artifacts/15978650974).
 
 ## Current acceptance and merge gate
 
