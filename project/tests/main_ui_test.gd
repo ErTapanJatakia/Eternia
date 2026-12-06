@@ -342,7 +342,13 @@ func _run_tests() -> void:
 	await process_frame
 
 	var overlay_save_player: Node2D = main.get("player")
+	overlay_save_player.position = Vector2(NAN, 427.0)
+	main.call("_show_inventory")
+	_expect(not bool(main.get("overlay_panel").visible) and not bool(main.get("paused")), "inventory does not pause gameplay when its pre-open save fails")
+	_expect(str(main.get("notice_label").text) == str(main.get("localization").text_for("save_failed")), "failed inventory pre-open save displays a visible recovery warning")
 	overlay_save_player.position = Vector2(713.0, 427.0)
+	_expect(bool(main.call("_save_game")), "valid player state can be saved after a rejected modal open")
+	main.call("_show_inventory")
 	main.call("_show_inventory")
 	var inventory_overlay_save: Dictionary = SAVE_MANAGER.load_game()
 	var inventory_overlay_position: Dictionary = inventory_overlay_save.get("player_position", {})
