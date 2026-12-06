@@ -308,7 +308,7 @@ func load_state(data: Dictionary) -> void:
 					start_new_journey()
 					return
 			var saved_health: Variant = saved_enemy_value.health
-			if not _is_integer_in_range(saved_health, 0, 2 + region_index) or typeof(saved_enemy_value.alive) != TYPE_BOOL:
+			if not _is_finite_number(saved_health) or float(saved_health) != floorf(float(saved_health)) or float(saved_health) < 0.0 or float(saved_health) > float(2 + region_index) or typeof(saved_enemy_value.alive) != TYPE_BOOL:
 				start_new_journey()
 				return
 			if (int(saved_health) > 0) != bool(saved_enemy_value.alive):
