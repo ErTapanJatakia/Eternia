@@ -1997,3 +1997,28 @@ Commit 777281f91da29d488ecd961b339f4ed382095a7a adds direct save-manager regress
 ## Latest full Android Gate 0 evidence — Run #362 — 6 December 2026
 
 Run #362 (47591698424) passed all 19 substantive Android Gate 0 stages on exact PR #8 HEAD 777281f91da29d488ecd961b339f4ed382095a7a. This is the latest validated code candidate. Artifact 15963385727, 28,422,313 bytes; archive SHA-256 3e9ec90beb9c4878ecfe7193da11a6c618fbac239bc50bb02b1d92ad138f95c8; expires 13 December 2026. Debug validation APK only; not production-signed. The owner’s comprehensive 52-point phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. PR #8 remains open and unmerged pending that acceptance, closure of any reported defects, and final full Android Gate 0 validation on the final candidate.
+
+
+## Engineering continuation — Run #368 — 6 December 2026
+
+The latest candidate is commit `c64ae846907ac4bb0e475dfbfe80edd00f688367` on `v1/regional-world-environments`, PR #8 (open and unmerged).
+
+Run #367 had failed during startup because `GameplaySystems.load_state()` called an undefined `_is_integer_in_range()` helper. The helper was added as a static finite/integral/range validator, and direct runtime restore regressions were added for a valid integer quest stage and a fractional quest stage retaining bounded legacy normalization.
+
+Run #368 (`47624722788`) passed all 19 substantive Android Gate 0 stages on the exact candidate SHA, including import/startup, save recovery, progression integrity, gameplay validation, responsive controls, art/audio, localization, offline/privacy, APK export and manifest audit.
+
+- Job ID: `146003491347`
+- Artifact: `eternia-gate0-debug-apk`, ID `15976888823`
+- Artifact size: 28,425,661 bytes
+- Artifact archive SHA-256: `8a0a2592beee81dfb122385e7dc307628cd26aeee75eb9b5365c83c87e1ab666`
+- Expires: 13 December 2026
+- [Run #368](https://github.com/ErTapanJatakia/Eternia/actions/runs/47624722788) · [Artifact](https://github.com/ErTapanJatakia/Eternia/actions/runs/47624722788/artifacts/15976888823)
+- Debug validation APK only; not production-signed.
+
+| # | Integration milestone | Status |
+|---:|---|---|
+| 263 | Normalize canonical XP progression on direct runtime restore | Passed Run #364 |
+| 264 | Validate direct runtime quest/enemy snapshot consistency | Passed Run #368 |
+| 265 | Preserve bounded legacy normalization for malformed quest-stage inputs | Passed Run #368 |
+
+The PR remains open and unmerged. The owner's single comprehensive 52-point physical phone/tablet acceptance remains scheduled for 24:00 IST on 6 December 2026. Do not treat this debug build as a production release.
