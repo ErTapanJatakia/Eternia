@@ -11,13 +11,23 @@ var _mouse_active := false
 var _knob_offset := Vector2.ZERO
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		_active_touch = -1
+		_mouse_active = false
+		reset_stick()
+
+
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	queue_redraw()
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
+	if not is_visible_in_tree() or get_tree().paused:
+		# A hidden or paused control must not retain a pointer it can no longer
+		# observe releasing. Resetting here also prevents stale movement on show.
+		reset_stick()
 		return
 	if event is InputEventScreenTouch:
 		var local_position := _to_local_position(event.position)
@@ -52,11 +62,23 @@ func _to_local_position(screen_position: Vector2) -> Vector2:
 
 
 func _update_stick(local_position: Vector2) -> void:
+	# Pointer coordinates and layout dimensions can become invalid during
+	# viewport transitions; never let them produce a NaN joystick direction.
+	if not is_finite(local_position.x) or not is_finite(local_position.y):
+		reset_stick()
+		return
+	if not is_finite(size.x) or not is_finite(size.y) or size.x <= 0.0 or size.y <= 0.0:
+		reset_stick()
+		return
 	var center := size * 0.5
 	var offset := local_position - center
 	var max_distance := minf(size.x, size.y) * 0.38
-	if offset.length() > max_distance:
-		offset = offset.normalized() * max_distance
+	var offset_length := offset.length()
+	if not is_finite(offset_length) or max_distance <= 0.0:
+		reset_stick()
+		return
+	if offset_length > max_distance:
+		offset = offset / offset_length * max_distance
 	_knob_offset = offset
 	var strength := clampf(offset.length() / max_distance, 0.0, 1.0)
 	var direction := Vector2.ZERO
@@ -67,6 +89,10 @@ func _update_stick(local_position: Vector2) -> void:
 
 
 func reset_stick() -> void:
+	# Clear pointer ownership as well as the visual direction. This lets the
+	# next touch acquire control after pause, focus loss or a screen transition.
+	_active_touch = -1
+	_mouse_active = false
 	_knob_offset = Vector2.ZERO
 	direction_changed.emit(Vector2.ZERO)
 	queue_redraw()
