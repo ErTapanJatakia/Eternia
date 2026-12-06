@@ -295,7 +295,8 @@ func load_state(data: Dictionary) -> void:
 	var saved_enemies: Variant = data.get("enemies", [])
 	# Schema-v4 quest state and its full enemy roster are a single snapshot.
 	# Keep this boundary defensive even when callers bypass SaveManager.
-	if saved_version >= 4 and data.has("quest_stage"):
+	var has_valid_quest_stage := _is_integer_in_range(data.get("quest_stage", null), 0, 2)
+	if saved_version >= 4 and data.has("quest_stage") and has_valid_quest_stage:
 		if not (saved_enemies is Array) or saved_enemies.size() != enemies.size():
 			start_new_journey()
 			return
@@ -333,7 +334,7 @@ func load_state(data: Dictionary) -> void:
 					var saved_x := _bounded_float(saved_enemy.get("x", enemies[i].position.x), enemies[i].position.x, 28.0, 1252.0)
 					var saved_y := _bounded_float(saved_enemy.get("y", enemies[i].position.y), enemies[i].position.y, 155.0, 692.0)
 					enemies[i].position = Vector2(saved_x, saved_y)
-	if saved_version >= 4 and data.has("quest_stage"):
+	if saved_version >= 4 and data.has("quest_stage") and has_valid_quest_stage:
 		var living_enemy_count := _living_enemies()
 		if (quest_stage == 1 and living_enemy_count == 0) or (quest_stage == 2 and living_enemy_count > 0):
 			start_new_journey()

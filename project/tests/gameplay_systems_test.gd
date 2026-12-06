@@ -134,12 +134,11 @@ func _run_tests() -> void:
 			"field_ration": 3,
 			"shard_fragment": 4
 		},
-		"enemies": [{
-			"health": 2,
-			"alive": true,
-			"x": 500.0,
-			"y": 300.0
-		}]
+		"enemies": [
+			{"health": 2, "alive": true, "x": 500.0, "y": 300.0},
+			{"health": 6, "alive": true, "x": 800.0, "y": 440.0},
+			{"health": 6, "alive": true, "x": 1020.0, "y": 280.0}
+		]
 	})
 	_expect(systems.region_index == 4, "valid region is preserved")
 	_expect(systems.level == 12 and systems.xp == 25, "valid progression values are preserved")
